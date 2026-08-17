@@ -1,0 +1,18 @@
+# 我是 Transamore 本地开发产物的忽略规则；在提交代码和 OpenSpec 工件时使用我；如果要判断哪些关系材料允许入库，我不能替代人工隐私裁决。
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+coverage/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.vscode/
