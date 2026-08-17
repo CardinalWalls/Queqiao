@@ -16,3 +16,6 @@ build/
 *.log
 .idea/
 .vscode/
+.omp/
+idea4 personal agent/
+openspec/
