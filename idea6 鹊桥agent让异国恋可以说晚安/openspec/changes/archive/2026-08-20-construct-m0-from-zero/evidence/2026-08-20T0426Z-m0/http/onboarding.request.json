@@ -1,0 +1,18 @@
+{
+  "idempotencyKey": "83b30201-be35-4ec2-b840-74d6b33412f1",
+  "displayName": "A",
+  "city": "Shanghai",
+  "timezone": "Asia/Shanghai",
+  "currentState": {
+    "label": "tired"
+  },
+  "recentEvent": {
+    "summary": "今晚刚把一个重要方案交出去"
+  },
+  "partnerCity": "Rome",
+  "partnerHypothesis": {
+    "summary": "她可能已经很累",
+    "confidence": "medium"
+  },
+  "currentIntent": "想让她今晚睡前知道我终于忙完了"
+}

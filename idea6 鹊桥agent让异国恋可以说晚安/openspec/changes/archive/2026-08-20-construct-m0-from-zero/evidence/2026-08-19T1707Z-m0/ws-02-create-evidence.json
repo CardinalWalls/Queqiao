@@ -1,0 +1,12 @@
+{
+  "participantId": "participant-a-ws",
+  "bindOnClaimFile": "packages/dsh-participant-adapter/src/bind-on-claim.ts",
+  "dshSessionId": "qq-participant:participant-a-ws",
+  "decision": "create",
+  "liveAgentId": "qq-participant:participant-a-ws",
+  "delegationDepth": 0,
+  "listedIdsBefore": [],
+  "listedIdsAfterDispose": [
+    "qq-participant:participant-a-ws"
+  ]
+}

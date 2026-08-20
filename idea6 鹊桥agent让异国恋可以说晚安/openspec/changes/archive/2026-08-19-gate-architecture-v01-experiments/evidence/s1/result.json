@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "public_dsh_listeners": [],
+  "note": "本机监听扫描：没有非本机回环的 dsh 监听。未做公网对已部署 Gateway 的扫描。",
+  "does_not_prove": [
+    "已上线的鹊桥 Gateway 挡住了公网",
+    "互联网上的端口扫描"
+  ]
+}

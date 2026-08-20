@@ -1,0 +1,114 @@
+{
+  "correlation": {
+    "agent_request_id": "7e52694f-ff0d-4e6a-bc58-65e899d213b6",
+    "client_message_id": "b0c4de44-cbf4-44f5-8cde-7a76de0cd4f8",
+    "participant_id": "participant-a-ws",
+    "dsh_session_id": "qq-participant:participant-a-ws",
+    "dsh_seq_before": 3,
+    "dsh_seq_after": 155,
+    "tool_call_id": "call_00_2qsdoYlBcaDWvXDHfX7r0512",
+    "receipt_operation_key": "675c7c02cf62e877b64e5c2bd254661d5b685eaf34c15e55b4a239435979065b",
+    "working_stack_item_id": "17f8879a-dff6-4320-9f26-043fccc7a837",
+    "timeline_ms": {
+      "http_agent_request_created_at": 1787194419842,
+      "dsh_session_createdAt": 1787194419860,
+      "request_header_time": 1787194419929,
+      "tool_call_time": 1787194421906,
+      "tool_result_time": 1787194421917,
+      "sqlite_item_updated_at": 1787194421914,
+      "semantic_occurred_at": 1787194421914,
+      "http_agent_request_updated_at": 1787194423315
+    }
+  },
+  "dsh": {
+    "header": {
+      "tools": [
+        "invite_create",
+        "participant_update_state",
+        "working_stack_create",
+        "working_stack_list"
+      ],
+      "dotted": [],
+      "provider": "deepseek-official",
+      "model": "deepseek-v4-flash",
+      "time": 1787194419929,
+      "seq": 11,
+      "reason": "initial"
+    },
+    "user_text": "",
+    "tool_call": {
+      "seq": 96,
+      "time": 1787194421906,
+      "name": "working_stack_create",
+      "callId": "call_00_2qsdoYlBcaDWvXDHfX7r0512",
+      "arguments": "{\"content\": \"今晚方案交出去了。\"}"
+    },
+    "tool_result": {
+      "seq": 97,
+      "time": 1787194421917,
+      "isError": null,
+      "callId": "call_00_2qsdoYlBcaDWvXDHfX7r0512"
+    },
+    "assistant_after_tool": {
+      "seq": 152,
+      "time": 1787194423307,
+      "text": "已记好，只存在你自己的工作区里，对方看不到：**「今晚方案交出去了。」**\n\n需要的话，我可以帮你把这个状态变成一条想发给对方的话（比如一句晚安），或者先放着，等你准备好了再说。",
+      "is_repo_static_prompt": false
+    },
+    "turn_end": {
+      "seq": 154,
+      "time": 1787194423307,
+      "reason": {
+        "turn": 1,
+        "reason": {
+          "kind": "completed"
+        }
+      }
+    }
+  },
+  "sqlite": {
+    "working_stack_item": {
+      "id": "17f8879a-dff6-4320-9f26-043fccc7a837",
+      "participant_id": "participant-a-ws",
+      "content": "今晚方案交出去了。",
+      "state": "ACTIVE",
+      "visibility": "OWNER_RUNTIME_ONLY",
+      "share_approved_at": null,
+      "created_at": 1787194421914,
+      "updated_at": 1787194421914,
+      "version": 1
+    },
+    "receipt": {
+      "operation_key": "675c7c02cf62e877b64e5c2bd254661d5b685eaf34c15e55b4a239435979065b",
+      "participant_id": "participant-a-ws",
+      "tool_name": "working_stack.create",
+      "canonical_result_json": "{\"itemId\":\"17f8879a-dff6-4320-9f26-043fccc7a837\",\"state\":\"ACTIVE\",\"visibility\":\"OWNER_RUNTIME_ONLY\",\"createdAt\":1787194421914}",
+      "created_at": 1787194421914
+    },
+    "semantic_WORKING_STACK_CREATED": {
+      "id": "cb6086d2-3dc2-4620-934a-ab196061ff4f",
+      "relation_id": "relation-ws06",
+      "actor_participant_id": "participant-a-ws",
+      "type": "WORKING_STACK_CREATED",
+      "visibility": "ACTOR_ONLY",
+      "causation_id": null,
+      "correlation_id": null,
+      "occurred_at": 1787194421914,
+      "created_at": 1787194421914,
+      "payload_json": {
+        "itemId": "17f8879a-dff6-4320-9f26-043fccc7a837",
+        "visibility": "OWNER_RUNTIME_ONLY"
+      }
+    },
+    "receipt_operation_key_matches_hash_of_session_callId_capability": true
+  },
+  "http_request_row": {
+    "id": "7e52694f-ff0d-4e6a-bc58-65e899d213b6",
+    "client_message_id": "b0c4de44-cbf4-44f5-8cde-7a76de0cd4f8",
+    "state": "COMPLETED",
+    "dsh_seq_before": 3,
+    "dsh_seq_after": 155,
+    "response_text": "已记好，只存在你自己的工作区里，对方看不到：**「今晚方案交出去了。」**\n\n需要的话，我可以帮你把这个状态变成一条想发给对方的话（比如一句晚安），或者先放着，等你准备好了再说。",
+    "response_text_equals_dsh_assistant": true
+  }
+}

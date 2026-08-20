@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "spike": "SP-05",
+  "publicEnteredQueqiao": true,
+  "stockHarnessPublicListen": [],
+  "topology": "public HTTP terminates on Queqiao :8787; DSH runs in-process without a public harness port"
+}

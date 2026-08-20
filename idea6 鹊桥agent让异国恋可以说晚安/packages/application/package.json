@@ -1,0 +1,13 @@
+{
+  "name": "@queqiao/application",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@queqiao/persistence-sqlite": "workspace:*",
+    "@queqiao/queqiao-tools": "workspace:*"
+  }
+}

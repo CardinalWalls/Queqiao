@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "suggestion_changed": true,
+  "canary_in_b_visible": 0,
+  "does_not_prove": [
+    "真实生理数据隔离",
+    "OS 级秘密隔离"
+  ]
+}

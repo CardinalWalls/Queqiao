@@ -1,0 +1,14 @@
+- insert:
+    - id: agent-presets
+      name: '@deepseek-ai/dsh-agent-presets'
+      config:
+        default: queqiao-participant
+        includeUserRoot: true
+
+    - id: queqiao-runtime
+      name: '<ABS_REPO>/packages/dsh-runtime-plugin/src/index.ts'
+      config:
+        host: '127.0.0.1'
+        port: 8787
+        dbPath: '<ABS_REPO>/.runtime/queqiao/queqiao.sqlite3'
+        webDist: '<ABS_REPO>/apps/queqiao-web/dist'

@@ -1,0 +1,10 @@
+{
+  "decision": "resume",
+  "dshSessionId": "qq-participant:participant-a-ws",
+  "listedIdsBefore": [
+    "qq-participant:participant-a-ws"
+  ],
+  "seqBefore": 169,
+  "seqAfter": 454,
+  "bootstrapStillHasStack": true
+}

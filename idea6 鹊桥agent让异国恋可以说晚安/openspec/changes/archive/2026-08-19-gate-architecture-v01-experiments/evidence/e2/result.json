@@ -1,0 +1,46 @@
+{
+  "e2_1": {
+    "pass": true,
+    "browser_a_open": false,
+    "heartbeat": {
+      "heartbeat_id": "H-001",
+      "state": "RECONSIDERING",
+      "artifacts": [
+        {
+          "id": "voice_A_001",
+          "at": "23:00",
+          "state": "DELIVERED"
+        },
+        {
+          "id": "text_A_002",
+          "at": "00:00",
+          "state": "APPROVED"
+        },
+        {
+          "id": "text_A_003",
+          "at": "01:00",
+          "state": "APPROVED",
+          "text": "希望你已经睡着了"
+        }
+      ],
+      "candidate_03": {
+        "state": "STALE"
+      },
+      "last_event_id": "E17"
+    }
+  },
+  "e2_2": {
+    "pass": true,
+    "next_action": "SETTLE",
+    "stale": {
+      "state": "STALE"
+    }
+  },
+  "e2_pass": true,
+  "oracle": "Queqiao Store snapshot, not DSH Session",
+  "does_not_prove": [
+    "Queqiao Server 整机重启",
+    "PersonalSecret 存在服务器上",
+    "DSH Session 是 H-001 权威"
+  ]
+}

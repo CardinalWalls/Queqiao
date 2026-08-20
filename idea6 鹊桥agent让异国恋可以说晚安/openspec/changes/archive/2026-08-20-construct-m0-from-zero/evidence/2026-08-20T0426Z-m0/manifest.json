@@ -1,0 +1,9 @@
+{
+  "gitCommit": "aad1d9b88267b7d888bd1be57cfaf9315814a0c3",
+  "dshCommit": "99f6f02fecdb7dff40c3fbc9470f5907c29f74ca",
+  "expectedDshPin": "99f6f02fecdb7dff40c3fbc9470f5907c29f74ca",
+  "node": "22.20.0",
+  "pnpm": "11.7.0",
+  "fixtureVersion": "GS-01 frozen packet",
+  "origin": "http://127.0.0.1:8787"
+}

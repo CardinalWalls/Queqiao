@@ -1,0 +1,6 @@
+{
+  "event_id": "EX-OPEN-1",
+  "type": "ExperienceOpened",
+  "experienceId": "exp_cal_a",
+  "session_used": false
+}

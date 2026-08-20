@@ -1,0 +1,7 @@
+{
+  "method": "sessionPersistence.list()",
+  "dshSessionId": "qq-participant:participant-a-ws",
+  "materialized": false,
+  "listedIds": [],
+  "lastTurn": null
+}

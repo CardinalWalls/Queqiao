@@ -1,0 +1,21 @@
+{
+  "name": "queqiao",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": "22.20.x"
+  },
+  "scripts": {
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "start": "node scripts/start.mjs",
+    "test:demo-oracle": "node scripts/demo-oracle-gate.mjs",
+    "test:architecture": "node scripts/architecture-checks.mjs",
+    "test:gs01": "node scripts/gs01.mjs",
+    "test:05b": "node scripts/precondition-05b.mjs",
+    "test:sp01": "node scripts/sp-01.mjs",
+    "test:sp02": "node scripts/sp-02.mjs",
+    "test:sp05": "node scripts/sp-05.mjs",
+    "evidence:m0": "node scripts/evidence-m0.mjs"
+  }
+}

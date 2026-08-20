@@ -1,0 +1,14 @@
+{
+  "name": "@queqiao/dsh-participant-adapter",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@queqiao/dsh-pinned-runtime": "workspace:*",
+    "@queqiao/participant-agent": "workspace:*",
+    "@queqiao/queqiao-tools": "workspace:*"
+  }
+}

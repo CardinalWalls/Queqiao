@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>鹊桥</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <style>
+    body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    textarea { width: 100%; min-height: 6rem; }
+    button { font-size: 1rem; padding: 0.4rem 0.8rem; }
+    #status { min-height: 1.5rem; color: #333; }
+    #reply { white-space: pre-wrap; }
+    #count { font-size: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>鹊桥</h1>
+  <p>这是你的工作区。条数只来自已经写入数据库的记录，页面不会自己加一。</p>
+  <p>工作区条数：<strong id="count">1</strong></p>
+  <div id="stack"><ul id="items"><li>今晚方案交出去了。</li></ul></div>
+  <form id="form">
+    <label for="text">对 Agent 说</label>
+    <textarea id="text" name="text">把这句话先替我记在我自己的工作区里，不要给对方看：今晚方案交出去了。</textarea>
+    <p><button id="send" type="button">发给 Agent</button></p>
+  </form>
+  <p id="status"></p>
+  <p id="reply"></p>
+  <script>
+    const countEl = document.getElementById('count')
+    const stackEl = document.getElementById('stack')
+    const statusEl = document.getElementById('status')
+    const replyEl = document.getElementById('reply')
+    const sendEl = document.getElementById('send')
+    const textEl = document.getElementById('text')
+
+    function paintBootstrap(data) {
+      if (!data || typeof data.workingStackCount !== 'number') return
+      countEl.textContent = String(data.workingStackCount)
+      const items = data.workingStack || []
+      if (items.length === 0) {
+        stackEl.innerHTML = '<p id="empty">工作区还是空的。</p>'
+        return
+      }
+      stackEl.innerHTML = '<ul id="items">' + items.map(function (item) {
+        return '<li>' + String(item.content || '')
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;') + '</li>'
+      }).join('') + '</ul>'
+    }
+
+    async function loadCommitted() {
+      const res = await fetch('/api/bootstrap', { credentials: 'include' })
+      if (!res.ok) throw new Error('无法读取工作区（' + res.status + '）')
+      const data = await res.json()
+      paintBootstrap(data)
+      return data
+    }
+
+    document.getElementById('send').addEventListener('click', async function () {
+      sendEl.disabled = true
+      statusEl.textContent = '正在发给 Agent…'
+      replyEl.textContent = ''
+      try {
+        const sent = await fetch('/api/agent/messages', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            clientMessageId: crypto.randomUUID(),
+            text: textEl.value,
+          }),
+        })
+        const body = await sent.json()
+        if (!sent.ok) {
+          throw new Error(body.error || ('发送失败 ' + sent.status))
+        }
+        replyEl.textContent = (body.message && body.message.text) ? body.message.text : ''
+        const committed = await loadCommitted()
+        statusEl.textContent = '当前工作区 ' + committed.workingStackCount + ' 条。'
+      } catch (err) {
+        statusEl.textContent = String(err)
+      } finally {
+        sendEl.disabled = false
+      }
+    })
+
+    loadCommitted().catch(function (err) {
+      statusEl.textContent = String(err)
+    })
+  </script>
+</body>
+</html>

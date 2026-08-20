@@ -1,0 +1,41 @@
+{
+  "viewer": {
+    "displayName": "A"
+  },
+  "relation": {
+    "status": "INVITING"
+  },
+  "participant": {
+    "ordinal": 1,
+    "status": "CLAIMED"
+  },
+  "partnerSlot": {
+    "state": "INVITED_UNCLAIMED"
+  },
+  "package": {
+    "city": "Shanghai",
+    "timezone": "Asia/Shanghai",
+    "currentState": {
+      "label": "tired",
+      "selfReportedAt": 1787199998498
+    },
+    "recentEvent": {
+      "summary": "今晚刚把一个重要方案交出去",
+      "happenedAt": 1787199998498
+    },
+    "version": 1
+  },
+  "workingStackCount": 1,
+  "workingStack": [
+    {
+      "itemId": "56dd3beb-a470-4200-9f19-993f88fbc9e7",
+      "content": "我担心最近我们视频越来越少，但我现在还不想直接告诉她。",
+      "state": "ACTIVE",
+      "visibility": "OWNER_RUNTIME_ONLY"
+    }
+  ],
+  "activeInvite": {
+    "url": "http://127.0.0.1:8787/invite/QpI97e_qYtUZ5SWlI2aTa_BrRsoqwqnGzO8xifPnerI",
+    "expiresAt": 1787459210898
+  }
+}

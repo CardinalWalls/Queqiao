@@ -1,0 +1,16 @@
+{
+  "name": "@queqiao/http-gateway",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Queqiao walking-skeleton HTTP on the DSH host process. Not the product UI.",
+  "main": "./src/http-gateway.js",
+  "exports": {
+    ".": "./src/http-gateway.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

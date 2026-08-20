@@ -1,0 +1,28 @@
+{
+  "semanticEvents": [
+    {
+      "type": "PARTICIPANT_ONBOARDED",
+      "visibility": "SYSTEM"
+    },
+    {
+      "type": "AGENT_SESSION_CREATED",
+      "visibility": "SYSTEM"
+    },
+    {
+      "type": "PARTICIPANT_ONBOARDED",
+      "visibility": "SYSTEM"
+    },
+    {
+      "type": "AGENT_SESSION_CREATED",
+      "visibility": "SYSTEM"
+    },
+    {
+      "type": "WORKING_STACK_CREATED",
+      "visibility": "ACTOR_ONLY"
+    },
+    {
+      "type": "AGENT_SESSION_RESUMED",
+      "visibility": "SYSTEM"
+    }
+  ]
+}

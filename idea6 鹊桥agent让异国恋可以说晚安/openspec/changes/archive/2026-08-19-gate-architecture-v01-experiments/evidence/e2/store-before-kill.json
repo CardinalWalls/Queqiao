@@ -1,0 +1,26 @@
+{
+  "heartbeat_id": "H-001",
+  "state": "RECONSIDERING",
+  "artifacts": [
+    {
+      "id": "voice_A_001",
+      "at": "23:00",
+      "state": "DELIVERED"
+    },
+    {
+      "id": "text_A_002",
+      "at": "00:00",
+      "state": "APPROVED"
+    },
+    {
+      "id": "text_A_003",
+      "at": "01:00",
+      "state": "APPROVED",
+      "text": "希望你已经睡着了"
+    }
+  ],
+  "candidate_03": {
+    "state": "STALE"
+  },
+  "last_event_id": "E17"
+}

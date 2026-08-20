@@ -1,0 +1,16 @@
+{
+  "name": "@queqiao/dsh-runtime-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@queqiao/dsh-participant-adapter": "workspace:*",
+    "@queqiao/gateway-server": "workspace:*",
+    "@queqiao/persistence-sqlite": "workspace:*",
+    "@queqiao/queqiao-tools": "workspace:*",
+    "fastify": "5.11.3"
+  }
+}

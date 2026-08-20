@@ -1,0 +1,9 @@
+{
+  "created": true,
+  "participantId": "participant-a-ws",
+  "displayName": "A",
+  "dshSessionId": "qq-participant:participant-a-ws",
+  "bindOnClaimFile": "packages/dsh-participant-adapter/src/bind-on-claim.ts",
+  "sqlitePath": "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/idea6 鹊桥agent让异国恋可以说晚安/.runtime/queqiao/queqiao.sqlite3",
+  "setCookie": "qq_session=6778c78b2217f049b45f5cb8385815b7c0d8c2276dcc6c70ee100d169e1bc66a; Htt"
+}

@@ -1,0 +1,77 @@
+{
+  "participant": {
+    "id": "participant-a-ws",
+    "relation_id": "relation-ws06",
+    "user_id": "user-a-ws",
+    "ordinal": 1,
+    "status": "CLAIMED"
+  },
+  "binding": {
+    "participant_id": "participant-a-ws",
+    "dsh_session_id": "qq-participant:participant-a-ws",
+    "preset_id": "queqiao-participant",
+    "state": "ACTIVE",
+    "failure_code": null,
+    "last_started_at": 1787159763818,
+    "last_disposed_at": 1787159763818,
+    "created_at": 1787159760048,
+    "updated_at": 1787159763818,
+    "version": 2
+  },
+  "package": {
+    "participant_id": "participant-a-ws",
+    "schema_version": 1,
+    "city": "Shanghai",
+    "timezone": "Asia/Shanghai",
+    "current_state_json": "{\"label\":\"tired\",\"note\":\"just finished a long day\",\"selfReportedAt\":1787159760048}",
+    "recent_event_json": "{\"summary\":\"今晚刚把一个重要方案交出去 A_ONLY_CANARY_7F31\",\"happenedAt\":1787159760048,\"place\":\"Shanghai\",\"whyItMatters\":\"想让对方知道我忙完了\",\"desiredResponse\":\"一句晚安就够\"}",
+    "partner_hypothesis_json": "{\"summary\":\"她可能已经很累\",\"confidence\":\"medium\",\"source\":\"USER_HYPOTHESIS\"}",
+    "relationship_context_json": "{\"partnerCity\":\"Rome\",\"currentIntent\":\"想让她今晚睡前知道我终于忙完了\"}",
+    "version": 1,
+    "created_at": 1787159760048,
+    "updated_at": 1787159760048
+  },
+  "workingStack": [
+    {
+      "id": "81b6f674-e774-46c4-8ce0-69b2df3c6163",
+      "content": "今晚方案交出去了。",
+      "state": "ACTIVE",
+      "visibility": "OWNER_RUNTIME_ONLY",
+      "updated_at": 1787159762637
+    }
+  ],
+  "workingStackCount": 1,
+  "semanticEvents": [
+    {
+      "id": "19574cb4-55ac-4481-b942-fa5115533046",
+      "relation_id": "relation-ws06",
+      "actor_participant_id": "participant-a-ws",
+      "type": "WORKING_STACK_CREATED",
+      "payload_json": "{\"itemId\":\"81b6f674-e774-46c4-8ce0-69b2df3c6163\",\"visibility\":\"OWNER_RUNTIME_ONLY\"}",
+      "visibility": "ACTOR_ONLY",
+      "causation_id": null,
+      "correlation_id": null,
+      "occurred_at": 1787159762637,
+      "created_at": 1787159762637
+    },
+    {
+      "id": "96aa6966-98fb-4d8a-baf7-3c42a88843b4",
+      "relation_id": "relation-ws06",
+      "actor_participant_id": "participant-a-ws",
+      "type": "AGENT_SESSION_CREATED",
+      "payload_json": "{\"seq\":168}",
+      "visibility": "SYSTEM",
+      "causation_id": null,
+      "correlation_id": null,
+      "occurred_at": 1787159763818,
+      "created_at": 1787159763818
+    }
+  ],
+  "receipts": [
+    {
+      "operation_key": "9ca22881dc27f443a93733ed32c9b98ee28ae003002467f380014b7f6d681a45",
+      "tool_name": "working_stack.create",
+      "created_at": 1787159762637
+    }
+  ]
+}

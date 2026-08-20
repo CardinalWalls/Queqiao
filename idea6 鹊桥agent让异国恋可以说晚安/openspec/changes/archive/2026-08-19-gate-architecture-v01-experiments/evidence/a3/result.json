@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "no_pa": {
+    "relation_id": "R-001",
+    "night_entry": "assembled_from_allowlist",
+    "heartbeat": "H-001",
+    "complete": true,
+    "personal_agent_required": false,
+    "bridge_attached": false,
+    "bridge_kind": null
+  },
+  "with_stub_bridge": {
+    "relation_id": "R-001",
+    "night_entry": "assembled_from_allowlist",
+    "heartbeat": "H-001",
+    "complete": true,
+    "personal_agent_required": false,
+    "bridge_attached": true,
+    "bridge_kind": "hermes-stub"
+  },
+  "relation_core_hash_unchanged": true,
+  "does_not_prove": [
+    "真实 Hermes Personal Agent 已接入"
+  ]
+}

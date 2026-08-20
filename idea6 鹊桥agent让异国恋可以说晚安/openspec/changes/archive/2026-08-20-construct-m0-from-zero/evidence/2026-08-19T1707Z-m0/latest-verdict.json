@@ -1,0 +1,33 @@
+{
+  "firstTurnPass": true,
+  "firstTurn": {
+    "decision": "create",
+    "dshSessionId": "qq-participant:participant-a-ws",
+    "workingStackCountAfter": 1,
+    "tools": [
+      "invite_create",
+      "participant_update_state",
+      "working_stack_create",
+      "working_stack_list"
+    ],
+    "provider": "deepseek-official",
+    "model": "deepseek-v4-flash",
+    "listedIdsAfterDispose": [
+      "qq-participant:participant-a-ws"
+    ]
+  },
+  "updatedAt": "2026-08-19T17:16:41.430Z",
+  "evidenceDir": "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/idea6 鹊桥agent让异国恋可以说晚安/openspec/changes/construct-m0-from-zero/evidence/2026-08-19T1707Z-m0",
+  "walkingSkeletonGreen": true,
+  "resumePass": true,
+  "resume": {
+    "decision": "resume",
+    "dshSessionId": "qq-participant:participant-a-ws",
+    "listedIdsBefore": [
+      "qq-participant:participant-a-ws"
+    ],
+    "seqBefore": 169,
+    "seqAfter": 454,
+    "bootstrapStillHasStack": true
+  }
+}

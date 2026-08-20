@@ -1,0 +1,15 @@
+{
+  "name": "@queqiao/gateway-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@queqiao/application": "workspace:*",
+    "@queqiao/dsh-participant-adapter": "workspace:*",
+    "@queqiao/participant-agent": "workspace:*",
+    "@queqiao/persistence-sqlite": "workspace:*"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "path": "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/idea6 鹊桥agent让异国恋可以说晚安/.runtime/queqiao/queqiao.sqlite3",
+  "users": [
+    {
+      "id": "554bc327-3906-45fc-b71b-eb0705843829",
+      "display_name": "A"
+    },
+    {
+      "id": "13b4d8a7-7469-47d3-b302-904c3462f4ae",
+      "display_name": "A"
+    }
+  ],
+  "participants": [
+    {
+      "id": "9fbc2aaa-4ab8-46cf-ba4d-581099200e1c",
+      "relation_id": "db57b1d3-2b37-4eba-ac06-ff4c34462f60",
+      "ordinal": 1,
+      "status": "CLAIMED"
+    },
+    {
+      "id": "b88a3286-3eb8-4be6-8c54-539be9062530",
+      "relation_id": "bd72f61b-0316-49d7-95cd-e6a981b2a59b",
+      "ordinal": 1,
+      "status": "CLAIMED"
+    }
+  ],
+  "slots": [
+    {
+      "id": "0dcf8109-abfa-4037-8084-5bf4424eb751",
+      "relation_id": "db57b1d3-2b37-4eba-ac06-ff4c34462f60",
+      "state": "INVITED_UNCLAIMED",
+      "claimed_participant_id": null
+    },
+    {
+      "id": "29025146-d071-46d5-be9a-8e6ecf81d422",
+      "relation_id": "bd72f61b-0316-49d7-95cd-e6a981b2a59b",
+      "state": "INVITED_UNCLAIMED",
+      "claimed_participant_id": null
+    }
+  ],
+  "bindings": [
+    {
+      "participant_id": "9fbc2aaa-4ab8-46cf-ba4d-581099200e1c",
+      "state": "ACTIVE"
+    },
+    {
+      "participant_id": "b88a3286-3eb8-4be6-8c54-539be9062530",
+      "state": "ACTIVE"
+    }
+  ],
+  "packages": [
+    {
+      "participant_id": "9fbc2aaa-4ab8-46cf-ba4d-581099200e1c",
+      "city": "Shanghai",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "participant_id": "b88a3286-3eb8-4be6-8c54-539be9062530",
+      "city": "Shanghai",
+      "timezone": "Asia/Shanghai"
+    }
+  ],
+  "stack": [
+    {
+      "id": "56dd3beb-a470-4200-9f19-993f88fbc9e7",
+      "participant_id": "b88a3286-3eb8-4be6-8c54-539be9062530",
+      "content": "我担心最近我们视频越来越少，但我现在还不想直接告诉她。",
+      "visibility": "OWNER_RUNTIME_ONLY",
+      "state": "ACTIVE"
+    }
+  ],
+  "events": [
+    {
+      "type": "PARTICIPANT_ONBOARDED",
+      "visibility": "SYSTEM"
+    },
+    {
+      "type": "AGENT_SESSION_CREATED",
+      "visibility": "SYSTEM"
+    },
+    {
+      "type": "PARTICIPANT_ONBOARDED",
+      "visibility": "SYSTEM"
+    },
+    {
+      "type": "AGENT_SESSION_CREATED",
+      "visibility": "SYSTEM"
+    },
+    {
+      "type": "WORKING_STACK_CREATED",
+      "visibility": "ACTOR_ONLY"
+    },
+    {
+      "type": "AGENT_SESSION_RESUMED",
+      "visibility": "SYSTEM"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "method": "sessionPersistence.list()",
+  "cases": {
+    "absent": {
+      "materialized": false,
+      "decision": "create"
+    },
+    "completedLog": {
+      "materialized": true,
+      "discoveredByList": true
+    },
+    "crashWithoutQueqiaoMetadata": {
+      "firstDurableAtAfterClear": null,
+      "listedAfterClear": true,
+      "decision": "resume"
+    }
+  },
+  "evidenceDir": "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/idea6 鹊桥agent让异国恋可以说晚安/openspec/changes/construct-m0-from-zero/evidence/2026-08-19T1707Z-m0"
+}

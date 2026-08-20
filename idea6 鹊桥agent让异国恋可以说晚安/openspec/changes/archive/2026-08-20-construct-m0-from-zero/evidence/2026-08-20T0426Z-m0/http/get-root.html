@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>鹊桥</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <style>
+    body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    label { display: block; margin-top: 0.8rem; }
+    input, textarea, select { width: 100%; box-sizing: border-box; font: inherit; }
+    textarea { min-height: 5rem; }
+    button { font-size: 1rem; padding: 0.4rem 0.8rem; margin-top: 0.8rem; }
+    #status, .muted { min-height: 1.5rem; color: #333; }
+    #reply { white-space: pre-wrap; }
+    #count { font-size: 2rem; }
+    .badge { display: inline-block; background: #eef; padding: 0.15rem 0.5rem; border-radius: 999px; }
+    .invite-url { word-break: break-all; }
+</style>
+</head>
+<body>
+  <h1>给远在异国的 TA 写一封信</h1>
+  <p>先记下你是谁、今晚的状态，以及你想让对方知道的事。不用安装别的软件，也不用自己配置 Agent。</p>
+  <form id="form">
+    <label>你怎么称呼自己 <input name="displayName" value="A" required></label>
+    <label>你所在城市 <input name="city" value="Shanghai" required></label>
+    <label>时区 <input name="timezone" value="Asia/Shanghai" required></label>
+    <label>此刻状态 <input name="currentStateLabel" value="tired" required></label>
+    <label>状态备注 <input name="currentStateNote" value=""></label>
+    <label>最近发生的事 <textarea name="recentEvent">今晚刚把一个重要方案交出去</textarea></label>
+    <label>对方所在城市 <input name="partnerCity" value="Rome" required></label>
+    <label>你觉得对方现在怎样 <input name="partnerHypothesis" value="她可能已经很累" required></label>
+    <label>把握
+      <select name="confidence">
+        <option value="medium" selected>medium</option>
+        <option value="low">low</option>
+        <option value="high">high</option>
+      </select>
+    </label>
+    <label>今晚最想让对方知道 <textarea name="currentIntent">想让她今晚睡前知道我终于忙完了</textarea></label>
+    <p><button id="submit" type="submit">开始</button></p>
+  </form>
+  <p id="status"></p>
+  <script>
+    const form = document.getElementById('form')
+    const statusEl = document.getElementById('status')
+    const submitEl = document.getElementById('submit')
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault()
+      submitEl.disabled = true
+      statusEl.textContent = '正在建立你的关系身份…'
+      const data = new FormData(form)
+      try {
+        const sent = await fetch('/api/onboarding', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            idempotencyKey: crypto.randomUUID(),
+            displayName: data.get('displayName'),
+            city: data.get('city'),
+            timezone: data.get('timezone'),
+            currentState: {
+              label: data.get('currentStateLabel'),
+              note: data.get('currentStateNote') || undefined,
+            },
+            recentEvent: { summary: data.get('recentEvent') },
+            partnerCity: data.get('partnerCity'),
+            partnerHypothesis: {
+              summary: data.get('partnerHypothesis'),
+              confidence: data.get('confidence'),
+            },
+            currentIntent: data.get('currentIntent'),
+          }),
+        })
+        const body = await sent.json()
+        if (sent.status === 201 && body.agent && body.agent.message) {
+          sessionStorage.setItem('qq_first_agent', body.agent.message)
+          location.href = '/home'
+          return
+        }
+        if (sent.status === 503 && body.onboardingCommitted) {
+          sessionStorage.setItem('qq_agent_retry', '1')
+          location.href = '/home'
+          return
+        }
+        throw new Error(body.error || ('提交失败 ' + sent.status))
+      } catch (err) {
+        statusEl.textContent = String(err)
+        submitEl.disabled = false
+      }
+    })
+  </script>
+</body>
+</html>

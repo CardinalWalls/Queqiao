@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "session_gone": true,
+  "live_reresolved": true,
+  "canary_in_artifact": 0,
+  "does_not_prove": [
+    "DSH Session 是发布物",
+    "Eazo Schema = Manifest"
+  ]
+}

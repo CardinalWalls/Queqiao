@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "core_files": [
+    "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/idea6 鹊桥agent让异国恋可以说晚安/openspec/changes/gate-architecture-v01-experiments/harness/experience/calendar_core.py"
+  ],
+  "capabilities": {
+    "calendar-a-timezone": [
+      "calendar.core@1",
+      "calendar.timezone@1"
+    ],
+    "calendar-b-sleep": [
+      "calendar.core@1",
+      "calendar.timezone@1",
+      "wellbeing.sleep@1"
+    ],
+    "calendar-c-private": [
+      "calendar.core@1",
+      "calendar.timezone@1",
+      "wellbeing.private_constraint@1"
+    ]
+  },
+  "opened": true,
+  "core_copied_into_compiler": false,
+  "does_not_prove": [
+    "三个日历是三个独立产品 App",
+    "Eazo 已编译这些 Artifact"
+  ]
+}

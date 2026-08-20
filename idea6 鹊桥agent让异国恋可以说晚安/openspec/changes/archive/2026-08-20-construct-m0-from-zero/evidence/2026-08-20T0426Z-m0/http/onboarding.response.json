@@ -1,0 +1,33 @@
+{
+  "status": 201,
+  "json": {
+    "viewer": {
+      "displayName": "A"
+    },
+    "relation": {
+      "status": "INVITING"
+    },
+    "participant": {
+      "ordinal": 1
+    },
+    "partnerSlot": {
+      "state": "INVITED_UNCLAIMED"
+    },
+    "package": {
+      "city": "Shanghai",
+      "timezone": "Asia/Shanghai",
+      "currentState": {
+        "label": "tired",
+        "selfReportedAt": 1787199998498
+      },
+      "recentEvent": {
+        "summary": "今晚刚把一个重要方案交出去",
+        "happenedAt": 1787199998498
+      },
+      "version": 1
+    },
+    "agent": {
+      "message": "你好，我是你的鹊桥 Agent 👋 欢迎完成 onboarding。\n\n我先简单对一下你这边的情况，看看有没有理解对：\n\n- 你刚在今晚把一份重要的方案交了出去，松了一口气，人也有点累；\n- 你现在的想法是：**想让她今晚睡前就知道，你终于忙完了**。\n\n另外我这边有一条关于她的记录（只是推测，不是事实）：她今天可能也挺累的——所以这条「忙完了」的消息，时机和语气上可能值得拿捏一下。\n\n接下来你想先做什么？比如：\n\n1. **起草一条晚安消息**——告诉她你忙完了，今晚可以好好陪你；\n2. **确认邀请链接**——如果她还没进鹊桥，我可以先生成邀请链接发给她；\n3. 或者你心里另有安排，直接说。\n\n你想从哪个开始？"
+    }
+  }
+}

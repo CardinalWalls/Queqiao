@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>鹊桥</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <style>
+    body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    label { display: block; margin-top: 0.8rem; }
+    input, textarea, select { width: 100%; box-sizing: border-box; font: inherit; }
+    textarea { min-height: 5rem; }
+    button { font-size: 1rem; padding: 0.4rem 0.8rem; margin-top: 0.8rem; }
+    #status, .muted { min-height: 1.5rem; color: #333; }
+    #reply { white-space: pre-wrap; }
+    #count { font-size: 2rem; }
+    .badge { display: inline-block; background: #eef; padding: 0.15rem 0.5rem; border-radius: 999px; }
+    .invite-url { word-break: break-all; }
+</style>
+</head>
+<body>
+  <h1>鹊桥</h1>
+  <p>你是 <strong id="name">A</strong>。城市 Shanghai，时区 Asia/Shanghai，此刻 tired。</p>
+  <p>对方：<span class="badge" id="partner">等待加入</span></p>
+  <p>工作区条数：<strong id="count">0</strong></p>
+  <div id="stack"><p id="empty">工作区还是空的。</p></div>
+  <p id="retry" hidden>刚才没能连上 Agent。身份已经留下了，不用重填，再试一次对话即可。</p>
+  <form id="form">
+    <label for="text">对 Agent 说</label>
+    <textarea id="text" name="text">把这句话先替我记在我自己的工作区里，不要给对方看：今晚方案交出去了。</textarea>
+    <p><button id="send" type="button">发给 Agent</button></p>
+  </form>
+  <p>
+    <button id="invite" type="button">创建邀请</button>
+  </p>
+  <p class="invite-url" id="inviteUrl"></p>
+  <p id="status"></p>
+  <p id="reply"></p>
+  <script>
+    const countEl = document.getElementById('count')
+    const stackEl = document.getElementById('stack')
+    const statusEl = document.getElementById('status')
+    const replyEl = document.getElementById('reply')
+    const sendEl = document.getElementById('send')
+    const textEl = document.getElementById('text')
+    const nameEl = document.getElementById('name')
+    const partnerEl = document.getElementById('partner')
+    const inviteUrlEl = document.getElementById('inviteUrl')
+    const retryEl = document.getElementById('retry')
+    const first = sessionStorage.getItem('qq_first_agent')
+    if (first) {
+      replyEl.textContent = first
+      sessionStorage.removeItem('qq_first_agent')
+    }
+    if (sessionStorage.getItem('qq_agent_retry') === '1') {
+      retryEl.hidden = false
+      sessionStorage.removeItem('qq_agent_retry')
+    }
+
+    function paintBootstrap(data) {
+      if (!data) return
+      if (data.viewer && data.viewer.displayName) nameEl.textContent = data.viewer.displayName
+      if (data.partnerSlot) {
+        partnerEl.textContent = data.partnerSlot.state === 'CLAIMED' ? '对方已加入' : '等待加入'
+      }
+      if (typeof data.workingStackCount === 'number') countEl.textContent = String(data.workingStackCount)
+      const items = data.workingStack || []
+      if (items.length === 0) {
+        stackEl.innerHTML = '<p id="empty">工作区还是空的。</p>'
+      } else {
+        stackEl.innerHTML = '<ul id="items">' + items.map(function (item) {
+          const vis = item.visibility === 'OWNER_RUNTIME_ONLY' ? '（只放在你自己这边）' : ''
+          return '<li>' + String(item.content || '')
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;') + vis + '</li>'
+        }).join('') + '</ul>'
+      }
+      if (data.activeInvite && data.activeInvite.url) inviteUrlEl.textContent = data.activeInvite.url
+    }
+
+    async function loadCommitted() {
+      const res = await fetch('/api/bootstrap', { credentials: 'include' })
+      if (res.status === 401) {
+        location.href = '/'
+        throw new Error('尚未登录')
+      }
+      if (!res.ok) throw new Error('无法读取工作区（' + res.status + '）')
+      const data = await res.json()
+      paintBootstrap(data)
+      return data
+    }
+
+    document.getElementById('send').addEventListener('click', async function () {
+      sendEl.disabled = true
+      statusEl.textContent = '正在发给 Agent…'
+      try {
+        const sent = await fetch('/api/agent/messages', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            clientMessageId: crypto.randomUUID(),
+            text: textEl.value,
+          }),
+        })
+        const body = await sent.json()
+        if (!sent.ok) throw new Error(body.error || ('发送失败 ' + sent.status))
+        replyEl.textContent = (body.message && body.message.text) ? body.message.text : ''
+        retryEl.hidden = true
+        const committed = await loadCommitted()
+        statusEl.textContent = '当前工作区 ' + committed.workingStackCount + ' 条。'
+      } catch (err) {
+        statusEl.textContent = String(err)
+      } finally {
+        sendEl.disabled = false
+      }
+    })
+
+    document.getElementById('invite').addEventListener('click', async function () {
+      statusEl.textContent = '正在创建邀请…'
+      try {
+        const sent = await fetch('/api/invites', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ idempotencyKey: crypto.randomUUID(), expiresInHours: 72 }),
+        })
+        const body = await sent.json()
+        if (!sent.ok) throw new Error(body.error || ('邀请失败 ' + sent.status))
+        inviteUrlEl.textContent = body.url || ''
+        statusEl.textContent = '邀请已创建。打开这条链接只会看到是否有效，不会替对方加入。'
+      } catch (err) {
+        statusEl.textContent = String(err)
+      }
+    })
+
+    loadCommitted().catch(function (err) {
+      statusEl.textContent = String(err)
+    })
+  </script>
+</body>
+</html>

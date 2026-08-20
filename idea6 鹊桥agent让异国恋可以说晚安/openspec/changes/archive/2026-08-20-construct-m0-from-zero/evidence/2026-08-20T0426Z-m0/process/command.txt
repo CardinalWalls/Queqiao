@@ -1,0 +1,1 @@
+/Users/yetian/.local/share/fnm/node-versions/v22.20.0/installation/bin/node --import tsx/esm apps/cli/src/bin.ts --profile queqiao

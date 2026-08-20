@@ -1,0 +1,8 @@
+# Queqiao overlay: HTTP on the same process as dsh-base. Stock DSH web is not mounted.
+- insert:
+    - id: queqiao-http-gateway
+      name: '@queqiao/http-gateway'
+      inject: [agents]
+      config:
+        host: 127.0.0.1
+        port: 8787

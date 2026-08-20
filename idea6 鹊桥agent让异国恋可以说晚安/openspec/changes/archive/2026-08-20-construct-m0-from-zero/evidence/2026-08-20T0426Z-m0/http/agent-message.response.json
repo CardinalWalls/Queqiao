@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "json": {
+    "message": {
+      "role": "assistant",
+      "text": "记好了 ✅ 这条只存在你的私人工作区里，她看不到。\n\n内容是：「我担心最近我们视频越来越少，但我现在还不想直接告诉她。」\n\n需要的时候随时可以让我再调出来看，或者继续下一步——比如回到刚才说的「让她今晚睡前知道你忙完了」这件事。你想怎么继续？"
+    },
+    "domain": {
+      "packageVersion": 1,
+      "workingStackCount": 1,
+      "partnerSlotState": "INVITED_UNCLAIMED"
+    }
+  }
+}

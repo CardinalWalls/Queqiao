@@ -1,0 +1,4 @@
+  PID  PPID STARTED                      COMMAND
+51369 51352 Wed Aug 19 20:43:36 2026     /Users/yetian/.local/share/fnm/node-versions/v22.20.0/installation/bin/node --import tsx/esm apps/cli/src/bin.ts --profile queqiao
+COMMAND   PID   USER   FD   TYPE DEVICE SIZE/OFF     NODE NAME
+node    51369 yetian  cwd    DIR   1,18     1856 31155126 /Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/idea6 鹊桥agent让异国恋可以说晚安/vendor/deepseek-harness

@@ -1,0 +1,13 @@
+# 我是 idea6 实验运行时的忽略规则。提交计划文件时用我；判断架构文能不能入库时别拿我当隐私裁决。
+.DS_Store
+.dsh-queqiao-gate/
+runtime/dsh-home/
+.runtime/
+.env
+.env.*
+*.log
+__pycache__/
+.venv/
+node_modules/
+openspec/changes/gate-architecture-v01-experiments/evidence/**/*.jsonl
+openspec/changes/gate-architecture-v01-experiments/evidence/**/raw-model-*.txt

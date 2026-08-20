@@ -1,0 +1,26 @@
+{
+  "experienceId": "exp_cal_b",
+  "for": "participant_b",
+  "capabilities": [
+    "calendar.core@1",
+    "calendar.timezone@1",
+    "wellbeing.sleep@1"
+  ],
+  "bindings": {
+    "timezone_a": {
+      "kind": "literal"
+    },
+    "timezone_b": {
+      "kind": "literal"
+    },
+    "sleep_window": {
+      "kind": "literal"
+    }
+  },
+  "policy": {
+    "privateReasoning": "never_expose",
+    "refreshStateOnOpen": true
+  },
+  "renderer": "queqiao-native",
+  "eazo": "adapter-not-domain"
+}

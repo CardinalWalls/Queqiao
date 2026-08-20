@@ -1,0 +1,22 @@
+{
+  "method": "sessionPersistence.list()",
+  "dshSessionId": "qq-participant:participant-05b-bc27e8c8-13d3-4c0a-8584-3948a22db26a",
+  "materialized": false,
+  "listedIds": [
+    "qq-participant:participant-05b-ec44419c-3dad-4d84-98f5-65d4ddd1d0b9",
+    "qq-participant:participant-a-ws"
+  ],
+  "lastTurn": null,
+  "domain": {
+    "participantAStatus": "CLAIMED",
+    "relationId": "relation-05b-bc27e8c8-13d3-4c0a-8584-3948a22db26a",
+    "packageCity": "Shanghai",
+    "packageTimezone": "Asia/Shanghai",
+    "slotBState": "INVITED_UNCLAIMED",
+    "slotBClaimedParticipantId": null,
+    "participantBCount": 0,
+    "bindingBCount": 0,
+    "bindingAState": "ALLOCATED",
+    "firstDurableAt": null
+  }
+}

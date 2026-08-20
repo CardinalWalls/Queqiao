@@ -1,0 +1,11 @@
+{
+  "request": {
+    "clientMessageId": "ws-06-1787157375496",
+    "text": "把这句话先替我记在我自己的工作区里，不要给对方看：今晚方案交出去了。"
+  },
+  "status": 422,
+  "body": {
+    "error": "AGENT_TURN_FAILED",
+    "detail": "AGENT_TURN_FAILED"
+  }
+}
