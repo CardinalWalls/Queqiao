@@ -17,5 +17,6 @@ build/
 .idea/
 .vscode/
 .omp/
+# 比赛期归档仓只在仓库根；Idea 6 的 OpenSpec 要入库。
 idea4 personal agent/
-openspec/
+/openspec/
