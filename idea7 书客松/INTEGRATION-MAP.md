@@ -13,7 +13,8 @@
 
 | 版本 | 日期 | 改动 |
 |---|---|---|
-| v1 | 2026-08-22 | 初版。Phase 0 落地后建表。 |
+| v1 | 2026-08-22 | 初版。Phase 0 落地后建表。按上游目录正向映射，机械。 |
+| **v2** | **2026-08-22** | **反向盘点（owner 反馈触发）**：从 Idea 7 当前真实缺口出发，重新决定采纳/适配形式。**缩减**：Phase 1 由 4 个 Adopt skill 减为 2 个（`information-hierarchy` / `shared-dao` 改为 Adapt 进现有文档，避免 skill 膨胀）；Phase 2 由"3 处 Adapt"扩展为"6 处 Adapt"（覆盖 runs/README、DATA-STORE 主体识别、reader-guide 信息层级、INTERACTION-MODEL 五态、WE-DYNAMIC brainstorm+outliner、OWNER-FEEDBACK 分类）。v1 决策矩阵保留作历史记录；v2 是当前权威。 |
 
 ---
 
@@ -47,8 +48,8 @@
 | 10 | `reader-sim` | `reader-guide` §Workflow | **Adapt** | moment-by-moment reader reaction 作为可选细化模式 |
 | 11 | `character-sim` | — | **Skip** | 真实数据 vs 虚构角色；冲突 |
 | 12 | `llm-writing` | **新** `.agents/skills/llm-writing/SKILL.md` | **Adopt** | 拦截 LLM 默认；与 Idea 7 的 level discipline + 隐私 4 档互补 |
-| 13 | `shared-dao` | **新** `.agents/skills/shared-dao/SKILL.md` | **Adopt** | 别名 + ID + 歧义消解流程化；引用 `RELATIONSHIP-MODEL.md` / `SAMPLE-DATA.md` |
-| 14 | `information-hierarchy` | **新** `.agents/skills/information-hierarchy/SKILL.md` | **Adopt** | 与 reader-guide 互补：reader-guide 问"读者想什么"，information-hierarchy 问"层级怎么排" |
+| 13 | `shared-dao` | `DATA-STORE.md` §"主体识别 + 别名约定"段 | **Adapt** | **v2 调整**：别名 + 歧义消解是约定不是工作流，**写进 DATA-STORE.md 一段**即可，不必单独成 skill；引用 `RELATIONSHIP-MODEL.md` / `SAMPLE-DATA.md` |
+| 14 | `information-hierarchy` | `reader-guide` §Workflow 末段 + `BOOK-DESIGN-PRINCIPLES.md` | **Adapt** | **v2 调整**：信息层级是方法不是工作流，**融进 reader-guide §"层级检查"段** + BOOK-DESIGN-PRINCIPLES.md §三原则 即可，避免 skill 膨胀 |
 | 15 | `kb-management` | （不新增 skill） | **Adapt** | Idea 7 三库 = kb 角色，已成型；概念借鉴不引入工具 |
 | 16 | `structured-artifact` | **新** `idea7-data/runs/README.md` | **Adapt** | 数据-方法分离模式（data-case.json + method-case.md）规范化为 README |
 | 17 | `reflect` | `OWNER-FEEDBACK-LOG.md` §"反馈类型分类" | **Adapt** | 反思模式借鉴；写进现有文档 |
@@ -59,6 +60,32 @@
 | 22 | `intent-modeling` | — | **Skip** | 当前阶段不相关 |
 | 23 | `knowledge-layers` | — | **Skip** | Idea 7 三库 = 知识层；不重复 |
 | 24 | `project-setup` | — | **Skip** | Idea 7 已建立结构 |
+
+---
+
+## 1.5 · 反向盘点（v2 owner 反馈触发）
+
+v1 是"上游有什么 → 怎么对 Idea 7"——**正向机械映射**，导致计划里要单独落 4 个 Adopt skill，其中 2 个（`information-hierarchy` / `shared-dao`）本质上是"方法 / 约定"而不是"工作流"，没必要单独成 skill。
+
+v2 改为**反向盘点**："Idea 7 当前**真实缺口** → 上游哪条方法论能补 → 借鉴形式（Adopt / Adapt / 方法论 / Skip）"。
+
+| Idea 7 当前缺口 | 在哪里 | 上游对应 | 借鉴形式 |
+|---|---|---|---|
+| 侧写评估闭环无 skill | `SIDEWRITE-PLAN.md` §评估检查（待回填） | `story-review` 七档 + `critic` + `editor` | **Adopt** `sidewrite-review` skill |
+| level + 隐私 4 档的"反 LLM 默认"未成 skill | `book-writing` R1-R6 + `DATA-STORE` | `llm-writing` 拦截非刻意默认 | **Adopt** `llm-writing` skill |
+| runs/ 子目录命名不一致 | `idea7-data/runs/` | `structured-artifact` 数据-方法分离 | **Adapt** 写 `idea7-data/runs/README.md` |
+| 化名 + ID 规则散落 | `DATA-STORE` / `RELATIONSHIP-MODEL` | `shared-dao` 别名 + 歧义消解 | **Adapt** 写进 `DATA-STORE.md` §主体识别 |
+| 信息层级方法缺 | `reader-guide` + `BOOK-DESIGN-PRINCIPLES` | `information-hierarchy` | **Adapt** 融进 `reader-guide` + BOOK-DESIGN-PRINCIPLES |
+| 解释设计无方法 | `idea7-data/explanations/` | `creative-writing-modes` 五态 | **Adapt** 写进 `INTERACTION-MODEL.md` §五态副状态 |
+| brainstorm / outline 流程不规范 | `WE-DYNAMIC-WORKFLOW.md` §3-4 | `brainstormer` + `outliner` | **方法论借鉴** 写进 `WE-DYNAMIC-WORKFLOW.md` |
+| 跨内容事实连续性无检查 | dsc-1 投影一致性 vs 事实一致性分离 | `continuity-checker` | **方法论→plugin** 落 `cont-check` |
+| reader moment-by-moment 缺 | `reader-guide`（偏整体） | `reader-sim` | **方法论** 加进 `reader-guide` §Workflow 末段 |
+| feedback 分类无规范化 | `OWNER-FEEDBACK-LOG.md` | `reflect` | **Adapt** 写进 `OWNER-FEEDBACK-LOG.md` 顶部 |
+
+**v2 关键调整**：
+- Phase 1 由 4 个 Adopt skill 减为 **2 个**（只 `sidewrite-review` + `llm-writing` 是真工作流）
+- Phase 2 由 3 处 Adapt 扩展为 **6 处 Adapt**（覆盖上表 6 个 Adapt 行）
+- Skill 数量净增 = 2（v1 是 4，v2 是 2），prompt context 增量更小
 
 ---
 
@@ -83,12 +110,12 @@
 
 ## 3. Phase 划分（决策映射到落地阶段）
 
-| Phase | 决策 | 涉及条目 |
+| Phase | 决策 | 涉及条目（v2 调整后） |
 |---|---|---|
-| **Phase 0** | 镜像 + 决策表（本文 + `_extracted-haowjy-skills/`） | 全部 36 项决策的 v1 留档 |
-| **Phase 1** | 跨工序 skill（Adopt） | skills: 9（sidewrite-review）, 12（llm-writing）, 13（shared-dao）, 14（information-hierarchy） |
-| **Phase 2** | 工序适配 skill（Adapt 进现有文档） | skills: 2, 5, 6, 7, 8, 10, 16, 17；agents 方法论：3, 4, 5, 9, 10 |
-| **Phase 3** | Cordis Plugin | agent: 8（continuity-checker → `cont-check` plugin）；新增 `crit-loop` plugin（综合 critic + editor 方法论） |
+| **Phase 0** | 镜像 + 决策表 | `_extracted-haowjy-skills/` + `INTEGRATION-MAP.md` v1 ✅ 已提交（commit `8c46a8f`） |
+| **Phase 1** | 跨工序 skill（**2 个 Adopt**） | skills: 9（`sidewrite-review`）, 12（`llm-writing`） |
+| **Phase 2** | 工序适配（**6 处 Adapt 进现有文档**） | runs/README + DATA-STORE 主体识别 + reader-guide 信息层级 + INTERACTION-MODEL 五态 + WE-DYNAMIC brainstorm+outliner + OWNER-FEEDBACK 分类 |
+| **Phase 3** | Cordis Plugin（**2 个**） | `crit-loop`（综合 critic + editor）+ `cont-check`（continuity-checker） |
 | **Phase 4** | 端到端 round-trip 验证 | 整套整合 |
 
 ---
@@ -115,18 +142,23 @@
 - [ ] 所有改动都在 git commit 下
 - [ ] 不动任何现有文件
 
-### Phase 1（4 个 Adopt skill）
+### Phase 1（**2 个** Adopt skill）
 
-- [ ] `.agents/skills/` 下 4 个新目录存在
-- [ ] 4 个 SKILL.md 都能被 `skill` tool 加载
-- [ ] 4 处现有文档编辑只追加新章节
-- [ ] 现有 5 个 skill 的 frontmatter 不被改
+- [ ] `.agents/skills/` 下 **2 个**新目录存在（`sidewrite-review` + `llm-writing`）
+- [ ] 2 个 SKILL.md 都能被 `skill` tool 加载
+- [ ] 现有 4 个 skill 的 frontmatter 不被改
 
-### Phase 2（Adapt 进现有文档）
+### Phase 2（**6 处** Adapt 进现有文档）
 
-- [ ] 2 处现有文档编辑只追加新章节
-- [ ] `idea7-data/runs/README.md` 新建
+- [ ] **6 处**现有文档编辑只追加新章节：
+  1. `idea7-data/runs/README.md`（新建；structured-artifact）
+  2. `DATA-STORE.md` §主体识别（shared-dao）
+  3. `reader-guide` §Workflow（information-hierarchy + reader-sim）
+  4. `INTERACTION-MODEL.md` §五态（creative-writing-modes）
+  5. `WE-DYNAMIC-WORKFLOW.md` §3 + §4（brainstormer + outliner）
+  6. `OWNER-FEEDBACK-LOG.md` 顶部（reflect）
 - [ ] 现有 runs 子目录内容文件不动
+- [ ] `BOOK-DESIGN-PRINCIPLES.md` 不强求编辑（`writing-principles` 借鉴属可选深化）
 
 ### Phase 3（Cordis Plugin）
 
@@ -162,7 +194,7 @@
 2. owner 接受"上游 skill 借鉴而非照搬"的方向；若 owner 要求 wholesale import，需重写本决策矩阵。
 3. 上游 main 分支稳定（commit SHA 锁定 `fd7a3ad`）；后续若上游更新，重新走 Phase 0 决策矩阵。
 4. 现有 dsc-1 / bkl-7 / privacy plugin 思路不变；本计划**不**改它们的设计。
-5. Phase 1 推荐顺序：先 `llm-writing` + `sidewrite-review`（最关键缺口），跑通再 `information-hierarchy` + `shared-dao`。
+5. **v2 调整后**：Phase 1 = 2 个 Adopt skill（`sidewrite-review` + `llm-writing`）；`information-hierarchy` + `shared-dao` 改为 Adapt 进现有文档（避免 skill 膨胀）。
 6. Phase 3 plugin 形态推荐：dynamic（per session），与现有 dsc-1 / bkl-7 一致；若 owner 要求重启不丢则改 preset-level。
 7. `sidewrite-review` 七档推荐先上 "craft" + "reader-signal" 两档，跑通再补其余。
 
@@ -170,9 +202,9 @@
 
 ## 8. 开放问题（需 owner 决定）
 
-1. Phase 1 的 4 个 skill 是否一次到位？
-2. Phase 3 plugin 形态：dynamic vs preset-level？
-3. `sidewrite-review` 七档评估一次全上还是分批？
-4. 上游 commit SHA `fd7a3ad` 锁定还是要再更新？
-5. 借鉴完是否需要在新 PRESET 里挂这些 skill，还是保持 project-level `.agents/skills/`？
+1. **v2 调整已确认**：Phase 1 = 2 个 Adopt skill（`sidewrite-review` + `llm-writing`），其他全部 Adapt。
+2. Phase 3 plugin 形态：dynamic vs preset-level？（推荐 dynamic）
+3. `sidewrite-review` 七档评估一次全上还是分批？（推荐先 craft + reader-signal）
+4. 上游 commit SHA `fd7a3ad` 锁定还是要再更新？（推荐锁定）
+5. Phase 2 的 6 处 Adapt，是否可以并行/分批做？（推荐按依赖：先 runs/README + DATA-STORE 主体识别，再 reader-guide + INTERACTION-MODEL + WE-DYNAMIC + OWNER-FEEDBACK）
 

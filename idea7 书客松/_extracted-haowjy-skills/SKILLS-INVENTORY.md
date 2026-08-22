@@ -22,8 +22,8 @@
 | 10 | `reader-sim` | skill-only 首次读者模拟（指定 persona） | **Adapt** → 整合进 reader-guide §Workflow |
 | 11 | `character-sim` | skill-only 角色对话（声音 / 关系测试） | **Skip** — Idea 7 用真实数据，不模拟虚构角色 |
 | 12 | `llm-writing` | 有意语言纪律：拦截非刻意的 LLM 默认；保留刻意的留白 / 省略 / 重复 / 节奏 | **Adopt** → 落 `.agents/skills/llm-writing/SKILL.md` |
-| 13 | `shared-dao` | 共享词典：canonical 故事术语 / aliases / 歧义消解 | **Adapt** → 落 `.agents/skills/shared-dao/SKILL.md` |
-| 14 | `information-hierarchy` | 信息层级方法 | **Adapt** → 落 `.agents/skills/information-hierarchy/SKILL.md` |
+| 13 | `shared-dao` | 共享词典：canonical 故事术语 / aliases / 歧义消解 | **Adapt** → 写进 `DATA-STORE.md` §主体识别（**v2 调整**：不必单独成 skill，是约定不是工作流） |
+| 14 | `information-hierarchy` | 信息层级方法 | **Adapt** → 融进 `reader-guide` + `BOOK-DESIGN-PRINCIPLES.md`（**v2 调整**：不必单独成 skill，是方法不是工作流） |
 | 15 | `kb-management` | 知识库目录结构管理 | **Adapt** → 概念借鉴（Idea 7 三库已成型） |
 | 16 | `structured-artifact` | 结构化产物（事实-方法分离模式） | **Adapt** → 写进 idea7-data/runs/README.md |
 | 17 | `reflect` | 反思 / 复盘 | **Adapt** → 写进 OWNER-FEEDBACK-LOG.md 反馈分类 |
@@ -62,11 +62,14 @@
 
 | 决策 | skills | agents | 合计 |
 |---|---|---|---|
-| Adopt（落 Idea 7 独立 skill） | 3（`sidewrite-review` / `llm-writing` + 待定 2） | 0 | 3-5 |
-| Adapt（整合进现有 Idea 7 文档 / 文档章节） | 8-10 | 5（方法论借鉴） | 13-15 |
-| Skip（不引入） | 11-13 | 6-7 | 17-20 |
+| **Adopt（落 Idea 7 独立 skill）** | **2**（`sidewrite-review` + `llm-writing`，v2 缩减） | 0 | **2** |
+| **Adapt（整合进现有 Idea 7 文档 / 文档章节）** | **10**（v2 扩展：含 runs/README、DATA-STORE 主体识别、reader-guide 信息层级、INTERACTION-MODEL 五态、WE-DYNAMIC brainstorm+outliner、OWNER-FEEDBACK 分类、book-preview-consistency 引用等） | **5**（方法论借鉴：critic / editor / reader-sim / brainstormer / outliner） | **15** |
+| 方法论 → Cordis plugin | 0 | 1（continuity-checker → `cont-check`；新增 `crit-loop` 综合 critic+editor） | 1-2 |
+| Skip（不引入） | 12 | 6 | **18** |
 
-实际数字以 `INTEGRATION-MAP.md` v1 为准；本表为方向性概览。
+**v2 关键**：Phase 1 由 4 个 Adopt skill 减为 **2 个**（避免 skill 膨胀）；Phase 2 由 3 处 Adapt 扩展为 **6 处 Adapt**。
+
+完整决策矩阵见 `../INTEGRATION-MAP.md`（v2 权威）。
 
 ---
 
