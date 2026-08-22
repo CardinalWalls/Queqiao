@@ -3,8 +3,7 @@
   "source": "projected-from:pages-content.json (apply-run, render-ready)",
   "consistent": true,
   "violations": [
-    "we.situation（占位符文字当正文，已净化）",
-    "tonight.calendar（占位符文字当正文，已净化）"
+    "tonight.timezone（占位符文字当正文，已净化）"
   ],
   "report": [
     "graph 节点未被 tabular 字段直接覆盖（软报告）：period-chongqing, period-study, period-ld1, period-lijiang, period-ld2, plan-spain, plan-job, plan-site, plan-gift, event-farewell, event-three-plans, action-tonight"
@@ -13,13 +12,13 @@
     "cover": {
       "title": "1001 个晚安",
       "subtitle": "让人们在变化中也可以相爱",
-      "premise": "异国恋——上海/杭州与罗马之间，隔着六个小时。连一句晚安，都很难说出口。",
-      "whyGoodnight": "晚安是睡前把一天对齐、互相道别的话。异国恋的人不在场，连晚安都说不出口。这本书，是想把这句话说下去的尝试。",
+      "premise": "一对恋人，隔着时差生活。一个人入睡时，另一个人刚醒——连一句晚安，都很难说出口。",
+      "whyGoodnight": "晚安不是一句道别，是睡前把一天对齐、互相道别的那段时间。异国恋里，两个人不在同一个夜晚——这本书，就是想把这句说不出口的晚安，说下去。",
       "sources": {
         "title": "project:creator-confirmed 2026-08-22",
         "subtitle": "project:creator-confirmed 2026-08-22",
-        "premise": "pending-review:creator-stated 处境（待侧写审定）",
-        "whyGoodnight": "pending-review:creator-stated（待侧写审定）"
+        "premise": "cover-design:adjudicated 2026-08-22（方向 A，数据层罗马/6h）",
+        "whyGoodnight": "cover-design:adjudicated 2026-08-22（方向 A）"
       }
     },
     "we": {
@@ -37,13 +36,13 @@
           "timezone": "欧洲中部时间"
         }
       ],
-      "situation": "（缺）",
-      "situationSource": "blob:interview-v1 §2 + creator-stated；待侧写"
+      "situation": "异地第二年。没有见证，没有'在一起'的日常，未来也不确定。但痛苦不是分开的理由——'没必要分开，就已经在一起了'。",
+      "situationSource": "we-dynamic:adjudicated 2026-08-22（候选 B，privacy 裁掉信仰）"
     },
     "tonight": {
       "goal": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",
-      "timezone": "（投影自 blob:identity-and-now）",
-      "calendar": "（缺）",
+      "timezone": "（缺）",
+      "calendar": "（投影自 blob:identity-and-now）",
       "state": null,
       "words": null,
       "interaction": "你觉得，这是不是对那三个计划的回应？",

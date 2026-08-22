@@ -1,8 +1,7 @@
 {
-  "at": "2026-08-22T18:26:59.056Z",
+  "at": "2026-08-22T18:29:26.570Z",
   "violations": [
-    "we.situation（占位符文字当正文，已净化）",
-    "tonight.calendar（占位符文字当正文，已净化）"
+    "tonight.timezone（占位符文字当正文，已净化）"
   ],
   "consistent": false
 }
