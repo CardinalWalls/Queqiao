@@ -3,7 +3,7 @@
   "properties": {
     "id": {
       "description": "字段唯一 id，如 people.me.alias",
-      "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]]*$",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]:]*$",
       "title": "Id",
       "type": "string"
     },

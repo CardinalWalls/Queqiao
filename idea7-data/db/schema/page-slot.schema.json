@@ -3,7 +3,7 @@
   "properties": {
     "id": {
       "description": "槽位 id，如 cover.premise / we.people[0].alias",
-      "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]]*$",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]:]*$",
       "title": "Id",
       "type": "string"
     },

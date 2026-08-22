@@ -33,9 +33,9 @@ DB = BASE / "db"
 
 Level = Literal["status", "plan", "event", "fact", "time", "candidate"]
 State = Literal["confirmed", "candidate", "pending", "reference", "candidate-only"]
-NodeKind = Literal["person", "event", "period", "plan", "topic", "challenge"]
+NodeKind = Literal["person", "event", "period", "plan", "topic", "challenge", "slot"]
 
-ID_PATTERN = r"^[a-zA-Z][a-zA-Z0-9.\-\[\]]*$"
+ID_PATTERN = r"^[a-zA-Z][a-zA-Z0-9.\-\[\]:]*$"
 
 
 # ─────────────────────────────────────────────────────────────────────
@@ -133,6 +133,16 @@ class GraphFile(BaseModel):
     edges: list[Edge]
 
 
+class ProjectionFile(BaseModel):
+    """投影图：槽位节点 + projects_to 边（素材/主体 → 页面槽位）。"""
+
+    model_config = {"extra": "forbid"}
+    schema_: str = Field(alias="schema")
+    note: str | None = None
+    nodes: list[Node]
+    edges: list[Edge]
+
+
 class PageSlotsFile(BaseModel):
     model_config = {"extra": "forbid"}
     schema_: str = Field(alias="schema")
@@ -172,7 +182,8 @@ def load(path: Path):
 
 
 def check_references(fields: list[TabularField], nodes: list[Node], edges: list[Edge],
-                     slots: list[PageSlot], mappings: dict[str, str] | None = None) -> list[str]:
+                     slots: list[PageSlot], mappings: dict[str, str] | None = None,
+                     projection: ProjectionFile | None = None) -> list[str]:
     """第 2 层：引用完整性 + 映射一致性（JSON Schema 表达不强的部分）。"""
     problems: list[str] = []
     mappings = mappings or {}
@@ -195,10 +206,21 @@ def check_references(fields: list[TabularField], nodes: list[Node], edges: list[
         if e.to not in node_ids:
             problems.append(f"graph.edge {e.from_}->{e.to}: to 节点不存在")
 
-    # 2.3 节点未被任何 tabular 字段覆盖（软报告，不判失败）
-    covered = {n.id for n in nodes}
+    # 2.3 投影图一致性：projects_to 边 from=主体节点、to=槽位节点；槽位必须都来自 page-slots
+    if projection is not None:
+        proj_nodes = {n.id for n in projection.nodes}
+        proj_slot_ids = {n.id.removeprefix("slot:") for n in projection.nodes if n.kind == "slot"}
+        slot_ids = {s.id for s in slots}
+        for e in projection.edges:
+            if e.from_ not in node_ids:
+                problems.append(f"projection.edge {e.from_}->{e.to}: from 主体不存在于 graph.nodes")
+            if e.to not in proj_nodes:
+                problems.append(f"projection.edge {e.from_}->{e.to}: to 槽位不存在于投影图节点")
+        missing_slots = proj_slot_ids - slot_ids
+        if missing_slots:
+            problems.append(f"projection: 槽位节点不在 page-slots 清单中：{sorted(missing_slots)}")
+
     # 2.4 destination → 页面槽位（映射一致性核心）
-    slot_ids = {s.id for s in slots}
     for f in fields:
         dest = f.destination.strip()
         if dest not in slot_ids and dest not in mappings:
@@ -212,6 +234,14 @@ def main() -> None:
 
     fields = FieldsFile.model_validate(load(DB / "tabular" / "fields.json"))
     graph = GraphFile.model_validate(load(DB / "graph" / "nodes.json"))
+    projection_path = DB / "graph" / "projection.json"
+    projection = None
+    if projection_path.exists():
+        projection = ProjectionFile.model_validate(load(projection_path))
+        print(f"✅ 已加载投影图：{len(projection.nodes)} 槽位节点, {len(projection.edges)} 条 projects_to 边")
+    else:
+        print("⚠️ 尚未定义 projection.json（投影图）——投影一致性检查跳过")
+
     slots_file = DB / "schema" / "page-slots.json"
     if slots_file.exists():
         slots_data = PageSlotsFile.model_validate(load(slots_file))
@@ -222,7 +252,7 @@ def main() -> None:
         slots, mappings = [], {}
         print("⚠️ 尚未定义 page-slots.json（页面槽位清单）——映射一致性检查跳过")
 
-    problems = check_references(fields.fields, graph.nodes, graph.edges, slots, mappings)
+    problems = check_references(fields.fields, graph.nodes, graph.edges, slots, mappings, projection)
 
     print(f"\n校验结果：fields={len(fields.fields)} nodes={len(graph.nodes)} "
           f"edges={len(graph.edges)} problems={len(problems)}")

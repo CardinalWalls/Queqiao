@@ -3,7 +3,7 @@
     "additionalProperties": false,
     "properties": {
       "id": {
-        "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]]*$",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]:]*$",
         "title": "Id",
         "type": "string"
       },
@@ -14,7 +14,8 @@
           "period",
           "plan",
           "topic",
-          "challenge"
+          "challenge",
+          "slot"
         ],
         "title": "Kind",
         "type": "string"
@@ -38,12 +39,12 @@
     "properties": {
       "from": {
         "description": "起始节点 id",
-        "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]]*$",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]:]*$",
         "title": "From",
         "type": "string"
       },
       "to": {
-        "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]]*$",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]:]*$",
         "title": "To",
         "type": "string"
       },
