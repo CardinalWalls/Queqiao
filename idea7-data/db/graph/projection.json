@@ -111,6 +111,11 @@
       "id": "slot:we.timeOffset",
       "kind": "slot",
       "label": "两个时区作息错开展示"
+    },
+    {
+      "id": "slot:we.impressions",
+      "kind": "slot",
+      "label": "三句话印象（访谈原话）"
     }
   ],
   "edges": [
@@ -251,6 +256,12 @@
       "to": "slot:we.timeOffset",
       "relation": "projects_to",
       "source": "creator-stated（作息时刻，待提供）"
+    },
+    {
+      "from": "me",
+      "to": "slot:we.impressions",
+      "relation": "projects_to",
+      "source": "访谈原话（blob interview-v1）"
     }
   ]
 }

@@ -59,7 +59,8 @@
         "we.people[1].city",
         "we.people[1].profile",
         "we.situation",
-        "we.timeOffset"
+        "we.timeOffset",
+        "we.impressions"
       ],
       "source_level": "interview",
       "design_doc": "WE-DYNAMIC-WORKFLOW.md",

@@ -194,6 +194,15 @@
       "source_levels": [
         "time"
       ]
+    },
+    {
+      "id": "we.impressions",
+      "page": "we",
+      "label": "三句话印象（访谈原话，可展示）",
+      "required": false,
+      "source_levels": [
+        "candidate"
+      ]
     }
   ],
   "destination_mappings": {

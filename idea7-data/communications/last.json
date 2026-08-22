@@ -1,5 +1,5 @@
 {
-  "at": "2026-08-22T19:50:21.962Z",
+  "at": "2026-08-22T19:58:54.466Z",
   "pages": {
     "cover": {
       "title": "《一千零一个晚安》",
@@ -15,16 +15,45 @@
       "people": [
         {
           "name": "夏纳 · 上海 / 杭州",
-          "profile": null
+          "profile": {
+            "identityLine": "数字游民",
+            "weekRythm": "5 天上班，2 天休息",
+            "hobbies": "做饭、看综艺"
+          }
         },
         {
           "name": "英扎 · 罗马",
-          "profile": null
+          "profile": {
+            "identityLine": "留学生",
+            "weekRythm": "上课 / 自习，按学期走",
+            "hobbies": "桌游"
+          }
         }
       ],
       "period": "异地第二年",
       "situation": "异地第二年。两个人隔着时差，各自过着各自的日子。这段关系每天在流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。",
-      "timeOffset": null
+      "timeOffset": {
+        "offsetHours": 6,
+        "me": {
+          "wake": "7:00",
+          "sleep": "23:00",
+          "goodMorning": "7:30",
+          "goodNight": "23:00",
+          "timezone": "上海 UTC+8"
+        },
+        "her": {
+          "wake": "13:00",
+          "sleep": "5:00",
+          "goodMorning": "13:30",
+          "goodNight": "5:00",
+          "timezone": "罗马 UTC+2"
+        },
+        "reading": "我的早安是她的凌晨；我的晚安是她的下午"
+      },
+      "impressions": [
+        "我们是不是怪胎，这样也能谈",
+        "不要输给自己"
+      ]
     },
     "tonight": {
       "interaction": "你觉得，这是不是对那三个计划的回应？",
