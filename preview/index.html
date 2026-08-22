@@ -39,8 +39,18 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
     '<div class="story"><p>' + esc(c.situation) + '</p></div>' + field('cover.situation', c.situation) + '<div class="story" style="margin-top:12px"><ul>' + (Array.isArray(c.gameplay) ? c.gameplay.map(function(g){return '<li>' + esc((g && typeof g === 'object' && 'text' in g) ? g.text : g) + '</li>'}).join('') : '<li>' + esc((c.gameplay && typeof c.gameplay === 'object' && 'text' in c.gameplay) ? c.gameplay.text : c.gameplay) + '</li>') + '</ul></div>' + field('cover.gameplay', JSON.stringify(c.gameplay))
   );
   html += page('目标 · 让我们具体',
-    w.people.map(p => '<div style="margin-bottom:18px"><div style="font-size:24px;font-weight:600">' + esc(p.alias) + '</div><div style="font-size:14px;color:#9a9a9a">' + esc(p.city) + ' · ' + esc(p.timezone) + '</div>' + field('people.' + p.id + '.alias', p.alias) + field('people.' + p.id + '.city', p.city) + field('people.' + p.id + '.timezone', p.timezone) + '</div>').join('') +
-    '<div class="story" style="margin-top:10px">' + esc(w.situation || '（缺）') + '</div>' + field('we.situation', w.situation, !w.situation)
+    w.people.map(p => {
+      var prof = (p.profile && typeof p.profile === 'object') ? p.profile : {};
+      return '<div style="margin-bottom:18px"><div style="font-size:24px;font-weight:600">' + esc(p.alias) + '</div><div style="font-size:14px;color:#9a9a9a">' + esc(p.city) + ' · ' + esc(p.timezone) + '</div>' +
+        (prof.identityLine ? '<div style="font-size:14px;color:#555;margin-top:4px">' + esc(prof.identityLine) + '</div>' : '') +
+        (prof.weekRythm ? '<div style="font-size:13px;color:#777">一周：' + esc(prof.weekRythm) + '</div>' : '') +
+        (prof.hobbies ? '<div style="font-size:13px;color:#777">爱好：' + esc(prof.hobbies) + '</div>' : '') +
+        field('people.' + p.id + '.alias', p.alias) + field('people.' + p.id + '.city', p.city) + '</div>'
+    }).join('') +
+    '<div style="font-size:13px;color:#777;margin:4px 0 10px">' + esc(w.period || '') + '</div>' +
+    '<div class="story" style="margin-top:10px">' + esc(w.situation || '（缺）') + '</div>' + field('we.situation', w.situation, !w.situation) +
+    (w.timeOffset && w.timeOffset.reading ? '<div class="story" style="margin-top:12px;color:#8b5cf6">' + esc(w.timeOffset.reading) + '</div>' + field('we.timeOffset', w.timeOffset.reading) : '') +
+    (w.impressions && w.impressions.length ? '<div class="story" style="margin-top:14px"><div style="font-size:13px;color:#777;margin-bottom:6px">三句话印象</div>' + w.impressions.map(function(i){return '<div style="margin:4px 0">' + esc(i) + '</div>'}).join('') + '</div>' + field('we.impressions', w.impressions.join(' / ')) : '')
   );
   html += page('目标 · ' + t.goal,
     '<div class="tonight">' +
