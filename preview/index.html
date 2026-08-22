@@ -36,7 +36,7 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
   let html = '';
   html += page('目标 · 立住书',
     '<h1>' + esc(c.title) + '</h1><div class="subtitle">' + esc(c.subtitle) + '</div>' +
-    '<div class="story"><p>' + esc(c.premise) + '</p></div>' + field('cover.premise', c.premise) +
+    '<div class="story"><p>' + esc(c.situation) + '</p></div>' + field('cover.situation', c.situation) + '<div class="story" style="margin-top:12px"><p>' + esc(c.gameplay) + '</p></div>' + field('cover.gameplay', c.gameplay) +
     '<div class="story" style="margin-top:12px"><p>' + esc(c.whyGoodnight) + '</p></div>' + field('cover.whyGoodnight', c.whyGoodnight)
   );
   html += page('目标 · 让我们具体',

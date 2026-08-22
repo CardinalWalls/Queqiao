@@ -1,5 +1,5 @@
 {
-  "at": "2026-08-22T18:29:29.790Z",
+  "at": "2026-08-22T19:04:00.885Z",
   "note": "第二层（渲染就绪检查）：五条标准=非空/无禁词/非占位符/来源confirmed/来自数据层。done=五条全过。循环直到每页 done。",
   "pages": [
     {
@@ -8,7 +8,8 @@
       "ready": [
         "cover.title",
         "cover.subtitle",
-        "cover.premise",
+        "cover.situation",
+        "cover.gameplay",
         "cover.whyGoodnight"
       ],
       "issues": []

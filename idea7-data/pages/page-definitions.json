@@ -1,7 +1,13 @@
 {
   "schema": "page-definitions-v1",
   "note": "整本书的页面定义集（第一层：布局）。综合自 PAGES-DESIGN / PAGES-SCHEMA / READER-GUIDE-OUTPUT / BOOK-DESIGN-PRINCIPLES / COVER-DESIGN / WE-DYNAMIC-WORKFLOW / PITCH。每页：角色 + 目标 + 读者四问 + 层级 + 数据槽位 + 来源层 + 状态。不新发明页面，只归拢已有定义。",
-  "order": ["cover", "we", "tonight", "timeline", "topics"],
+  "order": [
+    "cover",
+    "we",
+    "tonight",
+    "timeline",
+    "topics"
+  ],
   "pages": [
     {
       "id": "cover",
@@ -16,10 +22,16 @@
       "hierarchy": {
         "subject": "书名 + 一个画面/一句话（处境先行）",
         "sub": "副标题：让人们在变化中也可以相爱",
-        "body": "2–3 句处境（premise + whyGoodnight）",
+        "body": "2 句：处境（situation）+ 玩法（gameplay）——两段分开",
         "meta": "无"
       },
-      "slots": ["cover.title", "cover.subtitle", "cover.premise", "cover.whyGoodnight"],
+      "slots": [
+        "cover.title",
+        "cover.subtitle",
+        "cover.situation",
+        "cover.gameplay",
+        "cover.whyGoodnight"
+      ],
       "source_level": "project",
       "design_doc": "COVER-DESIGN.md",
       "state": "defined"
@@ -40,7 +52,15 @@
         "body": "关系处境侧写 3–5 句（结构精炼，动线）",
         "meta": "时区/时差（细节，最小）"
       },
-      "slots": ["we.people[0].alias", "we.people[0].city", "we.people[0].timezone", "we.people[1].alias", "we.people[1].city", "we.people[1].timezone", "we.situation"],
+      "slots": [
+        "we.people[0].alias",
+        "we.people[0].city",
+        "we.people[0].timezone",
+        "we.people[1].alias",
+        "we.people[1].city",
+        "we.people[1].timezone",
+        "we.situation"
+      ],
       "source_level": "interview",
       "design_doc": "WE-DYNAMIC-WORKFLOW.md",
       "state": "defined"
@@ -61,7 +81,14 @@
         "body": "交互问题一句（邀请她回应）",
         "meta": "时间/时差（第四级细节，不作主体）"
       },
-      "slots": ["tonight.goal", "tonight.timezone", "tonight.calendar", "tonight.state", "tonight.words", "tonight.interaction"],
+      "slots": [
+        "tonight.goal",
+        "tonight.timezone",
+        "tonight.calendar",
+        "tonight.state",
+        "tonight.words",
+        "tonight.interaction"
+      ],
       "source_level": "interview",
       "design_doc": "PITCH P3 + INTERACTION-MODEL",
       "state": "defined"
@@ -82,7 +109,9 @@
         "body": "（无/长文入口）",
         "meta": "单元元信息"
       },
-      "slots": ["timeline.periods"],
+      "slots": [
+        "timeline.periods"
+      ],
       "source_level": "interview",
       "design_doc": "PAGES-DESIGN P5",
       "state": "defined"
@@ -103,7 +132,9 @@
         "body": "（待采集）",
         "meta": "状态"
       },
-      "slots": ["topics.list"],
+      "slots": [
+        "topics.list"
+      ],
       "source_level": "interview",
       "design_doc": "PAGES-DESIGN P6",
       "state": "gap（数据缺：待访谈采集可分享话题）"
