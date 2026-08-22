@@ -66,8 +66,12 @@
       }
     ],
     "situation": {
-      "value": "异地第二年。这段关系每天流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。痛苦不是分开的理由——没必要分开，就已经在一起了。",
-      "source": "we-dynamic: rewrite 2026-08-22（基于 core-understanding S1/S2）"
+      "value": "两个人隔着时差，各自过着各自的日子。这段关系每天在流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。",
+      "source": "we-dynamic: rewrite 2026-08-22（基于 core-understanding S1，目的=读者感到特别）"
+    },
+    "period": {
+      "value": "异地第二年",
+      "source": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）"
     }
   },
   "tonight": {

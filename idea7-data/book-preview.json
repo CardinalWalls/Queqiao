@@ -1,5 +1,5 @@
 {
-  "schema": "pages-schema-v8",
+  "schema": "pages-schema-v9",
   "source": "projected-from:pages-content.json (apply-run, render-ready)",
   "consistent": false,
   "violations": [
@@ -50,8 +50,10 @@
           "timezone": "欧洲中部时间"
         }
       ],
-      "situation": "异地第二年。这段关系每天流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。痛苦不是分开的理由——没必要分开，就已经在一起了。",
-      "situationSource": "we-dynamic: rewrite 2026-08-22（基于 core-understanding S1/S2）"
+      "period": "异地第二年",
+      "periodSource": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）",
+      "situation": "两个人隔着时差，各自过着各自的日子。这段关系每天在流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。",
+      "situationSource": "we-dynamic: rewrite 2026-08-22（基于 core-understanding S1，目的=读者感到特别）"
     },
     "tonight": {
       "goal": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",

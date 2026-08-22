@@ -91,7 +91,7 @@
     {
       "id": "we.situation",
       "page": "we",
-      "label": "关系处境（结构精炼侧写，动线）",
+      "label": "关系侧写（目的：让读者感到这两个人有点特别——解释层）",
       "required": true,
       "source_levels": [
         "status",
@@ -166,6 +166,15 @@
       "required": false,
       "source_levels": [
         "candidate"
+      ]
+    },
+    {
+      "id": "we.period",
+      "page": "we",
+      "label": "异地第几年（宏观状态，对整体关系的描述）",
+      "required": true,
+      "source_levels": [
+        "status"
       ]
     }
   ],

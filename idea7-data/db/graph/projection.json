@@ -96,6 +96,11 @@
       "id": "slot:topics.list",
       "kind": "slot",
       "label": "正在讨论的话题"
+    },
+    {
+      "id": "slot:we.period",
+      "kind": "slot",
+      "label": "异地第几年（宏观状态）"
     }
   ],
   "edges": [
@@ -218,6 +223,12 @@
       "to": "slot:topics.list",
       "relation": "projects_to",
       "source": "creator-stated"
+    },
+    {
+      "from": "me",
+      "to": "slot:we.period",
+      "relation": "projects_to",
+      "source": "creator-stated（异地第二年，timeline 时期）"
     }
   ]
 }
