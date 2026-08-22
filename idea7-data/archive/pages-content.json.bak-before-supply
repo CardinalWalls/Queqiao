@@ -1,0 +1,130 @@
+{
+  "schema": "pages-content-v1",
+  "note": "页面内容的唯一数据源（带 source）。Plugin 从这里投影，不硬编码。每个字段必须有 source；无 source 的字段不允许渲染。",
+  "cover": {
+    "title": {
+      "value": "《一千零一个晚安》",
+      "source": "feedback#11: 书名号+汉字数字（2026-08-22）"
+    },
+    "subtitle": {
+      "value": "让时差变成一种呼吸",
+      "source": "feedback#11 方向 + 2026-08-22 负责人选：呼吸意象短句"
+    },
+    "situation": {
+      "value": "一对异国恋人，隔着时差。连一句晚安，都很难说出口。",
+      "source": "feedback#12（处境说晚安）+ core-understanding 原话「我们连晚安都不说」"
+    },
+    "gameplay": {
+      "value": [
+        {
+          "text": "你写一封信进来——每次晚安，都是一封信",
+          "source": "proposal（读者通过写一封信进入；每次晚安变成一封信或一本书）"
+        },
+        {
+          "text": "信里的细节，由她补上她那一面",
+          "source": "04-book（留给她补上她那一面；她接过去补上她的理解与回应）"
+        },
+        {
+          "text": "一来一回，这本书继续长下去",
+          "source": "INTERACTION-MODEL（她回应→状态更新→回写模型→书继续长）"
+        }
+      ],
+      "note": "玩法三条均来自设计文档（proposal/04-book/INTERACTION-MODEL），非创作"
+    }
+  },
+  "we": {
+    "people": [
+      {
+        "id": "me",
+        "alias": {
+          "value": "夏纳",
+          "source": "blob:identity-and-now"
+        },
+        "city": {
+          "value": "上海 / 杭州",
+          "source": "blob:identity-and-now"
+        },
+        "timezone": {
+          "value": "东八区",
+          "source": "blob:identity-and-now"
+        },
+        "profile": {
+          "value": null,
+          "note": "缺：我的基本介绍（身份行/一周生活/爱好）——待你提供"
+        }
+      },
+      {
+        "id": "her",
+        "alias": {
+          "value": "英扎",
+          "source": "blob:identity-and-now"
+        },
+        "city": {
+          "value": "罗马",
+          "source": "blob:identity-and-now"
+        },
+        "timezone": {
+          "value": "欧洲中部时间",
+          "source": "blob:identity-and-now"
+        },
+        "profile": {
+          "value": null,
+          "note": "缺：她的基本介绍（身份行/一周生活/爱好）——待你提供"
+        }
+      }
+    ],
+    "situation": {
+      "value": "异地第二年。两个人隔着时差，各自过着各自的日子。这段关系每天在流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。",
+      "period": "异地第二年",
+      "periodSource": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）",
+      "source": "we-dynamic: 解读运算 2026-08-22（基于 core-understanding S1，含 period 子字段）"
+    },
+    "timeOffset": {
+      "value": null,
+      "note": "缺：两个时区作息错开展示（起床/睡觉/早安/晚安时刻）——待你提供"
+    }
+  },
+  "tonight": {
+    "goal": {
+      "value": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",
+      "source": "creator-stated 2026-08-22（第三页定义）"
+    },
+    "timezone": {
+      "value": "（投影自 blob:identity-and-now）",
+      "source": "blob:identity-and-now"
+    },
+    "calendar": {
+      "value": "（投影自 blob:identity-and-now）",
+      "source": "blob:identity-and-now"
+    },
+    "state": {
+      "value": null,
+      "source": null,
+      "note": "缺：两个人的状态（待访谈/待提供）"
+    },
+    "words": {
+      "value": null,
+      "source": null,
+      "note": "缺：想对对方说的话（边界，不追问）"
+    },
+    "interaction": {
+      "value": "你觉得，这是不是对那三个计划的回应？",
+      "source": "PITCH P3 Solution + INTERACTION-MODEL §5.3（2026-08-22 落实）",
+      "note": "交互入口：她打开看到现状后，从这个问题进入 Remix；回答 → 状态 her_remixed → 回写模型（PITCH P3 已确认）"
+    }
+  },
+  "timeline": {
+    "periods": {
+      "value": [
+        "重庆，我们相遇",
+        "一起准备她的留学申请",
+        "差点分开的那个冬天",
+        "她出发",
+        "异地第一年",
+        "丽江，一个月",
+        "异地第二年，现在"
+      ],
+      "source": "eazo-archived（blob §1，时期骨架已确认 2026-08-22）"
+    }
+  }
+}

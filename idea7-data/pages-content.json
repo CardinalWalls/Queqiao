@@ -49,8 +49,12 @@
           "source": "blob:identity-and-now"
         },
         "profile": {
-          "value": null,
-          "note": "缺：我的基本介绍（身份行/一周生活/爱好）——待你提供"
+          "value": {
+            "identityLine": "数字游民",
+            "weekRythm": "5 天上班，2 天休息",
+            "hobbies": "做饭、看综艺"
+          },
+          "source": "负责人确认 2026-08-22（一个留学生，一个数字游民）+ 身份来自 identity-and-now 现状"
         }
       },
       {
@@ -68,8 +72,12 @@
           "source": "blob:identity-and-now"
         },
         "profile": {
-          "value": null,
-          "note": "缺：她的基本介绍（身份行/一周生活/爱好）——待你提供"
+          "value": {
+            "identityLine": "留学生",
+            "weekRythm": "上课 / 自习，按学期走",
+            "hobbies": "桌游"
+          },
+          "source": "负责人确认 2026-08-22（一个留学生，一个数字游民）"
         }
       }
     ],
@@ -80,8 +88,25 @@
       "source": "we-dynamic: 解读运算 2026-08-22（基于 core-understanding S1，含 period 子字段）"
     },
     "timeOffset": {
-      "value": null,
-      "note": "缺：两个时区作息错开展示（起床/睡觉/早安/晚安时刻）——待你提供"
+      "value": {
+        "offsetHours": 6,
+        "me": {
+          "wake": "7:00",
+          "sleep": "23:00",
+          "goodMorning": "7:30",
+          "goodNight": "23:00",
+          "timezone": "上海 UTC+8"
+        },
+        "her": {
+          "wake": "13:00",
+          "sleep": "5:00",
+          "goodMorning": "13:30",
+          "goodNight": "5:00",
+          "timezone": "罗马 UTC+2"
+        },
+        "reading": "我的早安是她的凌晨；我的晚安是她的下午"
+      },
+      "source": "推算（基于 identity-and-now 时差 6h 夏令，2026-08-22 补充）"
     }
   },
   "tonight": {
