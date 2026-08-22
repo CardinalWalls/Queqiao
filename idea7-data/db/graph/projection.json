@@ -116,6 +116,11 @@
       "id": "slot:we.period",
       "kind": "slot",
       "label": "异地第几年（状态）"
+    },
+    {
+      "id": "slot:we.special",
+      "kind": "slot",
+      "label": "特别点（并置）"
     }
   ],
   "edges": [
@@ -262,6 +267,12 @@
       "to": "slot:we.period",
       "relation": "projects_to",
       "source": "creator-stated（timeline 时期）"
+    },
+    {
+      "from": "me",
+      "to": "slot:we.special",
+      "relation": "projects_to",
+      "source": "解读运算"
     }
   ]
 }

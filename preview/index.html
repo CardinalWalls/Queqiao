@@ -45,6 +45,12 @@ const segs = (h0, h1) => {
   if (h0 <= h1) return [[h0, h1]];
   return [[h0, 24], [0, h1]];
 };
+const renderSpecial = (sp) => {
+  if (!sp || !sp.me || !sp.her) return '';
+  const col = (who, life, color) => '<div style="flex:1;padding:10px;border:1px solid #e8e4de;border-radius:8px;margin:0 6px"><div style="font-size:14px;color:' + color + ';font-weight:600">' + esc(who) + '</div><div style="font-size:13px;color:#555;margin-top:4px">' + esc(life) + '</div></div>';
+  return '<div style="margin-top:14px"><div style="font-size:13px;color:#777;margin-bottom:6px">两种生活，隔着 ' + esc(sp.offsetHours) + ' 小时</div>' +
+    '<div style="display:flex">' + col(sp.me.who, sp.me.life, '#8b5cf6') + col(sp.her.who, sp.her.life, '#b45309') + '</div></div>';
+};
 const renderTimeOffset = (to) => {
   if (!to || !to.me || !to.her) return '';
   const me0 = toShanghai(to.me.wake, to.me.timezone), me1 = toShanghai(to.me.sleep, to.me.timezone);
@@ -91,7 +97,7 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
         '</div>'
     }).join('') +
     (w.period ? '<div style="font-size:13px;color:#777;margin:2px 0 8px">' + esc(w.period) + '</div>' : '') +
-    renderTimeOffset(w.timeOffset) +
+    renderSpecial(w.special) + renderTimeOffset(w.timeOffset) +
     renderWeek(w.timeOffset) +
     (w.impressions && w.impressions.length ? '<div style="margin-top:16px"><div style="font-size:13px;color:#777;margin-bottom:4px">三句话印象</div>' + w.impressions.map(function(i){return '<div style="margin:4px 0;font-size:17px">' + esc(i) + '</div>'}).join('') + '</div>' : '')
   );
