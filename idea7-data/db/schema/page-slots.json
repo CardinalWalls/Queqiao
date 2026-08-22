@@ -91,7 +91,7 @@
     {
       "id": "we.situation",
       "page": "we",
-      "label": "关系侧写（目的：让读者感到这两个人有点特别——解释层）",
+      "label": "关系侧写（解读产物，含 period 异地第几年 子字段）",
       "required": true,
       "source_levels": [
         "status",
@@ -169,12 +169,30 @@
       ]
     },
     {
-      "id": "we.period",
+      "id": "we.people[0].profile",
       "page": "we",
-      "label": "异地第几年（宏观状态，对整体关系的描述）",
-      "required": true,
+      "label": "我的基本介绍（身份行/一周生活/爱好）",
+      "required": false,
       "source_levels": [
-        "status"
+        "fact"
+      ]
+    },
+    {
+      "id": "we.people[1].profile",
+      "page": "we",
+      "label": "她的基本介绍（身份行/一周生活/爱好）",
+      "required": false,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "we.timeOffset",
+      "page": "we",
+      "label": "两个时区作息错开展示（起床/睡觉/早安/晚安时刻）",
+      "required": false,
+      "source_levels": [
+        "time"
       ]
     }
   ],

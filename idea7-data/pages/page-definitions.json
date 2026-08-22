@@ -47,17 +47,19 @@
       },
       "hierarchy": {
         "subject": "两个化名的对置（夏纳 / 英扎）",
-        "sub": "异地第几年（宏观状态，独立字段）",
-        "body": "关系侧写（目的：读者感到这两个人有点特别）",
+        "sub": "profile（身份/一周生活/爱好）",
+        "body": "situation 关系侧写（含 period 子字段）+ timeOffset 作息错开",
         "meta": "时区/时差（细节，最小）"
       },
       "slots": [
         "we.people[0].alias",
         "we.people[0].city",
+        "we.people[0].profile",
         "we.people[1].alias",
         "we.people[1].city",
-        "we.period",
-        "we.situation"
+        "we.people[1].profile",
+        "we.situation",
+        "we.timeOffset"
       ],
       "source_level": "interview",
       "design_doc": "WE-DYNAMIC-WORKFLOW.md",

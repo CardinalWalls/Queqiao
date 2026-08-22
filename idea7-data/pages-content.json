@@ -47,6 +47,10 @@
         "timezone": {
           "value": "东八区",
           "source": "blob:identity-and-now"
+        },
+        "profile": {
+          "value": null,
+          "note": "缺：我的基本介绍（身份行/一周生活/爱好）——待你提供"
         }
       },
       {
@@ -62,16 +66,22 @@
         "timezone": {
           "value": "欧洲中部时间",
           "source": "blob:identity-and-now"
+        },
+        "profile": {
+          "value": null,
+          "note": "缺：她的基本介绍（身份行/一周生活/爱好）——待你提供"
         }
       }
     ],
     "situation": {
-      "value": "两个人隔着时差，各自过着各自的日子。这段关系每天在流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。",
-      "source": "we-dynamic: rewrite 2026-08-22（基于 core-understanding S1，目的=读者感到特别）"
+      "value": "异地第二年。两个人隔着时差，各自过着各自的日子。这段关系每天在流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。",
+      "period": "异地第二年",
+      "periodSource": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）",
+      "source": "we-dynamic: 解读运算 2026-08-22（基于 core-understanding S1，含 period 子字段）"
     },
-    "period": {
-      "value": "异地第二年",
-      "source": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）"
+    "timeOffset": {
+      "value": null,
+      "note": "缺：两个时区作息错开展示（起床/睡觉/早安/晚安时刻）——待你提供"
     }
   },
   "tonight": {

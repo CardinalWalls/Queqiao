@@ -1,0 +1,195 @@
+{
+  "schema": "page-slots-v1",
+  "note": "页面 Schema 槽位清单——tabular.destination 的规范锚点。每个字段的 destination 必须命中这里的 id（或 mapping 表）。这是『素材→Schema 映射可维护』的结构层：映射不再是自由文本，而是引用已知槽位。",
+  "slots": [
+    {
+      "id": "cover.title",
+      "page": "cover",
+      "label": "书名",
+      "required": true,
+      "source_levels": []
+    },
+    {
+      "id": "cover.subtitle",
+      "page": "cover",
+      "label": "副标题",
+      "required": true,
+      "source_levels": []
+    },
+    {
+      "id": "cover.situation",
+      "page": "cover",
+      "label": "处境（异国恋，项目描述，非侧写）",
+      "required": true,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "cover.gameplay",
+      "page": "cover",
+      "label": "玩法（bullet 条目数组，每条 {text, source}——来源必须是设计文档）",
+      "required": true,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "we.people[0].alias",
+      "page": "we",
+      "label": "我（夏纳）的化名",
+      "required": true,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "we.people[0].city",
+      "page": "we",
+      "label": "我的城市",
+      "required": true,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "we.people[0].timezone",
+      "page": "we",
+      "label": "我的时区",
+      "required": false,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "we.people[1].alias",
+      "page": "we",
+      "label": "她（英扎）的化名",
+      "required": true,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "we.people[1].city",
+      "page": "we",
+      "label": "她的城市",
+      "required": true,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "we.people[1].timezone",
+      "page": "we",
+      "label": "她的时区",
+      "required": false,
+      "source_levels": [
+        "fact"
+      ]
+    },
+    {
+      "id": "we.situation",
+      "page": "we",
+      "label": "关系侧写（目的：让读者感到这两个人有点特别——解释层）",
+      "required": true,
+      "source_levels": [
+        "status",
+        "candidate"
+      ]
+    },
+    {
+      "id": "tonight.goal",
+      "page": "tonight",
+      "label": "今晚页目标（项目定义）",
+      "required": true,
+      "source_levels": []
+    },
+    {
+      "id": "tonight.timezone",
+      "page": "tonight",
+      "label": "此刻两地时区/时差",
+      "required": false,
+      "source_levels": [
+        "time",
+        "fact"
+      ]
+    },
+    {
+      "id": "tonight.calendar",
+      "page": "tonight",
+      "label": "此刻各自在做什么",
+      "required": false,
+      "source_levels": [
+        "time",
+        "status"
+      ]
+    },
+    {
+      "id": "tonight.state",
+      "page": "tonight",
+      "label": "两个人的状态（案例演练）",
+      "required": false,
+      "source_levels": [
+        "status"
+      ]
+    },
+    {
+      "id": "tonight.words",
+      "page": "tonight",
+      "label": "想对对方说的话（边界，不追问）",
+      "required": false,
+      "source_levels": [
+        "status"
+      ]
+    },
+    {
+      "id": "tonight.interaction",
+      "page": "tonight",
+      "label": "从这里开始交互（照 PITCH 落实）",
+      "required": false,
+      "source_levels": []
+    },
+    {
+      "id": "timeline.periods",
+      "page": "timeline",
+      "label": "宏观时期（时间轴）",
+      "required": false,
+      "source_levels": [
+        "event"
+      ]
+    },
+    {
+      "id": "topics.list",
+      "page": "topics",
+      "label": "正在讨论的话题（解释层）",
+      "required": false,
+      "source_levels": [
+        "candidate"
+      ]
+    },
+    {
+      "id": "we.period",
+      "page": "we",
+      "label": "异地第几年（宏观状态，对整体关系的描述）",
+      "required": true,
+      "source_levels": [
+        "status"
+      ]
+    }
+  ],
+  "destination_mappings": {
+    "说明": "tabular.destination 的别名 → 规范槽位 id。允许旧数据/口语化去向映射到槽位，使映射一致性检查可追溯地收敛，而不是一次性全删。",
+    "we.people[0].alias": "we.people[0].alias",
+    "we.people[1].alias": "we.people[1].alias",
+    "we.people[0].city": "we.people[0].city",
+    "we.people[1].city": "we.people[1].city",
+    "we / tonight（第四级细节）": "tonight.timezone",
+    "we.relationship.status（当前在做的事）": "tonight.state",
+    "tonight.interpretation": "tonight.words",
+    "tonight.question / tonight.interpretation": "tonight.interaction",
+    "timeline": "timeline.periods",
+    "（候选，未定）": "topics.list",
+    "we（作为 plan，标注计划）": "we.situation"
+  }
+}

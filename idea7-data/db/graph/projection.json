@@ -98,9 +98,19 @@
       "label": "正在讨论的话题"
     },
     {
-      "id": "slot:we.period",
+      "id": "slot:we.people[0].profile",
       "kind": "slot",
-      "label": "异地第几年（宏观状态）"
+      "label": "我的基本介绍（身份/一周/爱好）"
+    },
+    {
+      "id": "slot:we.people[1].profile",
+      "kind": "slot",
+      "label": "她的基本介绍（身份/一周/爱好）"
+    },
+    {
+      "id": "slot:we.timeOffset",
+      "kind": "slot",
+      "label": "两个时区作息错开展示"
     }
   ],
   "edges": [
@@ -226,9 +236,21 @@
     },
     {
       "from": "me",
-      "to": "slot:we.period",
+      "to": "slot:we.people[0].profile",
       "relation": "projects_to",
-      "source": "creator-stated（异地第二年，timeline 时期）"
+      "source": "creator-stated（待提供）"
+    },
+    {
+      "from": "her",
+      "to": "slot:we.people[1].profile",
+      "relation": "projects_to",
+      "source": "creator-stated（待提供）"
+    },
+    {
+      "from": "me",
+      "to": "slot:we.timeOffset",
+      "relation": "projects_to",
+      "source": "creator-stated（作息时刻，待提供）"
     }
   ]
 }
