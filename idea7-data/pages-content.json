@@ -16,11 +16,20 @@
     },
     "gameplay": {
       "value": [
-        "我们把想说的话写进这本书",
-        "她把她的部分补进来",
-        "一来一回，这段关系继续长"
+        {
+          "text": "你写一封信进来——每次晚安，都是一封信",
+          "source": "proposal（读者通过写一封信进入；每次晚安变成一封信或一本书）"
+        },
+        {
+          "text": "信里的细节，由她补上她那一面",
+          "source": "04-book（留给她补上她那一面；她接过去补上她的理解与回应）"
+        },
+        {
+          "text": "一来一回，这本书继续长下去",
+          "source": "INTERACTION-MODEL（她回应→状态更新→回写模型→书继续长）"
+        }
       ],
-      "source": "feedback#12（玩法用bullet）+ PITCH P3（解释→侧写→成书→她Remix→一来一回）"
+      "note": "玩法三条均来自设计文档（proposal/04-book/INTERACTION-MODEL），非创作"
     }
   },
   "we": {

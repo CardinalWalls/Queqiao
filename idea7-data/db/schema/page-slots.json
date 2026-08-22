@@ -28,7 +28,7 @@
     {
       "id": "cover.gameplay",
       "page": "cover",
-      "label": "玩法（bullet point 列表：怎么玩）",
+      "label": "玩法（bullet 条目数组，每条 {text, source}——来源必须是设计文档）",
       "required": true,
       "source_levels": [
         "fact"
