@@ -41,7 +41,9 @@
       "required": true,
       "source_levels": [
         "fact"
-      ]
+      ],
+      "meaning": "1.从处境到人:我是谁(名字)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.people[0].city",
@@ -50,7 +52,9 @@
       "required": true,
       "source_levels": [
         "fact"
-      ]
+      ],
+      "meaning": "1.从处境到人:我在哪",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.people[0].timezone",
@@ -59,7 +63,9 @@
       "required": false,
       "source_levels": [
         "fact"
-      ]
+      ],
+      "meaning": "3.让时差可见的基础(时区)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.people[1].alias",
@@ -68,7 +74,9 @@
       "required": true,
       "source_levels": [
         "fact"
-      ]
+      ],
+      "meaning": "1.从处境到人:她是谁(名字)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.people[1].city",
@@ -77,7 +85,9 @@
       "required": true,
       "source_levels": [
         "fact"
-      ]
+      ],
+      "meaning": "1.从处境到人:她在哪",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.people[1].timezone",
@@ -86,7 +96,9 @@
       "required": false,
       "source_levels": [
         "fact"
-      ]
+      ],
+      "meaning": "3.让时差可见的基础(时区)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "tonight.goal",
@@ -165,7 +177,9 @@
       "required": false,
       "source_levels": [
         "fact"
-      ]
+      ],
+      "meaning": "1.从处境到人:我的生活(身份/一周/爱好)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.people[1].profile",
@@ -174,7 +188,9 @@
       "required": false,
       "source_levels": [
         "fact"
-      ]
+      ],
+      "meaning": "1.从处境到人:她的生活(身份/一周/爱好)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.timeOffset",
@@ -183,7 +199,9 @@
       "required": false,
       "source_levels": [
         "time"
-      ]
+      ],
+      "meaning": "3.让时差可见:作息错开(时间轴+一周)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.impressions",
@@ -192,7 +210,9 @@
       "required": false,
       "source_levels": [
         "candidate"
-      ]
+      ],
+      "meaning": "2.感到特别:三句话印象(访谈原话)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     },
     {
       "id": "we.period",
@@ -201,17 +221,9 @@
       "required": true,
       "source_levels": [
         "status"
-      ]
-    },
-    {
-      "id": "we.special",
-      "page": "we",
-      "label": "特别点（解读运算并置：两种生活 × 时差）",
-      "required": false,
-      "source_levels": [
-        "fact",
-        "time"
-      ]
+      ],
+      "meaning": "2.宏观处境:异地第几年(状态)",
+      "note": "反重复:本槽位只承担此读者意义,不与其他槽位内容重叠"
     }
   ],
   "destination_mappings": {

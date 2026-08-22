@@ -1,5 +1,5 @@
 {
-  "schema": "pages-schema-v15",
+  "schema": "pages-schema-v16",
   "source": "projected-from:pages-content.json (apply-run, render-ready)",
   "consistent": false,
   "violations": [
@@ -62,18 +62,6 @@
       ],
       "period": "异地第二年",
       "periodSource": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）",
-      "special": {
-        "me": {
-          "who": "数字游民",
-          "life": "5 天上班，2 天休息"
-        },
-        "her": {
-          "who": "留学生",
-          "life": "上课，按学期走"
-        },
-        "offsetHours": 6
-      },
-      "specialSource": "解读运算（WE-DYNAMIC §2），who/life 来自 profile，offset 来自 identity-and-now，2026-08-22",
       "timeOffset": {
         "offsetHours": 6,
         "me": {

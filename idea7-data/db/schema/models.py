@@ -111,6 +111,8 @@ class PageSlot(BaseModel):
     label: str = Field(min_length=1, description="这个槽位显示什么（人话）")
     required: bool = Field(default=False, description="页面渲染必需（缺则显示'缺'）")
     source_levels: list[Level] = Field(default_factory=list, description="允许的层级")
+    meaning: str | None = Field(default=None, description="读者意义职责（哪个字段服务哪个读者意义）")
+    note: str | None = Field(default=None, description="备注（如反重复约束）")
 
 
 # ─────────────────────────────────────────────────────────────────────
