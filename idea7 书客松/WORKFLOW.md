@@ -146,16 +146,21 @@
 | Plugin | 干嘛 | 状态 |
 |---|---|---|
 | **interview 驱动**（ivq） | apply 直接创建 interview child，child 自主落盘 | ⚠️ 需重建（重启丢） |
-| **dsc-1** | apply 直接执行投影 + 一致性检查 → book-preview.json | ✅ 运行中（pkg-15） |
+| **dsc-1** | apply 直接执行投影 + 一致性检查 → book-preview.json | ✅ 运行中（pkg-21） |
+| **bkl-7 book-layout** | 第一层：整本书布局持续审视 → pages/layout-report.json | ✅ 运行中（pkg-22） |
+| **bkl-7 page-process** | 第二层：每页数据完备性 → pages/page-process-report.json | ✅ 运行中（pkg-23） |
 
-### 3.5 页面层（设计文档 → Schema）
+### 3.5 页面层（定义集 → 两层闭环 → Schema）
 
-| 页 | 目标 | 性质 | 设计文档 | 数据字段 |
-|---|---|---|---|---|
-| P1 封面 | 立住书：hook 读者 + 项目总结 | 项目描述（**非侧写**） | `COVER-DESIGN.md` | cover.title/subtitle/premise/whyGoodnight |
-| P2 我们 | 让读者感到"关系里有他感兴趣的事" | 结构精炼侧写（**动线**） | `WE-DYNAMIC-WORKFLOW.md` | we.people/situation |
-| P3 今晚 | 案例演练 + 交互入口 | 访谈层 + **照 PITCH 落实** | PITCH + INTERACTION-MODEL | tonight.* |
-| 时间轴 | 一路怎么走来 | 访谈层 | — | timeline |
+| 页 | 目标 | 性质 | 设计文档 | 数据字段 | 第二层状态 |
+|---|---|---|---|---|---|
+| P1 封面 | 立住书：hook 读者 + 项目总结 | 项目描述（**非侧写**） | `COVER-DESIGN.md` | cover.title/subtitle/premise/whyGoodnight | done |
+| P2 我们 | 让读者感到"关系里有他感兴趣的事" | 结构精炼侧写（**动线**） | `WE-DYNAMIC-WORKFLOW.md` | we.people/situation | done |
+| P3 今晚 | 案例演练 + 交互入口 | 访谈层 + **照 PITCH 落实** | PITCH + INTERACTION-MODEL | tonight.* | in-progress |
+| 时间轴 | 一路怎么走来 | 访谈层 | — | timeline | defined |
+| 话题 | 正在讨论的话题 | 访谈层 | — | topics | defined |
+
+> 页面定义集：`idea7-data/pages/page-definitions.json`（5 页，综合七份文档）；布局/每页报告：`pages/layout-report.json` / `pages/page-process-report.json`；行为描述：`pages/LAYER-BEHAVIOR.md`。
 
 ---
 
@@ -195,30 +200,44 @@
 
 ---
 
-## 6 · 页面内容设计工序（三块缺的内容在这里被生产）
+## 6 · 页面设计：两层闭环（布局层 + 每页处理层）
 
-> 反馈 #8/#9/#10 确立：书里"缺的内容"不是等待状态，是**有专门工序生产的设计产物**。
+> 反馈 #8/#9/#10 + 2026-08-22 讨论确立：页面设计是**两层闭环**，两层各有一个 Plugin 执行体（bkl-7）。
 
 ```
-线 1 · P1 封面（项目描述，非侧写）        → COVER-DESIGN.md
-   输入：PITCH P1–P3（已确认）+ proposal + 项目经验
-   工序：定处境 → 定命题 → 定机制 → hook 检查 → 写候选 → 审定
-   产出：cover.premise / cover.whyGoodnight（hook 读者 + 项目总结）
-   冲突待裁决：PITCH 说"西班牙/7h"，数据层"罗马/6h"——封面用哪个，负责人定
+第一层 · 整本书布局（book-layout · bkl-7/pkg-22）—— 持续审视，不设完成态
+  综合页面定义集（pages/page-definitions.json，归拢 PAGES-DESIGN/PAGES-SCHEMA/
+  READER-GUIDE-OUTPUT/BOOK-DESIGN-PRINCIPLES/COVER-DESIGN/WE-DYNAMIC/PITCH）
+    → book-layout Plugin 检查：无漏页/每页结构完整(role/goal/读者四问/层级)/
+      槽位引用存在/角色不重叠
+    → pages/layout-report.json（每页 ok/gap）
+    → 你调整 → 再检查（布局随素材演进持续审视，原则待清晰）
 
-线 2 · P2 我们（结构精炼的侧写，动线）    → WE-DYNAMIC-WORKFLOW.md
-   输入：runs/<session>/ 素材（访谈/聊天/blob）
+第二层 · 每页处理（page-process · bkl-7/pkg-23）—— 可重复闭环，循环到每页 done
+  某页定义 → page-process Plugin 解析该页 slots → pages-content.json 实际值
+    → pages/page-process-report.json（每页 defined/in-progress/done + 缺什么）
+    → 缺数据的进访谈/你提供 → 功能细化/写文案(book-writing) → 你审定
+    → 进 pages-content → 投影 → 预览 → 下一页
+```
+
+**每页的实质内容（第二层的处理对象，对应反馈 #8/#9/#10）**：
+
+```
+P1 封面（项目描述，非侧写）→ COVER-DESIGN.md
+   功能：立住/hook 读者/项目总结/引向下一页（页面功能定义 + 合理性检查先行）
+   工序：定功能 → 合理性检查 → 写候选 → 你审定
+   冲突待裁决：PITCH"西班牙/7h" vs 数据"罗马/6h"——封面用哪个，负责人定
+
+P2 我们（结构精炼的侧写，动线）→ WE-DYNAMIC-WORKFLOW.md
+   功能：让读者感到"关系里有他感兴趣的事"（解释层）
    工序：取素材 → 结构精炼 → 侧写五步 → 读者反馈 → 审定 → 演进
-   产出：we.situation（敞开的动线：每版由素材×反馈投影，不预设）
-   独立思考：agent 主动出 2–3 候选 + 推荐，负责人只选/否
 
-线 3 · P3 交互入口（设计文档给出，照 PITCH 落实）
-   输入：PITCH P3 Solution + INTERACTION-MODEL 状态机
-   工序：从 PITCH 提取交互入口设计 → 审定 → 落进 tonight.interaction
-   产出：tonight.interaction（读者从这里进入回应）
+P3 今晚（案例演练 + 交互入口，照 PITCH 落实）
+   功能：此刻的时区/日历/状态/想说的话 + 从这里开始交互
+   工序：照 PITCH P3 + INTERACTION-MODEL 提取交互入口 → 审定 → 落进 tonight.interaction
 ```
 
-**三块统一投影**：pages-content.json → dsc-1 检查+投影 → book-preview.json → 预览 → 你审 → 纠正回流。
+**统一投影**：pages-content.json → dsc-1 检查+投影 → book-preview.json → 预览 → 你审 → 纠正回流。
 
 ---
 
@@ -244,11 +263,13 @@
 
 ## 8 · 下一步（按 Workflow 顺序）
 
-1. **跑线 1（P1 封面）**：COVER-DESIGN §4 方向 A/B/C 写候选 → 你选方向 → 定稿 → 进 pages-content；
-2. **跑线 2（P2 动线）**：WE-DYNAMIC §3 出 2–3 候选 → 你选 → 审定；
-3. **跑线 3（P3 交互）**：从 PITCH P3 提取交互入口 → 落进 tonight.interaction；
-4. 重建 interview 驱动 Plugin（ivq）；
-5. 你审 SAMPLE-DATA（化名/课题/缺项）；
-6. 侧写（等侧写方法结论）；
-7. 汇总交付文档给 Eazo；
-8. **比赛节点**：8/22 提交 · 8/23 路演 · 8/24 结果。
+1. **跑第一层**：book-layout 持续审视整本书布局（已跑通，5 页 ok）；布局演进时重跑；
+2. **跑第二层 P1 封面**：COVER-DESIGN 页面功能定义 → 合理性检查 → 候选（A/B/C 已起草）→ 你选方向 → 定稿 → 进 pages-content → page-process 报告 P1 转 done；
+3. **跑第二层 P2 动线**：WE-DYNAMIC §3 出 2–3 候选 → 你选 → 审定；
+4. **跑第二层 P3 交互**：从 PITCH P3 提取交互入口 → 落进 tonight.interaction → P3 转 done（state/words 仍缺，待你提供或访谈）；
+5. **补 timeline/topics 数据**：timeline.periods 从 pages-content 落地（不再由插件硬编码）；topics.list 待访谈采集可分享话题；
+6. 重建 interview 驱动 Plugin（ivq）；
+7. 你审 SAMPLE-DATA（化名/课题/缺项）；
+8. 侧写（等侧写方法结论）；
+9. 汇总交付文档给 Eazo；
+10. **比赛节点**：8/22 提交 · 8/23 路演 · 8/24 结果。

@@ -151,6 +151,46 @@ class PageSlotsFile(BaseModel):
     destination_mappings: dict[str, str] = Field(default_factory=dict)
 
 
+class ReaderQuestions(BaseModel):
+    model_config = {"extra": "forbid"}
+    entry: str = Field(min_length=1)
+    stay: str = Field(min_length=1)
+    feel: str = Field(min_length=1)
+    next: str = Field(min_length=1)
+
+
+class Hierarchy(BaseModel):
+    model_config = {"extra": "forbid"}
+    subject: str = Field(min_length=1)
+    sub: str = Field(min_length=1)
+    body: str = Field(min_length=1)
+    meta: str = Field(min_length=1)
+
+
+class PageDefinition(BaseModel):
+    """整本书的一页定义（第一层：布局）。综合 PAGES-DESIGN/PAGES-SCHEMA/
+    READER-GUIDE-OUTPUT/BOOK-DESIGN-PRINCIPLES/COVER-DESIGN/WE-DYNAMIC/PITCH。"""
+
+    model_config = {"extra": "forbid"}
+    id: str = Field(pattern=r"^[a-z]+$")
+    role: str = Field(min_length=1)
+    goal: str = Field(min_length=1)
+    reader: ReaderQuestions
+    hierarchy: Hierarchy
+    slots: list[str] = Field(min_length=1)
+    source_level: Literal["project", "interview"]
+    design_doc: str = Field(min_length=1)
+    state: str = Field(min_length=1)
+
+
+class PageDefinitionsFile(BaseModel):
+    model_config = {"extra": "forbid"}
+    schema_: str = Field(alias="schema")
+    note: str | None = None
+    order: list[str] = Field(default_factory=list)
+    pages: list[PageDefinition]
+
+
 # ─────────────────────────────────────────────────────────────────────
 # 5 · 导出 canonical JSON Schema + 校验主流程
 # ─────────────────────────────────────────────────────────────────────
@@ -183,7 +223,8 @@ def load(path: Path):
 
 def check_references(fields: list[TabularField], nodes: list[Node], edges: list[Edge],
                      slots: list[PageSlot], mappings: dict[str, str] | None = None,
-                     projection: ProjectionFile | None = None) -> list[str]:
+                     projection: ProjectionFile | None = None,
+                     page_defs: PageDefinitionsFile | None = None) -> list[str]:
     """第 2 层：引用完整性 + 映射一致性（JSON Schema 表达不强的部分）。"""
     problems: list[str] = []
     mappings = mappings or {}
@@ -226,6 +267,17 @@ def check_references(fields: list[TabularField], nodes: list[Node], edges: list[
         if dest not in slot_ids and dest not in mappings:
             problems.append(f"tabular.{f.id}: destination '{f.destination}' 不在页面槽位清单或映射表中")
 
+    # 2.5 页面定义集：每页定义的槽位必须存在；页面 id 唯一
+    if page_defs is not None:
+        seen_ids = set()
+        for p in page_defs.pages:
+            if p.id in seen_ids:
+                problems.append(f"page-definitions: 页面 id 重复：{p.id}")
+            seen_ids.add(p.id)
+            for s in p.slots:
+                if s not in slot_ids:
+                    problems.append(f"page-definitions.{p.id}: 槽位 '{s}' 不在 page-slots 清单中")
+
     return problems
 
 
@@ -250,7 +302,12 @@ def run_checks() -> dict:
         else:
             slots, mappings = [], []
 
-        problems = check_references(fields.fields, graph.nodes, graph.edges, slots, mappings, projection)
+        page_defs_path = BASE / "pages" / "page-definitions.json"
+        page_defs = None
+        if page_defs_path.exists():
+            page_defs = PageDefinitionsFile.model_validate(load(page_defs_path))
+
+        problems = check_references(fields.fields, graph.nodes, graph.edges, slots, mappings, projection, page_defs)
         return {
             "engine": "pydantic-v1",
             "fields": len(fields.fields),
@@ -259,6 +316,7 @@ def run_checks() -> dict:
             "slots": len(slots),
             "projection_nodes": len(projection.nodes) if projection else 0,
             "projection_edges": len(projection.edges) if projection else 0,
+            "pages": len(page_defs.pages) if page_defs else 0,
             "problems": problems,
             "consistent": len(problems) == 0,
         }
@@ -281,7 +339,8 @@ def main() -> None:
 
     result = run_checks()
     print(f"\n校验结果：fields={result['fields']} nodes={result['nodes']} "
-          f"edges={result['edges']} problems={len(result['problems'])}")
+          f"edges={result['edges']} slots={result['slots']} pages={result.get('pages', 0)} "
+          f"problems={len(result['problems'])}")
     for p in result["problems"]:
         print("  ❌", p)
     if result["consistent"]:

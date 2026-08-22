@@ -57,16 +57,21 @@
 | Plugin | 干嘛 | 状态 |
 |---|---|---|
 | **interview 驱动** | apply 直接创建 interview child，child 落盘 | 需重建（重启丢） |
-| **datastore-check** | ID 级对比 blob↔tabular↔graph 一致性 | ✅ 运行中 |
+| **dsc-1** | 三库一致性 + 投影（apply 合并 JS+Pydantic 引擎）→ book-preview.json | ✅ 运行中（pkg-21） |
+| **bkl-7 book-layout** | 第一层：整本书布局持续审视 → pages/layout-report.json | ✅ 运行中（pkg-22） |
+| **bkl-7 page-process** | 第二层：每页数据完备性 → pages/page-process-report.json | ✅ 运行中（pkg-23） |
 
-### 页面层
+### 页面层（定义集 → 两层闭环）
 
 | 页 | 目标 | 来源 | 设计文档 |
 |---|---|---|---|
 | P1 封面 | 立住书：项目描述，hook 读者（非侧写） | 项目层（PITCH+proposal+经验） | `COVER-DESIGN.md` |
-| P2 我们 | 结构精炼侧写：让读者感到"关系里有他感兴趣的事"（敞开的动线） | 访谈层（结构精炼） | `WE-DYNAMIC-WORKFLOW.md` |
+| P2 我们 | 结构精炼侧写：让读者感到"关系里有他感兴趣的事"（动线） | 访谈层（结构精炼） | `WE-DYNAMIC-WORKFLOW.md` |
 | P3 今晚 | 案例演练 + 交互入口（照 PITCH 落实） | 访谈层 + PITCH | PITCH / INTERACTION-MODEL |
 | 时间轴 | 一路怎么走来 | 访谈层 | — |
+| 话题 | 正在讨论的话题 | 访谈层 | — |
+
+> 页面定义集：`idea7-data/pages/page-definitions.json`（5 页，综合七份文档）；两层闭环由 bkl-7 执行（行为描述 `pages/LAYER-BEHAVIOR.md`）。
 
 ---
 
@@ -82,11 +87,12 @@
 
 | 项 | 状态 |
 |---|---|
-| 数据三库 | ✅ 已建（blob/tabular/graph） |
+| 数据三库 | ✅ 已建（blob/tabular/graph）+ Pydantic 校验引擎 + canonical schema |
 | 5 个 skill | ✅ 已建（都在用户级+项目级） |
 | 访谈 | ⚠️ 方法已重写（八原则），驱动 Plugin 需重建 |
-| 书预览 | ⚠️ 独立网页存在，但 P3 内容/层级待定 |
-| datastore-check | ✅ 运行中（需去掉硬编码 expected，从 blob 推导） |
+| 书预览 | ⚠️ 独立网页存在，P3 内容/层级待定 |
+| dsc-1 | ✅ 运行中（pkg-21，JS+Pydantic 引擎合并） |
+| 页面两层闭环 | ✅ bkl-7 运行中（book-layout pkg-22 + page-process pkg-23） |
 | **整体文档** | ✅ 本文件（此前缺失——根因） |
 
 ---

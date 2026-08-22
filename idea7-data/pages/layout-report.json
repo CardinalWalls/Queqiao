@@ -1,0 +1,33 @@
+{
+  "at": "2026-08-22T18:10:26.070Z",
+  "consistent": true,
+  "pages": [
+    {
+      "id": "cover",
+      "state": "ok",
+      "gaps": []
+    },
+    {
+      "id": "we",
+      "state": "ok",
+      "gaps": []
+    },
+    {
+      "id": "tonight",
+      "state": "ok",
+      "gaps": []
+    },
+    {
+      "id": "timeline",
+      "state": "ok",
+      "gaps": []
+    },
+    {
+      "id": "topics",
+      "state": "ok",
+      "gaps": []
+    }
+  ],
+  "report": [],
+  "note": "第一层（整本书布局）是持续审视机制，不设完成态；布局随素材演进需反复检查。"
+}

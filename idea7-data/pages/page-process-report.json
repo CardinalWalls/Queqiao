@@ -1,0 +1,61 @@
+{
+  "at": "2026-08-22T18:10:40.261Z",
+  "note": "第二层（每页处理闭环）：每页定义 vs 数据实际值。defined=无数据 / in-progress=部分 / done=全有。循环跑直到每页 done。",
+  "pages": [
+    {
+      "id": "cover",
+      "state": "done",
+      "filled": [
+        "cover.title",
+        "cover.subtitle",
+        "cover.premise",
+        "cover.whyGoodnight"
+      ],
+      "empty": []
+    },
+    {
+      "id": "we",
+      "state": "done",
+      "filled": [
+        "we.people[0].alias",
+        "we.people[0].city",
+        "we.people[0].timezone",
+        "we.people[1].alias",
+        "we.people[1].city",
+        "we.people[1].timezone",
+        "we.situation"
+      ],
+      "empty": []
+    },
+    {
+      "id": "tonight",
+      "state": "in-progress",
+      "filled": [
+        "tonight.goal",
+        "tonight.timezone",
+        "tonight.calendar"
+      ],
+      "empty": [
+        "tonight.state",
+        "tonight.words",
+        "tonight.interaction"
+      ]
+    },
+    {
+      "id": "timeline",
+      "state": "defined",
+      "filled": [],
+      "empty": [
+        "timeline.periods"
+      ]
+    },
+    {
+      "id": "topics",
+      "state": "defined",
+      "filled": [],
+      "empty": [
+        "topics.list"
+      ]
+    }
+  ]
+}
