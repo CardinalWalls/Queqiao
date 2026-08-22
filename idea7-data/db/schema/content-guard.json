@@ -21,6 +21,12 @@
       "pattern": "没有得到见证",
       "reason": "反馈 #1 关联：未侧写的处境句变体",
       "replace_with": "（待侧写）"
+    },
+    {
+      "id": "fg-4",
+      "pattern": "没有见证",
+      "reason": "反馈 #1 关联：处境句变体（P2 situation 曾用，未被拦）",
+      "replace_with": "（待侧写）"
     }
   ]
 }
