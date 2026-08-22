@@ -46,10 +46,10 @@
       "calendar": "（缺）",
       "state": null,
       "words": null,
-      "interaction": null,
+      "interaction": "你觉得，这是不是对那三个计划的回应？",
       "stateSource": null,
       "wordsSource": null,
-      "interactionSource": null,
+      "interactionSource": "PITCH P3 Solution + INTERACTION-MODEL §5.3（2026-08-22 落实）",
       "responseState": "awaiting"
     },
     "timeline": {

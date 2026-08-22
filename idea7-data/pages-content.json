@@ -82,9 +82,9 @@
       "note": "缺：想对对方说的话（边界，不追问）"
     },
     "interaction": {
-      "value": null,
-      "source": null,
-      "note": "缺：从这里开始交互（待定义）"
+      "value": "你觉得，这是不是对那三个计划的回应？",
+      "source": "PITCH P3 Solution + INTERACTION-MODEL §5.3（2026-08-22 落实）",
+      "note": "交互入口：她打开看到现状后，从这个问题进入 Remix；回答 → 状态 her_remixed → 回写模型（PITCH P3 已确认）"
     }
   },
   "timeline": {
