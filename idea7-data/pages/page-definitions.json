@@ -22,15 +22,14 @@
       "hierarchy": {
         "subject": "书名 + 一个画面/一句话（处境先行）",
         "sub": "副标题：让人们在变化中也可以相爱",
-        "body": "2 句：处境（situation）+ 玩法（gameplay）——两段分开",
+        "body": "处境（说晚安）+ 玩法（bullet list）——两部分分开",
         "meta": "无"
       },
       "slots": [
         "cover.title",
         "cover.subtitle",
         "cover.situation",
-        "cover.gameplay",
-        "cover.whyGoodnight"
+        "cover.gameplay"
       ],
       "source_level": "project",
       "design_doc": "COVER-DESIGN.md",

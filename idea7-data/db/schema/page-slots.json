@@ -28,18 +28,11 @@
     {
       "id": "cover.gameplay",
       "page": "cover",
-      "label": "玩法（这本书怎么玩，项目描述）",
+      "label": "玩法（bullet point 列表：怎么玩）",
       "required": true,
       "source_levels": [
         "fact"
       ]
-    },
-    {
-      "id": "cover.whyGoodnight",
-      "page": "cover",
-      "label": "为什么是晚安（项目描述）",
-      "required": true,
-      "source_levels": []
     },
     {
       "id": "we.people[0].alias",

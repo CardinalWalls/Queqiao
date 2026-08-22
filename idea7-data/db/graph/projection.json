@@ -23,11 +23,6 @@
       "label": "玩法（这本书怎么玩）"
     },
     {
-      "id": "slot:cover.whyGoodnight",
-      "kind": "slot",
-      "label": "为什么是晚安"
-    },
-    {
       "id": "slot:we.people[0].alias",
       "kind": "slot",
       "label": "我·化名"
