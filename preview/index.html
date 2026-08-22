@@ -83,17 +83,18 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
     '<div class="story"><p>' + esc(c.situation) + '</p></div>' + field('cover.situation', c.situation) + '<div class="story" style="margin-top:12px"><ul>' + (Array.isArray(c.gameplay) ? c.gameplay.map(function(g){return '<li>' + esc((g && typeof g === 'object' && 'text' in g) ? g.text : g) + '</li>'}).join('') : '<li>' + esc((c.gameplay && typeof c.gameplay === 'object' && 'text' in c.gameplay) ? c.gameplay.text : c.gameplay) + '</li>') + '</ul></div>' + field('cover.gameplay', JSON.stringify(c.gameplay))
   );
   html += page('目标 · 让我们具体',
-    w.people.map(p => {
-      var prof = (p.profile && typeof p.profile === 'object') ? p.profile : {};
-      return '<div style="margin-bottom:14px"><div style="font-size:24px;font-weight:600">' + esc(p.alias) + '</div><div style="font-size:14px;color:#9a9a9a">' + esc(p.city) + ' · ' + esc(p.timezone) + '</div>' +
-        (prof.identityLine ? '<div style="font-size:14px;color:#555;margin-top:2px">' + esc(prof.identityLine) + '</div>' : '') +
-        (prof.hobbies ? '<div style="font-size:13px;color:#777">爱好：' + esc(prof.hobbies) + '</div>' : '') +
-        '</div>'
-    }).join('') +
-    (w.period ? '<div style="font-size:13px;color:#777;margin:2px 0 8px">' + esc(w.period) + '</div>' : '') +
-    renderTimeOffset(w.timeOffset) +
-    renderWeek(w.timeOffset) +
-    (w.impressions && w.impressions.length ? '<div style="margin-top:16px"><div style="font-size:13px;color:#777;margin-bottom:4px">三句话印象</div>' + w.impressions.map(function(i){return '<div style="margin:4px 0;font-size:17px">' + esc(i) + '</div>'}).join('') + '</div>' : '')
+    '<div style="display:flex;gap:10px;margin-bottom:16px">' +
+      w.people.map(p => {
+        var prof = (p.profile && typeof p.profile === 'object') ? p.profile : {};
+        return '<div style="flex:1;border:1px solid #e8e4de;border-radius:10px;padding:14px">' +
+          '<div style="font-size:22px;font-weight:600">' + esc(p.alias) + '</div>' +
+          '<div style="font-size:14px;color:#555;margin-top:2px">' + esc(prof.identityLine || '') + '</div>' +
+          '<div style="font-size:13px;color:#777;margin-top:6px">' + esc(p.city) + '</div>' +
+          '</div>'
+      }).join('') + '</div>' +
+    (w.impressions && w.impressions.length ? '<div style="font-size:22px;line-height:1.7;margin:10px 0 16px">' + w.impressions.map(function(i){return '<div style="margin:8px 0">' + esc(i) + '</div>'}).join('') + '</div>' : '') +
+    '<div style="font-size:12px;color:#777">' + esc(w.period || '') + '</div>' +
+    '<details style="margin-top:8px"><summary style="font-size:12px;color:#8b5cf6;cursor:pointer">展开作息与一周</summary>' + renderTimeOffset(w.timeOffset) + renderWeek(w.timeOffset) + '</details>'
   );
   html += page('目标 · ' + t.goal,
     '<div class="tonight">' +
