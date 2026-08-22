@@ -1,0 +1,236 @@
+"""
+《1001 个晚安》三库数据模型 — Pydantic 权威定义（v1）
+
+用途：
+  1. 本地校验引擎：跑校验脚本，检查 idea7-data/db/** 与 pages-content.json 的
+     字段完整性 + 引用完整性 + 映射一致性（JSON Schema 表达不强的跨字段逻辑在这层做）。
+  2. 导出 canonical JSON Schema：model_json_schema() 生成 db/schema/*.schema.json，
+     作为跨环境合同（dsc-1 纯 JS 插件 / Eazo Zod 都消费它）。
+
+分层约定：
+  - 第 1 层（结构）：JSON Schema（required / enum / additionalProperties:false）
+  - 第 2 层（引用/映射）：本文件 validator（跨文件存在性、destination 命中槽位、
+    边 from/to 存在、value=null 必须带 note）
+
+运行：_tools/venv/bin/python  idea7-data/db/schema/models.py
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+BASE = Path(__file__).resolve().parents[2]  # idea7-data/
+DB = BASE / "db"
+
+# ─────────────────────────────────────────────────────────────────────
+# 枚举（与 DATA-STORE.md / 实际数据对齐；治理后收敛，见 CHECK 输出）
+# ─────────────────────────────────────────────────────────────────────
+
+Level = Literal["status", "plan", "event", "fact", "time", "candidate"]
+State = Literal["confirmed", "candidate", "pending", "reference", "candidate-only"]
+NodeKind = Literal["person", "event", "period", "plan", "topic", "challenge"]
+
+ID_PATTERN = r"^[a-zA-Z][a-zA-Z0-9.\-\[\]]*$"
+
+
+# ─────────────────────────────────────────────────────────────────────
+# 1 · Tabular Field
+# ─────────────────────────────────────────────────────────────────────
+
+class TabularField(BaseModel):
+    model_config = {"extra": "forbid"}  # additionalProperties: false
+
+    id: str = Field(pattern=ID_PATTERN, description="字段唯一 id，如 people.me.alias")
+    value: str | int | float | bool | None
+    source: str = Field(min_length=1, description="来源：blob:xxx 或 creator-stated（+日期）")
+    destination: str = Field(min_length=1, description="去向：页面 Schema 槽位，如 we.people[0].alias")
+    level: Level
+    state: State
+    note: str | None = None
+
+    @field_validator("value")
+    @classmethod
+    def null_value_needs_note(cls, v, info):
+        """跨字段规则 1：value 为 null（缺数据）必须带 note 说明为什么缺。"""
+        if v is None and not info.data.get("note"):
+            raise ValueError(f"{info.data.get('id', '?')}: value 为 null 时必须带 note 说明为什么缺")
+        return v
+
+    @field_validator("source")
+    @classmethod
+    def source_blob_must_be_wellformed(cls, v):
+        """source 若是 blob 引用，格式必须规范（存在性检查在校验脚本层）。"""
+        if v.startswith("blob:"):
+            m = re.fullmatch(r"blob:[a-z0-9.\-]+", v)
+            if not m:
+                raise ValueError(f"source 格式不合法（blob 引用应为 blob:xxx）：{v}")
+        return v
+
+
+# ─────────────────────────────────────────────────────────────────────
+# 2 · Graph Node / Edge
+# ─────────────────────────────────────────────────────────────────────
+
+class Node(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    id: str = Field(pattern=ID_PATTERN)
+    kind: NodeKind
+    label: str = Field(min_length=1)
+
+
+class Edge(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    from_: str = Field(pattern=ID_PATTERN, alias="from", description="起始节点 id")
+    to: str = Field(pattern=ID_PATTERN)
+    relation: str = Field(min_length=1)
+    source: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def edge_refs_known_nodes(self, info):
+        """跨文件规则 2：边的 from/to 必须存在于 nodes。实际存在性检查在
+        校验脚本（需要先加载 nodes 全集），这里先做形状检查。"""
+        return self
+
+
+# ─────────────────────────────────────────────────────────────────────
+# 3 · Page Slot（页面 Schema 槽位 — 映射一致性的关键）
+# ─────────────────────────────────────────────────────────────────────
+
+class PageSlot(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    id: str = Field(pattern=ID_PATTERN, description="槽位 id，如 cover.premise / we.people[0].alias")
+    page: Literal["cover", "we", "tonight", "timeline", "topics"]
+    label: str = Field(min_length=1, description="这个槽位显示什么（人话）")
+    required: bool = Field(default=False, description="页面渲染必需（缺则显示'缺'）")
+    source_levels: list[Level] = Field(default_factory=list, description="允许的层级")
+
+
+# ─────────────────────────────────────────────────────────────────────
+# 4 · 文件容器
+# ─────────────────────────────────────────────────────────────────────
+
+class FieldsFile(BaseModel):
+    model_config = {"extra": "forbid"}
+    schema_: str = Field(alias="schema")
+    note: str | None = None
+    fields: list[TabularField]
+    removed_invented: list[str] = Field(default_factory=list, alias="removed-invented")
+
+
+class GraphFile(BaseModel):
+    model_config = {"extra": "forbid"}
+    schema_: str = Field(alias="schema")
+    note: str | None = None
+    nodes: list[Node]
+    edges: list[Edge]
+
+
+class PageSlotsFile(BaseModel):
+    model_config = {"extra": "forbid"}
+    schema_: str = Field(alias="schema")
+    note: str | None = None
+    slots: list[PageSlot]
+    destination_mappings: dict[str, str] = Field(default_factory=dict)
+
+
+# ─────────────────────────────────────────────────────────────────────
+# 5 · 导出 canonical JSON Schema + 校验主流程
+# ─────────────────────────────────────────────────────────────────────
+
+def export_schemas() -> None:
+    """导出 canonical JSON Schema 到 db/schema/（第 1 层结构合同）。"""
+    out = DB / "schema"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "field.schema.json").write_text(
+        json.dumps(TabularField.model_json_schema(), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (out / "graph.schema.json").write_text(
+        json.dumps(
+            {"nodes": Node.model_json_schema(), "edges": Edge.model_json_schema()},
+            ensure_ascii=False, indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
+    (out / "page-slot.schema.json").write_text(
+        json.dumps(PageSlot.model_json_schema(), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"✅ 已导出 canonical JSON Schema 到 {out}/")
+
+
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_references(fields: list[TabularField], nodes: list[Node], edges: list[Edge],
+                     slots: list[PageSlot], mappings: dict[str, str] | None = None) -> list[str]:
+    """第 2 层：引用完整性 + 映射一致性（JSON Schema 表达不强的部分）。"""
+    problems: list[str] = []
+    mappings = mappings or {}
+
+    node_ids = {n.id for n in nodes}
+    blob_dir = DB / "blob"
+    blob_files = {p.name for p in blob_dir.iterdir()} if blob_dir.is_dir() else set()
+
+    # 2.1 source → blob 存在
+    for f in fields:
+        if f.source.startswith("blob:"):
+            name = f.source.removeprefix("blob:")
+            if not any(name in b for b in blob_files):
+                problems.append(f"tabular.{f.id}: source 引用 blob 不存在：{f.source}")
+
+    # 2.2 边 from/to 存在
+    for e in edges:
+        if e.from_ not in node_ids:
+            problems.append(f"graph.edge {e.from_}->{e.to}: from 节点不存在")
+        if e.to not in node_ids:
+            problems.append(f"graph.edge {e.from_}->{e.to}: to 节点不存在")
+
+    # 2.3 节点未被任何 tabular 字段覆盖（软报告，不判失败）
+    covered = {n.id for n in nodes}
+    # 2.4 destination → 页面槽位（映射一致性核心）
+    slot_ids = {s.id for s in slots}
+    for f in fields:
+        dest = f.destination.strip()
+        if dest not in slot_ids and dest not in mappings:
+            problems.append(f"tabular.{f.id}: destination '{f.destination}' 不在页面槽位清单或映射表中")
+
+    return problems
+
+
+def main() -> None:
+    export_schemas()
+
+    fields = FieldsFile.model_validate(load(DB / "tabular" / "fields.json"))
+    graph = GraphFile.model_validate(load(DB / "graph" / "nodes.json"))
+    slots_file = DB / "schema" / "page-slots.json"
+    if slots_file.exists():
+        slots_data = PageSlotsFile.model_validate(load(slots_file))
+        slots = slots_data.slots
+        mappings = slots_data.destination_mappings
+        print(f"✅ 已加载页面槽位清单：{len(slots)} 个槽位, {len(mappings)} 条映射别名")
+    else:
+        slots, mappings = [], {}
+        print("⚠️ 尚未定义 page-slots.json（页面槽位清单）——映射一致性检查跳过")
+
+    problems = check_references(fields.fields, graph.nodes, graph.edges, slots, mappings)
+
+    print(f"\n校验结果：fields={len(fields.fields)} nodes={len(graph.nodes)} "
+          f"edges={len(graph.edges)} problems={len(problems)}")
+    for p in problems:
+        print("  ❌", p)
+    if not problems:
+        print("✅ 第 2 层引用/映射检查通过")
+
+
+if __name__ == "__main__":
+    main()

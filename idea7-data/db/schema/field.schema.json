@@ -1,0 +1,88 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "字段唯一 id，如 people.me.alias",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    },
+    "source": {
+      "description": "来源：blob:xxx 或 creator-stated（+日期）",
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "destination": {
+      "description": "去向：页面 Schema 槽位，如 we.people[0].alias",
+      "minLength": 1,
+      "title": "Destination",
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "status",
+        "plan",
+        "event",
+        "fact",
+        "time",
+        "candidate"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "confirmed",
+        "candidate",
+        "pending",
+        "reference",
+        "candidate-only"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    }
+  },
+  "required": [
+    "id",
+    "value",
+    "source",
+    "destination",
+    "level",
+    "state"
+  ],
+  "title": "TabularField",
+  "type": "object"
+}

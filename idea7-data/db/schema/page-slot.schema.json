@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "槽位 id，如 cover.premise / we.people[0].alias",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9.\\-\\[\\]]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "page": {
+      "enum": [
+        "cover",
+        "we",
+        "tonight",
+        "timeline",
+        "topics"
+      ],
+      "title": "Page",
+      "type": "string"
+    },
+    "label": {
+      "description": "这个槽位显示什么（人话）",
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+    },
+    "required": {
+      "default": false,
+      "description": "页面渲染必需（缺则显示'缺'）",
+      "title": "Required",
+      "type": "boolean"
+    },
+    "source_levels": {
+      "description": "允许的层级",
+      "items": {
+        "enum": [
+          "status",
+          "plan",
+          "event",
+          "fact",
+          "time",
+          "candidate"
+        ],
+        "type": "string"
+      },
+      "title": "Source Levels",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "page",
+    "label"
+  ],
+  "title": "PageSlot",
+  "type": "object"
+}

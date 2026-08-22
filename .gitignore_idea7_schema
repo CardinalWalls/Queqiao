@@ -1,0 +1,4 @@
+# idea7-data 校验引擎 venv（_tools/venv 体积大，不入库）
+_tools/venv/
+__pycache__/
+*.pyc

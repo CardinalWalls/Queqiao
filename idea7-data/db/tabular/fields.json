@@ -55,16 +55,18 @@
       "value": "三个计划不是事实清单——是告别记忆的一部分 + 对这段关系的一种解释（互相的嘱托与对未来的期待）",
       "source": "creator-stated（runs/idea7-interview-turn1）",
       "destination": "tonight.interpretation",
-      "level": "event（过去的告别）",
-      "state": "confirmed"
+      "level": "event",
+      "state": "confirmed",
+      "note": "过去的告别"
     },
     {
       "id": "tonight.responds-to-plans",
       "value": "今晚做的事 = 对那三个计划的回应",
       "source": "creator-stated（runs/idea7-interview-turn1）",
       "destination": "tonight.question / tonight.interpretation",
-      "level": "status（当前行为对计划的回应）",
-      "state": "confirmed"
+      "level": "status",
+      "state": "confirmed",
+      "note": "当前行为对计划的回应"
     },
     {
       "id": "period.chongqing",
