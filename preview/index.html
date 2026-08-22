@@ -30,6 +30,36 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const field = (name, val, gap) => '<div class="' + (gap ? 'gap' : 'field') + '">' + esc(name) + '：' + esc(val) + '</div>';
+const bar = (label, t, zone) => {
+  const hour = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s||'')); return m ? Number(m[1]) + Number(m[2])/60 : 0 };
+  const h0 = hour(t.wake), h1 = hour(t.sleep);
+  const fmt = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s||'')); return m ? (m[1]+':'+m[2]) : s };
+  return '<div style="margin:6px 0"><div style="font-size:12px;color:#777">' + esc(label) + ' · ' + esc(zone) + '</div>' +
+    '<div style="font-size:12px;color:#999">醒 ' + fmt(t.wake) + ' · 睡 ' + fmt(t.sleep) + ' · 早安 ' + fmt(t.goodMorning) + ' · 晚安 ' + fmt(t.goodNight) + '</div>' +
+    '<div style="position:relative;height:26px;background:#f2efe9;border-radius:13px;overflow:hidden">' +
+      '<div style="position:absolute;left:' + (h0/24*100) + '%;width:' + ((h1-h0)/24*100) + '%;background:#8b5cf6;opacity:.25;top:0;bottom:0"></div>' +
+      '<div style="position:absolute;left:' + (hour(t.goodMorning)/24*100) + '%;top:0;bottom:0;width:2px;background:#8b5cf6"></div>' +
+      '<div style="position:absolute;left:' + (hour(t.goodNight)/24*100) + '%;top:0;bottom:0;width:2px;background:#b45309"></div>' +
+    '</div>' +
+    '<div style="font-size:10px;color:#bbb">0h·····6h·····12h·····18h·····24h</div></div>';
+};
+const renderTimeOffset = (to) => {
+  if (!to || !to.me || !to.her) return '';
+  return '<div style="margin-top:14px;border:1px solid #e8e4de;border-radius:10px;padding:12px">' +
+    '<div style="font-size:13px;color:#777;margin-bottom:6px">时差下的作息（错开 ' + esc(to.offsetHours) + ' 小时）</div>' +
+    bar('夏纳', to.me, to.me.timezone) + bar('英扎', to.her, to.her.timezone) +
+    (to.reading ? '<div style="margin-top:6px;font-size:13px;color:#8b5cf6">' + esc(to.reading) + '</div>' : '') +
+    '</div>';
+};
+const renderWeek = (to) => {
+  if (!to || !to.me || !to.her || !to.me.week || !to.her.week) return '';
+  const row = (label, week) => '<tr><td style="padding:3px 8px 3px 0;font-size:12px;color:#777;white-space:nowrap">' + esc(label) + '</td>' +
+    week.map(function(d){return '<td style="padding:3px 6px;font-size:12px;color:#444;border-bottom:1px solid #f0ece6">' + esc(d.what) + '</td>'}).join('') + '</tr>';
+  return '<div style="margin-top:14px"><div style="font-size:13px;color:#777;margin-bottom:4px">各自的一周</div>' +
+    '<table style="border-collapse:collapse;width:100%"><tr><td></td>' +
+    to.me.week.map(function(d){return '<td style="font-size:11px;color:#999;padding:2px 6px">' + esc(d.day) + '</td>'}).join('') + '</tr>' +
+    row('夏纳', to.me.week) + row('英扎', to.her.week) + '</table></div>';
+};
 const page = (goal, body) => '<section class="page"><div class="goal">' + esc(goal) + '</div>' + body + '</section>';
 fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
   const b = d.book, c = b.cover, w = b.we, t = b.tonight;
@@ -41,16 +71,16 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
   html += page('目标 · 让我们具体',
     w.people.map(p => {
       var prof = (p.profile && typeof p.profile === 'object') ? p.profile : {};
-      return '<div style="margin-bottom:18px"><div style="font-size:24px;font-weight:600">' + esc(p.alias) + '</div><div style="font-size:14px;color:#9a9a9a">' + esc(p.city) + ' · ' + esc(p.timezone) + '</div>' +
-        (prof.identityLine ? '<div style="font-size:14px;color:#555;margin-top:4px">' + esc(prof.identityLine) + '</div>' : '') +
-        (prof.weekRythm ? '<div style="font-size:13px;color:#777">一周：' + esc(prof.weekRythm) + '</div>' : '') +
+      return '<div style="margin-bottom:14px"><div style="font-size:24px;font-weight:600">' + esc(p.alias) + '</div><div style="font-size:14px;color:#9a9a9a">' + esc(p.city) + ' · ' + esc(p.timezone) + '</div>' +
+        (prof.identityLine ? '<div style="font-size:14px;color:#555;margin-top:2px">' + esc(prof.identityLine) + '</div>' : '') +
         (prof.hobbies ? '<div style="font-size:13px;color:#777">爱好：' + esc(prof.hobbies) + '</div>' : '') +
-        field('people.' + p.id + '.alias', p.alias) + field('people.' + p.id + '.city', p.city) + '</div>'
+        '</div>'
     }).join('') +
-    '<div style="font-size:13px;color:#777;margin:4px 0 10px">' + esc(w.period || '') + '</div>' +
-    '<div class="story" style="margin-top:10px">' + esc(w.situation || '（缺）') + '</div>' + field('we.situation', w.situation, !w.situation) +
-    (w.timeOffset && w.timeOffset.reading ? '<div class="story" style="margin-top:12px;color:#8b5cf6">' + esc(w.timeOffset.reading) + '</div>' + field('we.timeOffset', w.timeOffset.reading) : '') +
-    (w.impressions && w.impressions.length ? '<div class="story" style="margin-top:14px"><div style="font-size:13px;color:#777;margin-bottom:6px">三句话印象</div>' + w.impressions.map(function(i){return '<div style="margin:4px 0">' + esc(i) + '</div>'}).join('') + '</div>' + field('we.impressions', w.impressions.join(' / ')) : '')
+    (w.period ? '<div style="font-size:13px;color:#777;margin:2px 0 8px">' + esc(w.period) + '</div>' : '') +
+    '<div class="story" style="margin:10px 0">' + esc(w.situation || '（缺）') + '</div>' +
+    renderTimeOffset(w.timeOffset) +
+    renderWeek(w.timeOffset) +
+    (w.impressions && w.impressions.length ? '<div style="margin-top:16px"><div style="font-size:13px;color:#777;margin-bottom:4px">三句话印象</div>' + w.impressions.map(function(i){return '<div style="margin:4px 0;font-size:17px">' + esc(i) + '</div>'}).join('') + '</div>' : '')
   );
   html += page('目标 · ' + t.goal,
     '<div class="tonight">' +

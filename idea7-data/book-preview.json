@@ -66,22 +66,82 @@
       "timeOffset": {
         "offsetHours": 6,
         "me": {
+          "timezone": "上海 UTC+8",
           "wake": "7:00",
           "sleep": "23:00",
           "goodMorning": "7:30",
           "goodNight": "23:00",
-          "timezone": "上海 UTC+8"
+          "week": [
+            {
+              "day": "周一",
+              "what": "工作 / 求职投递"
+            },
+            {
+              "day": "周二",
+              "what": "晚上：鹊桥 + 晚安黑客松"
+            },
+            {
+              "day": "周三",
+              "what": "工作 + 学 DSH"
+            },
+            {
+              "day": "周四",
+              "what": "晚上：个人网站 + 西班牙申请"
+            },
+            {
+              "day": "周五",
+              "what": "工作"
+            },
+            {
+              "day": "周六",
+              "what": "白天：鹊桥 + 礼物计划"
+            },
+            {
+              "day": "周日",
+              "what": "休息"
+            }
+          ]
         },
         "her": {
+          "timezone": "罗马 UTC+2",
           "wake": "13:00",
           "sleep": "5:00",
           "goodMorning": "13:30",
           "goodNight": "5:00",
-          "timezone": "罗马 UTC+2"
+          "week": [
+            {
+              "day": "周一",
+              "what": "上课"
+            },
+            {
+              "day": "周二",
+              "what": "上课 + 自习"
+            },
+            {
+              "day": "周三",
+              "what": "上课"
+            },
+            {
+              "day": "周四",
+              "what": "自习 / 小组"
+            },
+            {
+              "day": "周五",
+              "what": "上课"
+            },
+            {
+              "day": "周六",
+              "what": "桌游 / 休息"
+            },
+            {
+              "day": "周日",
+              "what": "休息 / 自习"
+            }
+          ]
         },
         "reading": "我的早安是她的凌晨；我的晚安是她的下午"
       },
-      "timeOffsetSource": "推算（基于 identity-and-now 时差 6h 夏令，2026-08-22 补充）",
+      "timeOffsetSource": "推算（时差6h夏令）+ SAMPLE-DATA 虚拟 calendar（我的周历）+ 留学生合理周历（她），2026-08-22",
       "impressions": [
         "我们是不是怪胎，这样也能谈",
         "不要输给自己"

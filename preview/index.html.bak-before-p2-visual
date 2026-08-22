@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1001 个晚安</title>
+<style>
+  :root { --ink:#1a1a1a; --mut:#9a9a9a; --line:#e8e4de; --accent:#8b5cf6; --bg:#faf8f5; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: ui-serif, Georgia, "Songti SC", "Noto Serif SC", serif; background:var(--bg); color:var(--ink); line-height:1.9; }
+  .page { min-height:100vh; max-width:680px; margin:0 auto; padding:14vh 40px 10vh; display:flex; flex-direction:column; justify-content:center; border-bottom:1px solid var(--line); }
+  .goal { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--mut); margin-bottom:26px; }
+  h1 { font-size:60px; font-weight:600; letter-spacing:.04em; margin-bottom:12px; }
+  .subtitle { font-size:19px; color:var(--mut); margin-bottom:40px; }
+  .story { font-size:19px; max-width:32em; }
+  .story p { margin-bottom:1.3em; }
+  .people { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin:32px 0; }
+  .person { border-top:1px solid var(--ink); padding-top:14px; }
+  .person .name { font-size:26px; font-weight:600; }
+  .person .info { font-size:14px; color:var(--mut); margin-top:6px; }
+  .field { font-size:11px; color:#bbb; letter-spacing:.05em; margin-top:4px; }
+  .tonight { border:1px solid var(--accent); background:#fff; border-radius:14px; padding:28px; }
+  .gap { color:#b45309; font-size:15px; }
+  .consistency { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:13px; color:var(--mut); }
+</style>
+</head>
+<body>
+<section class="page"><div class="goal" id="status">加载中…</div></section>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const field = (name, val, gap) => '<div class="' + (gap ? 'gap' : 'field') + '">' + esc(name) + '：' + esc(val) + '</div>';
+const page = (goal, body) => '<section class="page"><div class="goal">' + esc(goal) + '</div>' + body + '</section>';
+fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
+  const b = d.book, c = b.cover, w = b.we, t = b.tonight;
+  let html = '';
+  html += page('目标 · 立住书',
+    '<h1>' + esc(c.title) + '</h1><div class="subtitle">' + esc(c.subtitle) + '</div>' +
+    '<div class="story"><p>' + esc(c.situation) + '</p></div>' + field('cover.situation', c.situation) + '<div class="story" style="margin-top:12px"><ul>' + (Array.isArray(c.gameplay) ? c.gameplay.map(function(g){return '<li>' + esc((g && typeof g === 'object' && 'text' in g) ? g.text : g) + '</li>'}).join('') : '<li>' + esc((c.gameplay && typeof c.gameplay === 'object' && 'text' in c.gameplay) ? c.gameplay.text : c.gameplay) + '</li>') + '</ul></div>' + field('cover.gameplay', JSON.stringify(c.gameplay))
+  );
+  html += page('目标 · 让我们具体',
+    w.people.map(p => {
+      var prof = (p.profile && typeof p.profile === 'object') ? p.profile : {};
+      return '<div style="margin-bottom:18px"><div style="font-size:24px;font-weight:600">' + esc(p.alias) + '</div><div style="font-size:14px;color:#9a9a9a">' + esc(p.city) + ' · ' + esc(p.timezone) + '</div>' +
+        (prof.identityLine ? '<div style="font-size:14px;color:#555;margin-top:4px">' + esc(prof.identityLine) + '</div>' : '') +
+        (prof.weekRythm ? '<div style="font-size:13px;color:#777">一周：' + esc(prof.weekRythm) + '</div>' : '') +
+        (prof.hobbies ? '<div style="font-size:13px;color:#777">爱好：' + esc(prof.hobbies) + '</div>' : '') +
+        field('people.' + p.id + '.alias', p.alias) + field('people.' + p.id + '.city', p.city) + '</div>'
+    }).join('') +
+    '<div style="font-size:13px;color:#777;margin:4px 0 10px">' + esc(w.period || '') + '</div>' +
+    '<div class="story" style="margin-top:10px">' + esc(w.situation || '（缺）') + '</div>' + field('we.situation', w.situation, !w.situation) +
+    (w.timeOffset && w.timeOffset.reading ? '<div class="story" style="margin-top:12px;color:#8b5cf6">' + esc(w.timeOffset.reading) + '</div>' + field('we.timeOffset', w.timeOffset.reading) : '') +
+    (w.impressions && w.impressions.length ? '<div class="story" style="margin-top:14px"><div style="font-size:13px;color:#777;margin-bottom:6px">三句话印象</div>' + w.impressions.map(function(i){return '<div style="margin:4px 0">' + esc(i) + '</div>'}).join('') + '</div>' + field('we.impressions', w.impressions.join(' / ')) : '')
+  );
+  html += page('目标 · ' + t.goal,
+    '<div class="tonight">' +
+      '<div>' + esc(t.timezone || '（缺）') + '</div>' + field('tonight.timezone', t.timezone, !t.timezone) +
+      '<div style="margin-top:10px">' + esc(t.calendar || '（缺）') + '</div>' + field('tonight.calendar', t.calendar, !t.calendar) +
+      '<div style="margin-top:10px">' + esc(t.state || '（缺）') + '</div>' + field('tonight.state', t.state, !t.state) +
+      '<div style="margin-top:10px">' + esc(t.words || '（缺）') + '</div>' + field('tonight.words', t.words, !t.words) +
+      '<div style="margin-top:10px">' + esc(t.interaction || '（缺）') + '</div>' + field('tonight.interaction', t.interaction, !t.interaction) +
+    '</div>'
+  );
+  html += '<section class="page"><div class="consistency" id="consistency"></div></section>';
+  document.body.innerHTML = html;
+  $('consistency').textContent = '数据源：' + (d.source || 'book-preview.json') + ' · 一致性：' + (d.consistent ? '通过' : '未检查');
+}).catch(e => { $('status').textContent = '加载失败: ' + e; });
+</script>
+</body>
+</html>
