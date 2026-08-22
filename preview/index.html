@@ -46,10 +46,10 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
   html += page('目标 · ' + t.goal,
     '<div class="tonight">' +
       '<div>' + esc(t.timezone || '（缺）') + '</div>' + field('tonight.timezone', t.timezone, !t.timezone) +
-      '<div style="margin-top:10px">' + esc(t.calendar || '（缺：各自在做什么）') + '</div>' + field('tonight.calendar', t.calendar, !t.calendar) +
-      '<div style="margin-top:10px">' + esc(t.state || '（缺：两个人的状态）') + '</div>' + field('tonight.state', t.state, !t.state) +
-      '<div style="margin-top:10px">' + esc(t.words || '（缺：想对对方说的话）') + '</div>' + field('tonight.words', t.words, !t.words) +
-      '<div style="margin-top:10px">' + esc(t.interaction || '（缺：从这里开始交互）') + '</div>' + field('tonight.interaction', t.interaction, !t.interaction) +
+      '<div style="margin-top:10px">' + esc(t.calendar || '（缺）') + '</div>' + field('tonight.calendar', t.calendar, !t.calendar) +
+      '<div style="margin-top:10px">' + esc(t.state || '（缺）') + '</div>' + field('tonight.state', t.state, !t.state) +
+      '<div style="margin-top:10px">' + esc(t.words || '（缺）') + '</div>' + field('tonight.words', t.words, !t.words) +
+      '<div style="margin-top:10px">' + esc(t.interaction || '（缺）') + '</div>' + field('tonight.interaction', t.interaction, !t.interaction) +
     '</div>'
   );
   html += '<section class="page"><div class="consistency" id="consistency"></div></section>';

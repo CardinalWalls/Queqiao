@@ -2,24 +2,103 @@
   "schema": "pages-content-v1",
   "note": "页面内容的唯一数据源（带 source）。Plugin 从这里投影，不硬编码。每个字段必须有 source；无 source 的字段不允许渲染。",
   "cover": {
-    "title": { "value": "1001 个晚安", "source": "project:creator-confirmed 2026-08-22" },
-    "subtitle": { "value": "让人们在变化中也可以相爱", "source": "project:creator-confirmed 2026-08-22" },
-    "premise": { "value": "异国恋——上海/杭州与罗马之间，隔着六个小时。连一句晚安，都很难说出口。", "source": "pending-review:creator-stated 处境（待侧写审定）" },
-    "whyGoodnight": { "value": "晚安是睡前把一天对齐、互相道别的话。异国恋的人不在场，连晚安都说不出口。这本书，是想把这句话说下去的尝试。", "source": "pending-review:creator-stated（待侧写审定）" }
+    "title": {
+      "value": "1001 个晚安",
+      "source": "project:creator-confirmed 2026-08-22"
+    },
+    "subtitle": {
+      "value": "让人们在变化中也可以相爱",
+      "source": "project:creator-confirmed 2026-08-22"
+    },
+    "premise": {
+      "value": "异国恋——上海/杭州与罗马之间，隔着六个小时。连一句晚安，都很难说出口。",
+      "source": "pending-review:creator-stated 处境（待侧写审定）"
+    },
+    "whyGoodnight": {
+      "value": "晚安是睡前把一天对齐、互相道别的话。异国恋的人不在场，连晚安都说不出口。这本书，是想把这句话说下去的尝试。",
+      "source": "pending-review:creator-stated（待侧写审定）"
+    }
   },
   "we": {
     "people": [
-      { "id": "me", "alias": { "value": "夏纳", "source": "blob:identity-and-now" }, "city": { "value": "上海 / 杭州", "source": "blob:identity-and-now" }, "timezone": { "value": "东八区", "source": "blob:identity-and-now" } },
-      { "id": "her", "alias": { "value": "英扎", "source": "blob:identity-and-now" }, "city": { "value": "罗马", "source": "blob:identity-and-now" }, "timezone": { "value": "欧洲中部时间", "source": "blob:identity-and-now" } }
+      {
+        "id": "me",
+        "alias": {
+          "value": "夏纳",
+          "source": "blob:identity-and-now"
+        },
+        "city": {
+          "value": "上海 / 杭州",
+          "source": "blob:identity-and-now"
+        },
+        "timezone": {
+          "value": "东八区",
+          "source": "blob:identity-and-now"
+        }
+      },
+      {
+        "id": "her",
+        "alias": {
+          "value": "英扎",
+          "source": "blob:identity-and-now"
+        },
+        "city": {
+          "value": "罗马",
+          "source": "blob:identity-and-now"
+        },
+        "timezone": {
+          "value": "欧洲中部时间",
+          "source": "blob:identity-and-now"
+        }
+      }
     ],
-    "situation": { "value": "（待侧写翻译：处境句『我们没法在一起、在面前没有见证』）", "source": "blob:interview-v1 §2 + creator-stated；待侧写" }
+    "situation": {
+      "value": "（待侧写）",
+      "source": "blob:interview-v1 §2 + creator-stated；待侧写",
+      "note": "反馈 #1：处境句禁词只存 blob，禁止出现在任何页面数据/预览里"
+    }
   },
   "tonight": {
-    "goal": { "value": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话", "source": "creator-stated 2026-08-22（第三页定义）" },
-    "timezone": { "value": "（投影自 blob:identity-and-now）", "source": "blob:identity-and-now" },
-    "calendar": { "value": "（投影自 blob:identity-and-now）", "source": "blob:identity-and-now" },
-    "state": { "value": null, "source": null, "note": "缺：两个人的状态（待访谈/待提供）" },
-    "words": { "value": null, "source": null, "note": "缺：想对对方说的话（边界，不追问）" },
-    "interaction": { "value": null, "source": null, "note": "缺：从这里开始交互（待定义）" }
+    "goal": {
+      "value": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",
+      "source": "creator-stated 2026-08-22（第三页定义）"
+    },
+    "timezone": {
+      "value": "（投影自 blob:identity-and-now）",
+      "source": "blob:identity-and-now"
+    },
+    "calendar": {
+      "value": "（投影自 blob:identity-and-now）",
+      "source": "blob:identity-and-now"
+    },
+    "state": {
+      "value": null,
+      "source": null,
+      "note": "缺：两个人的状态（待访谈/待提供）"
+    },
+    "words": {
+      "value": null,
+      "source": null,
+      "note": "缺：想对对方说的话（边界，不追问）"
+    },
+    "interaction": {
+      "value": null,
+      "source": null,
+      "note": "缺：从这里开始交互（待定义）"
+    }
+  },
+  "timeline": {
+    "periods": {
+      "value": [
+        "重庆，我们相遇",
+        "一起准备她的留学申请",
+        "差点分开的那个冬天",
+        "她出发",
+        "异地第一年",
+        "丽江，一个月",
+        "异地第二年，现在"
+      ],
+      "source": "eazo-archived（blob §1，时期骨架已确认 2026-08-22）"
+    }
   }
 }

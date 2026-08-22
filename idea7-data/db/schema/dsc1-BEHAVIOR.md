@@ -30,6 +30,8 @@
 | **L1 页面字段溯源** | pages-content.json 每个有值字段必须带 source | JS（apply 内） |
 | **L1 tabular 完整性** | 每字段必须带 source/destination/level/state | JS + Pydantic |
 | **L1 结构** | level/state 枚举合法；无多余字段；value=null 必须带 note | **Pydantic 引擎**（canonical schema） |
+| **L3 内容审查** | 渲染值不得含禁词（content-guard，来源反馈#1）；占位符文字（待侧写/投影自/缺/候选）不得当正文 | JS（投影时 sanitize + 记 violation） |
+| **L3 数据来源** | timeline 等必须来自 pages-content 数据层（插件代码不硬编码内容） | JS |
 | **L2 引用** | source→blob 存在；graph 边 from/to 存在 | JS + Pydantic |
 | **L2 映射** | destination 命中 page-slots 槽位或映射表 | JS + Pydantic |
 | **L2 投影图** | projects_to 边 from=主体/to=槽位；槽位 ∈ page-slots | Pydantic 引擎 |

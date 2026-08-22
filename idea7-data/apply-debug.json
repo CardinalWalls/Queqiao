@@ -1,14 +1,8 @@
 {
-  "at": "2026-08-22T18:00:06.262Z",
-  "jsViolations": [],
-  "engine": {
-    "engine": "pydantic-v1",
-    "fields": 15,
-    "nodes": 14,
-    "edges": 13,
-    "slots": 19,
-    "problems": [],
-    "consistent": true
-  },
-  "consistent": true
+  "at": "2026-08-22T18:24:39.207Z",
+  "violations": [
+    "we.situation（占位符文字当正文，已净化）",
+    "tonight.calendar（占位符文字当正文，已净化）"
+  ],
+  "consistent": false
 }

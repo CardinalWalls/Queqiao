@@ -1,60 +1,91 @@
 {
-  "at": "2026-08-22T18:10:40.261Z",
-  "note": "第二层（每页处理闭环）：每页定义 vs 数据实际值。defined=无数据 / in-progress=部分 / done=全有。循环跑直到每页 done。",
+  "at": "2026-08-22T18:24:09.622Z",
+  "note": "第二层（渲染就绪检查）：五条标准=非空/无禁词/非占位符/来源confirmed/来自数据层。done=五条全过。循环直到每页 done。",
   "pages": [
     {
       "id": "cover",
       "state": "done",
-      "filled": [
+      "ready": [
         "cover.title",
         "cover.subtitle",
         "cover.premise",
         "cover.whyGoodnight"
       ],
-      "empty": []
+      "issues": []
     },
     {
       "id": "we",
-      "state": "done",
-      "filled": [
+      "state": "in-progress",
+      "ready": [
         "we.people[0].alias",
         "we.people[0].city",
         "we.people[0].timezone",
         "we.people[1].alias",
         "we.people[1].city",
-        "we.people[1].timezone",
-        "we.situation"
+        "we.people[1].timezone"
       ],
-      "empty": []
+      "issues": [
+        {
+          "slot": "we.situation",
+          "problems": [
+            "占位符"
+          ]
+        }
+      ]
     },
     {
       "id": "tonight",
       "state": "in-progress",
-      "filled": [
+      "ready": [
         "tonight.goal",
-        "tonight.timezone",
         "tonight.calendar"
       ],
-      "empty": [
-        "tonight.state",
-        "tonight.words",
-        "tonight.interaction"
+      "issues": [
+        {
+          "slot": "tonight.timezone",
+          "problems": [
+            "占位符"
+          ]
+        },
+        {
+          "slot": "tonight.state",
+          "problems": [
+            "空"
+          ]
+        },
+        {
+          "slot": "tonight.words",
+          "problems": [
+            "空"
+          ]
+        },
+        {
+          "slot": "tonight.interaction",
+          "problems": [
+            "空"
+          ]
+        }
       ]
     },
     {
       "id": "timeline",
-      "state": "defined",
-      "filled": [],
-      "empty": [
+      "state": "done",
+      "ready": [
         "timeline.periods"
-      ]
+      ],
+      "issues": []
     },
     {
       "id": "topics",
       "state": "defined",
-      "filled": [],
-      "empty": [
-        "topics.list"
+      "ready": [],
+      "issues": [
+        {
+          "slot": "topics.list",
+          "problems": [
+            "空"
+          ]
+        }
       ]
     }
   ]

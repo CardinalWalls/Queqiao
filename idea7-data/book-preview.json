@@ -1,17 +1,11 @@
 {
   "schema": "pages-schema-v5",
-  "source": "projected-from:pages-content.json (apply-run)",
+  "source": "projected-from:pages-content.json (apply-run, render-ready)",
   "consistent": true,
-  "violations": [],
-  "engine": {
-    "engine": "pydantic-v1",
-    "fields": 15,
-    "nodes": 14,
-    "edges": 13,
-    "slots": 19,
-    "problems": [],
-    "consistent": true
-  },
+  "violations": [
+    "we.situation（占位符文字当正文，已净化）",
+    "tonight.calendar（占位符文字当正文，已净化）"
+  ],
   "report": [
     "graph 节点未被 tabular 字段直接覆盖（软报告）：period-chongqing, period-study, period-ld1, period-lijiang, period-ld2, plan-spain, plan-job, plan-site, plan-gift, event-farewell, event-three-plans, action-tonight"
   ],
@@ -43,13 +37,13 @@
           "timezone": "欧洲中部时间"
         }
       ],
-      "situation": "（待侧写翻译：处境句『我们没法在一起、在面前没有见证』）",
+      "situation": "（缺）",
       "situationSource": "blob:interview-v1 §2 + creator-stated；待侧写"
     },
     "tonight": {
       "goal": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",
       "timezone": "（投影自 blob:identity-and-now）",
-      "calendar": "（投影自 blob:identity-and-now）",
+      "calendar": "（缺）",
       "state": null,
       "words": null,
       "interaction": null,
@@ -67,7 +61,8 @@
         "异地第一年",
         "丽江，一个月",
         "异地第二年，现在"
-      ]
+      ],
+      "periodsSource": "eazo-archived（blob §1，时期骨架已确认 2026-08-22）"
     }
   }
 }

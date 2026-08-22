@@ -1,0 +1,26 @@
+{
+  "schema": "content-guard-v1",
+  "note": "渲染产物内容审查规则：投影到 book-preview.json 的任何值不得包含这些禁词短语。来源：反馈 #1（2026-08-22 负责人：处境句『我们没法在一起、在面前没有见证』是访谈原话，必须翻译/侧写后才能出现，禁止直接上页面）。",
+  "scope": "rendered-only",
+  "enforcement": "sanitize-and-report",
+  "rules": [
+    {
+      "id": "fg-1",
+      "pattern": "我们没法在一起",
+      "reason": "反馈 #1：处境句禁词，需侧写翻译，禁止直接出现在页面",
+      "replace_with": "（待侧写）"
+    },
+    {
+      "id": "fg-2",
+      "pattern": "在面前没有见证",
+      "reason": "反馈 #1：同上，禁词短语",
+      "replace_with": "（待侧写）"
+    },
+    {
+      "id": "fg-3",
+      "pattern": "没有得到见证",
+      "reason": "反馈 #1 关联：未侧写的处境句变体",
+      "replace_with": "（待侧写）"
+    }
+  ]
+}
