@@ -1,0 +1,103 @@
+{
+  "schema": "pages-content-v1",
+  "note": "页面内容的唯一数据源（带 source）。Plugin 从这里投影，不硬编码。每个字段必须有 source；无 source 的字段不允许渲染。",
+  "cover": {
+    "title": {
+      "value": "《一千零一个晚安》",
+      "source": "feedback#11: 书名号+汉字数字（2026-08-22）"
+    },
+    "subtitle": {
+      "value": "让变化的人也可以相爱",
+      "source": "feedback#11: 负责人指定（2026-08-22）"
+    },
+    "premise": {
+      "value": "一对异国恋人，隔着时差和距离。这本书，是他们每晚睡前对齐陪伴一夜夜沉淀下来的样子——活的，还在继续，可以传给对方续写。",
+      "source": "cover-principles: 基于 NOTES.md 一句话定义 + 04-book.md（2026-08-22）"
+    },
+    "whyGoodnight": {
+      "value": "《一千零一个晚安》，是这段关系继续下去的地方。",
+      "source": "cover-principles: 基于 04-book.md（2026-08-22）"
+    }
+  },
+  "we": {
+    "people": [
+      {
+        "id": "me",
+        "alias": {
+          "value": "夏纳",
+          "source": "blob:identity-and-now"
+        },
+        "city": {
+          "value": "上海 / 杭州",
+          "source": "blob:identity-and-now"
+        },
+        "timezone": {
+          "value": "东八区",
+          "source": "blob:identity-and-now"
+        }
+      },
+      {
+        "id": "her",
+        "alias": {
+          "value": "英扎",
+          "source": "blob:identity-and-now"
+        },
+        "city": {
+          "value": "罗马",
+          "source": "blob:identity-and-now"
+        },
+        "timezone": {
+          "value": "欧洲中部时间",
+          "source": "blob:identity-and-now"
+        }
+      }
+    ],
+    "situation": {
+      "value": "异地第二年。没有见证，没有'在一起'的日常，未来也不确定。但痛苦不是分开的理由——'没必要分开，就已经在一起了'。",
+      "source": "we-dynamic:adjudicated 2026-08-22（候选 B，privacy 裁掉信仰）"
+    }
+  },
+  "tonight": {
+    "goal": {
+      "value": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",
+      "source": "creator-stated 2026-08-22（第三页定义）"
+    },
+    "timezone": {
+      "value": "（投影自 blob:identity-and-now）",
+      "source": "blob:identity-and-now"
+    },
+    "calendar": {
+      "value": "（投影自 blob:identity-and-now）",
+      "source": "blob:identity-and-now"
+    },
+    "state": {
+      "value": null,
+      "source": null,
+      "note": "缺：两个人的状态（待访谈/待提供）"
+    },
+    "words": {
+      "value": null,
+      "source": null,
+      "note": "缺：想对对方说的话（边界，不追问）"
+    },
+    "interaction": {
+      "value": "你觉得，这是不是对那三个计划的回应？",
+      "source": "PITCH P3 Solution + INTERACTION-MODEL §5.3（2026-08-22 落实）",
+      "note": "交互入口：她打开看到现状后，从这个问题进入 Remix；回答 → 状态 her_remixed → 回写模型（PITCH P3 已确认）"
+    }
+  },
+  "timeline": {
+    "periods": {
+      "value": [
+        "重庆，我们相遇",
+        "一起准备她的留学申请",
+        "差点分开的那个冬天",
+        "她出发",
+        "异地第一年",
+        "丽江，一个月",
+        "异地第二年，现在"
+      ],
+      "source": "eazo-archived（blob §1，时期骨架已确认 2026-08-22）"
+    }
+  }
+}
