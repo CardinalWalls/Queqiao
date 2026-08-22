@@ -229,36 +229,62 @@ def check_references(fields: list[TabularField], nodes: list[Node], edges: list[
     return problems
 
 
+def run_checks() -> dict:
+    """执行全部校验，返回机器可读结果（Plugin 通过 shell 调用时解析这个）。
+    数据非法时也返回结构化结果（consistent=false + 具体问题），不裸崩溃。"""
+    try:
+        export_schemas()
+
+        fields = FieldsFile.model_validate(load(DB / "tabular" / "fields.json"))
+        graph = GraphFile.model_validate(load(DB / "graph" / "nodes.json"))
+        projection_path = DB / "graph" / "projection.json"
+        projection = None
+        if projection_path.exists():
+            projection = ProjectionFile.model_validate(load(projection_path))
+
+        slots_file = DB / "schema" / "page-slots.json"
+        if slots_file.exists():
+            slots_data = PageSlotsFile.model_validate(load(slots_file))
+            slots = slots_data.slots
+            mappings = slots_data.destination_mappings
+        else:
+            slots, mappings = [], []
+
+        problems = check_references(fields.fields, graph.nodes, graph.edges, slots, mappings, projection)
+        return {
+            "engine": "pydantic-v1",
+            "fields": len(fields.fields),
+            "nodes": len(graph.nodes),
+            "edges": len(graph.edges),
+            "slots": len(slots),
+            "projection_nodes": len(projection.nodes) if projection else 0,
+            "projection_edges": len(projection.edges) if projection else 0,
+            "problems": problems,
+            "consistent": len(problems) == 0,
+        }
+    except Exception as e:
+        # 结构校验失败（ValidationError 等）：把具体错误转成问题列表，不退出崩溃
+        return {
+            "engine": "pydantic-v1",
+            "problems": [f"结构校验失败：{e}"],
+            "consistent": False,
+            "error_class": type(e).__name__,
+        }
+
+
 def main() -> None:
-    export_schemas()
+    import sys
 
-    fields = FieldsFile.model_validate(load(DB / "tabular" / "fields.json"))
-    graph = GraphFile.model_validate(load(DB / "graph" / "nodes.json"))
-    projection_path = DB / "graph" / "projection.json"
-    projection = None
-    if projection_path.exists():
-        projection = ProjectionFile.model_validate(load(projection_path))
-        print(f"✅ 已加载投影图：{len(projection.nodes)} 槽位节点, {len(projection.edges)} 条 projects_to 边")
-    else:
-        print("⚠️ 尚未定义 projection.json（投影图）——投影一致性检查跳过")
+    if "--json" in sys.argv:
+        print(json.dumps(run_checks(), ensure_ascii=False, indent=2))
+        return
 
-    slots_file = DB / "schema" / "page-slots.json"
-    if slots_file.exists():
-        slots_data = PageSlotsFile.model_validate(load(slots_file))
-        slots = slots_data.slots
-        mappings = slots_data.destination_mappings
-        print(f"✅ 已加载页面槽位清单：{len(slots)} 个槽位, {len(mappings)} 条映射别名")
-    else:
-        slots, mappings = [], {}
-        print("⚠️ 尚未定义 page-slots.json（页面槽位清单）——映射一致性检查跳过")
-
-    problems = check_references(fields.fields, graph.nodes, graph.edges, slots, mappings, projection)
-
-    print(f"\n校验结果：fields={len(fields.fields)} nodes={len(graph.nodes)} "
-          f"edges={len(graph.edges)} problems={len(problems)}")
-    for p in problems:
+    result = run_checks()
+    print(f"\n校验结果：fields={result['fields']} nodes={result['nodes']} "
+          f"edges={result['edges']} problems={len(result['problems'])}")
+    for p in result["problems"]:
         print("  ❌", p)
-    if not problems:
+    if result["consistent"]:
         print("✅ 第 2 层引用/映射检查通过")
 
 

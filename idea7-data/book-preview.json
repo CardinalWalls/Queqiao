@@ -3,6 +3,15 @@
   "source": "projected-from:pages-content.json (apply-run)",
   "consistent": true,
   "violations": [],
+  "engine": {
+    "engine": "pydantic-v1",
+    "fields": 15,
+    "nodes": 14,
+    "edges": 13,
+    "slots": 19,
+    "problems": [],
+    "consistent": true
+  },
   "report": [
     "graph 节点未被 tabular 字段直接覆盖（软报告）：period-chongqing, period-study, period-ld1, period-lijiang, period-ld2, plan-spain, plan-job, plan-site, plan-gift, event-farewell, event-three-plans, action-tonight"
   ],
