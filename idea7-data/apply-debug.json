@@ -1,0 +1,8 @@
+{
+  "at": "2026-08-22T17:21:42.888Z",
+  "violations": [],
+  "report": [
+    "graph 节点未被 tabular 字段直接覆盖（软报告）：period-chongqing, period-study, period-ld1, period-lijiang, period-ld2, plan-spain, plan-job, plan-site, plan-gift, event-farewell, event-three-plans, action-tonight"
+  ],
+  "consistent": true
+}
