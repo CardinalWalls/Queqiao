@@ -1,0 +1,75 @@
+{
+  "session": "idea7-interview-1787416067356",
+  "turn": 1,
+  "preset": "interview",
+  "question": "上次你确认过：今晚做的这些事，是对那三个计划的回应。书的第二页想放「我们正在聊的、可以分享给读者的话题」——给读者一个积极的反馈，让他们觉得我们俩有点特别。这一串正在做的事里（申请西班牙、找工作、做个人网站、三个月存三千给英扎买礼物，还有鹊桥本身），哪些是你愿意让读者看到的？你愿意分享它们，是因为它们能让人看出我们俩的什么特别之处？",
+  "data_case": {
+    "run_scope": [
+      {
+        "block": 1,
+        "target": "书第二页「可分享的、正在讨论的话题」",
+        "goal": "给读者积极反馈，让读者觉得这两个人有什么特别的",
+        "to_collect": "负责人说清楚：哪些线索愿意分享给读者；它们怎么体现「两个人有什么特别的」",
+        "source": "操作员本轮指令"
+      },
+      {
+        "block": 2,
+        "target": "书第三页「今晚的具体案例演练」",
+        "goal": "不暴露隐私，把此刻的时区、日历、两个人的状态、现在想对对方说的话，在实际场景里演练出来",
+        "to_collect": "负责人说清楚：今晚这个实际状态是什么",
+        "source": "操作员本轮指令",
+        "state": "pending（先完成 block 1，再进入 block 2）"
+      }
+    ],
+    "context_used": [
+      "runs/identity-and-now/data-case.json：化名（夏纳/英扎）、城市与时区（上海/杭州 vs 罗马，时差 6h/7h）、current-actions",
+      "runs/idea7-interview-1787408204400/data-case.json：三个计划 = 告别记忆 + 对这段关系的一种解释；今晚做的事 = 对那三个计划的回应（confirmed）",
+      "db/graph/nodes.json：plan-spain / plan-job / plan-site / plan-gift 节点，action-tonight 对四者的「回应」边"
+    ],
+    "new_material": [],
+    "confirmed": [],
+    "corrections": [],
+    "unresolved": [
+      "哪些 current-actions 项愿意分享给读者、以什么形态（open / alias / mask / redact 未定，待负责人逐项表态）",
+      "分享项如何体现「两个人有什么特别的」（待负责人自己的说法，不预设）",
+      "今晚的实际状态（block 2，未开始采集）"
+    ],
+    "privacy_state": [
+      {
+        "note": "本轮问题把分享边界直接交给负责人表态；采集前不假设任何项默认可公开"
+      }
+    ],
+    "projection_links": [
+      {
+        "target": "第二页（可分享话题）",
+        "state": "candidate_only",
+        "note": "只有负责人确认可分享的项才进入该页候选；本 turn 尚未产生确认"
+      }
+    ],
+    "sources": [
+      "操作员本轮访谈指令（两块采集范围）",
+      "runs/identity-and-now/data-case.json",
+      "runs/idea7-interview-1787408204400/turn-1.json",
+      "db/graph/nodes.json"
+    ]
+  },
+  "method_case": {
+    "what_happened": "本轮（turn 1）为访谈开场：向负责人发出 block 1 的第一个问题。问题基于已确认素材（今晚做的事 = 对三个计划的回应；current-actions 清单）提出，而非空白问题表；把分享边界和「特别之处」的解释权交给负责人。",
+    "classification": {
+      "primary": "interview_method（开场问题方式）",
+      "correction": "无（尚未发生校正）"
+    },
+    "worked": [
+      "问题锚定在负责人自己的原述（回应关系）与已确认清单上，不是编造字段",
+      "一次只问一个能继续的问题（block 1），block 2 明确留到下一轮",
+      "邀请负责人按自己的顺序说哪些可分享、为什么，不预设答案"
+    ],
+    "failed": [],
+    "next_time": [
+      "负责人回答后：先区分新事实 / 负责人理解 / 未决，再就其中一个分享项自然追问「它怎么体现我们俩有什么特别的」",
+      "block 1 收敛后，进入 block 2：今晚的实际状态（时区、日历、两人状态、想对她说的话）",
+      "隐私逐项记录（open / alias / mask / redact 由负责人表态）"
+    ]
+  },
+  "status": "awaiting-user"
+}

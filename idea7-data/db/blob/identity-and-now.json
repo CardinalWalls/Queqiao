@@ -1,0 +1,49 @@
+{
+  "case_id": "data-case-idea7-identity-and-now",
+  "case_kind": "DATA_CASE",
+  "session": "identity-and-now-confirmation",
+  "turn": 1,
+  "date": "2026-08-22",
+  "status": "confirmed-by-creator",
+
+  "confirmed_identity": [
+    {
+      "item": "化名",
+      "me": "夏纳",
+      "her": "英扎",
+      "note": "项目负责人 2026-08-22 确认。「黎萍」是旧素材 interview-v1 里的名字，以英扎为准",
+      "state": "confirmed_creator_stated"
+    }
+  ],
+
+  "confirmed_situation": [
+    {
+      "item": "我的城市与时区",
+      "value": "上海 / 杭州，中国东八区（Asia/Shanghai, UTC+8）",
+      "state": "confirmed_creator_stated"
+    },
+    {
+      "item": "她的城市与时区",
+      "value": "罗马（意大利），欧洲中部时间（Europe/Rome, CET UTC+1 / 夏令时 CEST UTC+2），与我时差 6h（夏令）/ 7h（冬令）",
+      "state": "confirmed_creator_stated"
+    },
+    {
+      "item": "我当前正在做的事（现状）",
+      "value": "做鹊桥、一千零一晚安黑客松、学 DSH Harness、申请西班牙（学校/工作）、找工作、做个人网站、三个月存 3000 给英扎买礼物",
+      "state": "confirmed_creator_stated",
+      "note": "2026-08-22 原述；同时是对「三个计划」的回应（见 data-case-idea7-interview-1787408204400-turn1）"
+    }
+  ],
+
+  "model_implications": [
+    "people: me=夏纳, her=英扎",
+    "situation: 时差 6h/7h；我的现状一句话已确认",
+    "calendar: 本周/作息层需要新增（假设已上传 Google Calendar）",
+    "timeline: 宏观时期骨架已确认，与 calendar 是不同粒度"
+  ],
+
+  "sources": [
+    "项目负责人 2026-08-22 口头确认（本 case）",
+    "idea7-data/runs/idea7-interview-1787408204400/data-case.json（今晚行动/三个计划校正）"
+  ]
+}

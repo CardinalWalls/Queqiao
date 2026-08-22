@@ -1,0 +1,92 @@
+{
+  "common": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "on": "On",
+    "off": "Off",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "userId": "User ID"
+  },
+  "home": {
+    "bookTitle": "A Thousand and One Goodnights",
+    "subtitle": "A book by two people in love across borders · between Shanghai and Rome",
+    "byline": "Him & Her · together",
+    "epigraph": "We're seven time zones apart, our one day split in two. And even so, we still want to say every single \"goodnight\" to each other, properly.",
+    "prefaceLabel": "Preface",
+    "scrollHint": "Tap to open the book",
+    "himLabel": "Him",
+    "himPlace": "Shanghai",
+    "herLabel": "Her",
+    "herPlace": "Rome",
+    "distance": "Seven time zones apart · their one day split in two",
+    "portraitLead": "They never handed this relationship to anyone else — no friends cheering it on, no one's blessing.",
+    "portraitBody": "Even a \"goodnight\" isn't easy: the two of them are rarely awake at the same time — often one is just waking as the other is already drifting off. So every goodnight they actually manage to say is one they set aside on purpose — to finish what hung over the day, to say the worry out loud, and only then dare to sleep.",
+    "portraitClose": "This book is simply the shape of those nights, saved up one by one.",
+    "cueLabel": "Right now",
+    "cueText": "Lately one thing has stayed on both their minds — the few things each promised the other after they last parted are, little by little, coming true.",
+    "cueDown": "Below is how they got here, one night at a time",
+    "tonightTitle": "Tonight",
+    "tonightHint": "The timeline and tonight are still being built",
+    "shanghai": "Shanghai",
+    "rome": "Rome"
+  },
+  "language": {
+    "label": "Language",
+    "triggerLabel": "Language: {{language}}",
+    "followSystem": "System",
+    "followSystemWithLanguage": "System ({{language}})",
+    "enUS": "English",
+    "zhCN": "中文"
+  },
+  "errors": {
+    "notFound": {
+      "code": "404",
+      "title": "Page not found",
+      "description": "The page you're looking for doesn't exist or may have been moved.",
+      "backHome": "Back to home"
+    },
+    "generic": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred. You can try again or return to the home page.",
+      "tryAgain": "Try again",
+      "backHome": "Back to home"
+    }
+  },
+  "starter": {
+    "badge": "Eazo App Starter",
+    "title": "Build your next app with Eazo",
+    "subtitle": "You now have a clean foundation with auth, data access, and platform integrations ready for your product.",
+    "steps": {
+      "readDocs": {
+        "title": "Read the docs",
+        "desc": "Open AGENTS.md and README.md to understand the template architecture.",
+        "code": "AGENTS.md + README.md"
+      },
+      "replacePage": {
+        "title": "Replace this page",
+        "desc": "Move your product UI into src/components and keep page.tsx thin.",
+        "code": "src/app/page.tsx"
+      },
+      "firstFeature": {
+        "title": "Build your first feature",
+        "desc": "Add API routes under src/app/api and call them from typed helpers.",
+        "code": "src/app/api/*"
+      },
+      "translations": {
+        "title": "Add translations",
+        "desc": "Edit en-US / zh-CN strings in src/i18n/locales. LanguageSwitcher and I18nProvider in layout.tsx are already wired.",
+        "code": "src/i18n/locales/"
+      }
+    },
+    "nextCommand": {
+      "title": "Next command",
+      "desc": "Start developing and iterate in real time.",
+      "command": "bun dev"
+    }
+  }
+}

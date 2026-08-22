@@ -1,0 +1,96 @@
+{
+  "case_id": "data-case-idea7-interview-1787408204400-turn1",
+  "case_kind": "DATA_CASE",
+  "session": "idea7-interview-1787408204400",
+  "turn": 1,
+  "date": "2026-08-22",
+  "status": "candidate-data-only",
+  "summary": "项目负责人校正「三个计划」的表示层，并给出今晚行动清单与交互指令：三个计划不是事实清单，而是告别记忆 + 对这段关系的一种解释；今晚做的事是对那三个计划的回应；书中以交互呈现——问她这是不是对计划的回应。",
+
+  "corrections": [
+    {
+      "item": "three_plans_representation",
+      "layer": "data_representation",
+      "old_value": "三个计划作为待枚举的事实清单（待填 details；privacy three_plans_fact tier=undecided）",
+      "old_source": "idea7-data/runs/interview-v1/data.json → material.plans / privacy.three_plans_fact",
+      "new_value": "三个计划 = ① 丽江分别时刻的记忆的一部分；② 对这段关系的一种理解/解释（互相的嘱托与对未来的期待）",
+      "corrected_by": "项目负责人",
+      "corrected_at": "2026-08-22（本 turn）",
+      "old_preserved": "保留在 interview-v1/data.json 中作对照，不删除"
+    }
+  ],
+
+  "new_material": [
+    {
+      "item": "tonight_actions",
+      "speaker": "项目负责人（创作者）",
+      "sequence": "creator 原述顺序：鹊桥 → 一千零一个晚安黑客松 → 学 DSH Harness → 申请西班牙 → 找工作 → 做个人网站 → 三个月存三千元给 Liping 买礼物",
+      "value": "今晚正在做的事（creator 的回应行动）",
+      "state": "source_material_creator_stated",
+      "overlap": "与 interview-v1 §1 时期5（她鼓励找工作 / 申请西班牙 / 做个人网站）同源，本次为更具体的今晚枚举",
+      "privacy": {
+        "owner": "creator",
+        "her_name": "Liping 下游需 alias",
+        "gift_item": "可见性与时机由 creator 决定（undecided）"
+      }
+    }
+  ],
+
+  "confirmed_creator_interpretations": [
+    {
+      "statement": "今晚做的这些事，是对那三个计划的回应",
+      "source": "项目负责人 2026-08-22（本 turn）",
+      "state": "confirmed_creator_interpretation",
+      "note": "同时构成待她验证的假设：回应关系是否成立由她的判断确认"
+    },
+    {
+      "statement": "三个计划是告别记忆的一部分，也是对这段关系的一种解释",
+      "source": "项目负责人 2026-08-22（本 turn）",
+      "state": "confirmed_creator_interpretation"
+    }
+  ],
+
+  "downstream_mapping": [
+    {
+      "target": "tonight",
+      "instruction": "该单元以交互呈现：我的回应（今晚做的事）→ 问她「这是不是对那三个计划的回应」→ 她的回应作为活的延续",
+      "state": "owner_design_instruction"
+    },
+    {
+      "target": "timeline",
+      "candidate": "丽江分别单元（含三个计划的嘱托）为过去记忆单元；计划被兑现的线索通向今晚",
+      "state": "candidate_only"
+    },
+    {
+      "target": "cover",
+      "candidate": "「三个计划是对这段关系的一种解释」可作为关系定性/记忆点的候选素材",
+      "state": "candidate_only"
+    }
+  ],
+
+  "not_confirmed_unknowns": [
+    "三个计划的具体内容（不要求补成事实清单）",
+    "每个今晚行动分别回应哪个计划（未指明）",
+    "她的回答内容（属于她，未发生、未授权）",
+    "告别记忆展示单元与 tonight 交互单元如何衔接（回应位是每单元的具体设计选择）"
+  ],
+
+  "privacy_state": [
+    { "item": "three_plans", "tier": "creator_undecided" },
+    { "item": "tonight_actions", "tier": "creator_owned", "note": "Liping 需 alias；礼物项时机/可见性 creator 决定" },
+    { "item": "her_future_response", "tier": "not_yet_authorized", "owner": "她" }
+  ],
+
+  "sources": [
+    "项目负责人 2026-08-22 方法校正（本 turn 原话）",
+    "idea7-data/runs/interview-v1/data.json（被校正的旧表示）",
+    "idea7 书客松/_eazo-pastes/interview-v1.md §1、§5.1、§5.2（背景）"
+  ],
+
+  "explicit_unknowns": [
+    "三个计划与今晚行动的一一映射",
+    "她的回应内容与态度",
+    "告别单元与今晚单元的衔接方式",
+    "该校正对完整关系模型的影响（模型技术未定，本 case 不预设）"
+  ]
+}

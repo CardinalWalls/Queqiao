@@ -1,0 +1,49 @@
+{
+  "case_id": "data-case-core-understanding",
+  "case_kind": "DATA_CASE",
+  "date": "2026-08-22",
+  "status": "confirmed-by-creator",
+  "summary": "项目负责人给出了对这段关系最核心的自我理解：每天流动的是什么、为什么没分开、这本书对他意味着什么。这是解释层的核心素材。",
+
+  "what_flows_daily": {
+    "value": "每天分享自己的生活，分享欲，讨论我们各自的人生话题，互相给予鼓励，还有分享我们的信仰。",
+    "source": "creator-stated（2026-08-22 原话）",
+    "state": "confirmed_creator_stated",
+    "note": "这是『每天实际流动的是什么』的答案——不是对齐、不是框架，是分享欲/人生话题/鼓励/信仰"
+  },
+
+  "why_not_separated": {
+    "value": "因为没必要分开，就已经在一起了。为什么痛苦就应该分开呢？",
+    "source": "creator-stated（2026-08-22 原话）",
+    "state": "confirmed_creator_stated",
+    "note": "纠正了『痛苦→应该分开』的错误隐含前提。痛苦与分开无因果关系。"
+  },
+
+  "what_this_book_is": {
+    "value": "这本书是我的一个努力。这个处境它没有结束，它本身就意味着什么。它本身就是一个工作，它本身就是个特殊的处境，它本身就值得去投入，因为他是特别的，也有跟我们一样处境的人，因为他这个爱情是真实的，他确实是一段关系。",
+    "source": "creator-stated（2026-08-22 原话）",
+    "state": "confirmed_creator_stated",
+    "note": "书的解释层核心：真实、特别、值得投入的处境；有同样处境的人；爱情是真实的。"
+  },
+
+  "context_facts_this_turn": [
+    "我们连晚安都不说",
+    "得不到见证和支持——很痛苦，没法处理",
+    "嘱托鼓励的事——负责人表示不想说（尊重边界，不追问）"
+  ],
+
+  "model_implications": {
+    "level_discipline": "不用『对齐方式/变化层/解释层』这类编造标签；用负责人的自然语言",
+    "book_hook": "『让异国恋也可以说晚安』——因为现实是连晚安都不说；这本书是投入这个处境的一种努力",
+    "pain_is_not_reason_to_separate": "痛苦与分开无因果；关系真实、特别、值得投入"
+  },
+
+  "privacy": {
+    "信仰分享": "负责人提到『分享我们的信仰』——是否可公开待定（creator 决定）",
+    "不想说的嘱托鼓励": "不追问、不记录细节"
+  },
+
+  "sources": [
+    "项目负责人 2026-08-22 原话（本 turn）"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "common": {
+    "signIn": "登录",
+    "signOut": "退出登录",
+    "loading": "加载中…",
+    "on": "开",
+    "off": "关",
+    "close": "关闭",
+    "save": "保存",
+    "cancel": "取消",
+    "edit": "编辑",
+    "delete": "删除",
+    "userId": "用户 ID"
+  },
+  "home": {
+    "bookTitle": "一千零一个晚安",
+    "subtitle": "一对异国恋人的书 · 上海与罗马之间",
+    "byline": "他 与 她 · 合著",
+    "epigraph": "我们分隔在七个时区的两端，一天被错开成两半。可即便这样，我们仍想把每一个「晚安」，好好地说给对方。",
+    "prefaceLabel": "前言",
+    "scrollHint": "轻触，翻开这本书",
+    "himLabel": "他",
+    "himPlace": "上海",
+    "herLabel": "她",
+    "herPlace": "罗马",
+    "distance": "相隔七个时区 · 一天被错开成两半",
+    "portraitLead": "这段关系，他们没有交到任何人手上——没有旁人起哄，也没有谁的祝福。",
+    "portraitBody": "连「晚安」都不是件容易的事：两个人很少同时醒着，常常一个刚醒，一个已经困了。所以每一次真正说成的晚安，都是特意为对方留出来的——把一天里悬着的事说完，把担心说破，然后才敢各自睡去。",
+    "portraitClose": "这本书，就是这些夜晚，一个一个攒下来的样子。",
+    "cueLabel": "此刻",
+    "cueText": "这段时间，有件事一直放在他们心里——上次分开之后各自应下的几件事，如今正一点点变成真的。",
+    "cueDown": "往下，是他们怎么一夜一夜，走到今天的",
+    "tonightTitle": "今晚",
+    "tonightHint": "时间轴与今晚正在继续搭建中",
+    "shanghai": "上海",
+    "rome": "罗马"
+  },
+  "language": {
+    "label": "语言",
+    "triggerLabel": "语言：{{language}}",
+    "followSystem": "跟随系统",
+    "followSystemWithLanguage": "跟随系统（{{language}}）",
+    "enUS": "English",
+    "zhCN": "中文"
+  },
+  "errors": {
+    "notFound": {
+      "code": "404",
+      "title": "页面未找到",
+      "description": "你访问的页面不存在，或已被移动。",
+      "backHome": "返回首页"
+    },
+    "generic": {
+      "title": "出了点问题",
+      "description": "发生了意外错误。你可以重试，或返回首页继续。",
+      "tryAgain": "重试",
+      "backHome": "返回首页"
+    }
+  },
+  "starter": {
+    "badge": "Eazo 应用模板",
+    "title": "用 Eazo 构建你的下一个应用",
+    "subtitle": "你现在拥有干净的基础：认证、数据访问与平台能力已就绪，可直接开发产品功能。",
+    "steps": {
+      "readDocs": {
+        "title": "阅读文档",
+        "desc": "打开 AGENTS.md 与 README.md，了解模板架构与约定。",
+        "code": "AGENTS.md + README.md"
+      },
+      "replacePage": {
+        "title": "替换本页",
+        "desc": "将产品 UI 放到 src/components 下，并保持 page.tsx 为薄入口。",
+        "code": "src/app/page.tsx"
+      },
+      "firstFeature": {
+        "title": "开发第一个功能",
+        "desc": "在 src/app/api 添加接口，并通过 src/lib/api 中的类型化 helper 调用。",
+        "code": "src/app/api/*"
+      },
+      "translations": {
+        "title": "补充翻译",
+        "desc": "在 src/i18n/locales 编辑中英文文案；layout 已接入 LanguageSwitcher 与 I18nProvider。",
+        "code": "src/i18n/locales/"
+      }
+    },
+    "nextCommand": {
+      "title": "下一步命令",
+      "desc": "启动开发服务器，实时迭代你的产品。",
+      "command": "bun dev"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "graph-v1",
+  "note": "识别主体：节点 = 主体（person/event/period/plan/topic），边 = 关系。来源只来自 blob 原话或 creator 确认。",
+  "nodes": [
+    { "id": "me", "kind": "person", "label": "夏纳" },
+    { "id": "her", "kind": "person", "label": "英扎" },
+    { "id": "period-chongqing", "kind": "period", "label": "重庆·相恋" },
+    { "id": "period-study", "kind": "period", "label": "陪申请留学→差点分手却更好→她出发" },
+    { "id": "period-ld1", "kind": "period", "label": "异地第一年" },
+    { "id": "period-lijiang", "kind": "period", "label": "丽江一个月" },
+    { "id": "period-ld2", "kind": "period", "label": "异地第二年·现在" },
+    { "id": "plan-spain", "kind": "plan", "label": "申请西班牙（学校/工作）" },
+    { "id": "plan-job", "kind": "plan", "label": "找工作" },
+    { "id": "plan-site", "kind": "plan", "label": "做个人网站" },
+    { "id": "plan-gift", "kind": "plan", "label": "三个月存 3000 给英扎买礼物" },
+    { "id": "event-farewell", "kind": "event", "label": "丽江/贵州分别时的嘱托" },
+    { "id": "event-three-plans", "kind": "event", "label": "她定下三个计划" },
+    { "id": "action-tonight", "kind": "event", "label": "今晚做的事（current-actions）" }
+  ],
+  "edges": [
+    { "from": "her", "to": "event-farewell", "relation": "嘱托于", "source": "creator-stated" },
+    { "from": "her", "to": "event-three-plans", "relation": "定下", "source": "creator-stated" },
+    { "from": "me", "to": "event-three-plans", "relation": "接受嘱托", "source": "creator-stated" },
+    { "from": "event-three-plans", "to": "plan-spain", "relation": "包含", "source": "creator-stated" },
+    { "from": "event-three-plans", "to": "plan-job", "relation": "包含", "source": "creator-stated" },
+    { "from": "event-three-plans", "to": "plan-site", "relation": "包含", "source": "creator-stated" },
+    { "from": "event-three-plans", "to": "plan-gift", "relation": "包含", "source": "creator-stated" },
+    { "from": "action-tonight", "to": "plan-spain", "relation": "回应", "source": "creator-stated（今晚做的事=对计划的回应）" },
+    { "from": "action-tonight", "to": "plan-job", "relation": "回应", "source": "creator-stated" },
+    { "from": "action-tonight", "to": "plan-site", "relation": "回应", "source": "creator-stated" },
+    { "from": "action-tonight", "to": "plan-gift", "relation": "回应", "source": "creator-stated" },
+    { "from": "event-farewell", "to": "period-lijiang", "relation": "发生于", "source": "eazo-archived" },
+    { "from": "me", "to": "her", "relation": "异国恋关系", "source": "creator-stated" }
+  ]
+}

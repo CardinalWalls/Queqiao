@@ -1,0 +1,115 @@
+{
+  "session": "idea7-interview-1787408204400",
+  "turn": 1,
+  "preset": "interview",
+  "question": "丽江分别时你给我定的那三个计划，我一直在做。你看我现在在做的事：鹊桥、一千零一个晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站，还有三个月存三千块，攒着给你买礼物——你觉得，这算是对我们那三个计划的回应吗？",
+  "data_case": {
+    "corrections": [
+      {
+        "item": "three_plans_representation",
+        "layer": "data_representation",
+        "old": "三个计划作为待枚举的事实清单（data.json 中 details_present: false；privacy 中 three_plans_fact tier=undecided）",
+        "old_source": "idea7-data/runs/interview-v1/data.json → material.plans / privacy.three_plans_fact",
+        "new": "三个计划不是事实清单，而是：① 丽江分别那一时刻的记忆的一部分；② 对这段关系的一种理解/解释——关于互相的嘱托和对未来的期待",
+        "state": "corrected_by_creator",
+        "source": "项目负责人 2026-08-22 方法校正（本 turn）",
+        "old_preserved": true
+      }
+    ],
+    "new_material": [
+      {
+        "item": "tonight_actions",
+        "value": "今晚正在做的事：鹊桥（产品/协议）、一千零一个晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站、三个月存三千元给 Liping 买礼物",
+        "source": "项目负责人 2026-08-22（本 turn 原述）",
+        "state": "source_material_creator_stated",
+        "overlap": "与 interview-v1 §1 时期5（她鼓励找工作 / 申请西班牙留学 / 做个人网站）部分重叠，本次为更具体的今晚枚举",
+        "privacy": {
+          "creator_owned": true,
+          "her_name": "Liping 下游需化名（alias tier）",
+          "gift_item": "creator 决定可见性与时机（含惊喜可能性），暂记 undecided"
+        }
+      }
+    ],
+    "confirmed": [
+      {
+        "statement": "今晚做的这些事，是对那三个计划的回应",
+        "state": "confirmed_creator_interpretation",
+        "source": "项目负责人 2026-08-22（本 turn）",
+        "note": "这是 creator 对自己当下行为的理解；回应关系是否被对方认同，正是要问她的问题——所以它同时是待她验证的假设"
+      },
+      {
+        "statement": "三个计划是告别记忆的一部分，也是对这段关系的一种解释",
+        "state": "confirmed_creator_interpretation",
+        "source": "项目负责人 2026-08-22（本 turn）"
+      }
+    ],
+    "downstream_mapping": [
+      {
+        "target": "tonight",
+        "instruction": "该单元以交互呈现：我的回应（今晚做的事）→ 问她「这是不是对那三个计划的回应」→ 她的回应作为活的延续（living continuation），不是静态展示",
+        "state": "owner_design_instruction",
+        "layer": "downstream_mapping"
+      },
+      {
+        "target": "timeline",
+        "candidate": "丽江分别单元（含三个计划的嘱托）仍是过去的记忆单元；计划被兑现的线索通向今晚",
+        "state": "candidate_only"
+      },
+      {
+        "target": "cover",
+        "candidate": "「三个计划是对这段关系的一种解释」可作为关系定性/记忆点的候选素材，不下定论",
+        "state": "candidate_only"
+      }
+    ],
+    "not_confirmed_unknowns": [
+      "三个计划的具体内容（负责人未在本 turn 枚举；作为记忆/解释节点存在，不要求补成事实清单）",
+      "每个今晚行动分别回应哪个计划（未指明，可能正是留给她的问题空间）",
+      "她的回答内容（属于她，尚未发生、尚未授权）",
+      "告别记忆展示单元（interview-v1 §5.2「不需要她的回应」）与本 tonight 交互单元如何衔接——各单元回应位是具体设计选择，书中呈现时分别决定"
+    ],
+    "privacy_state": [
+      {
+        "item": "three_plans",
+        "tier": "creator_undecided",
+        "note": "内容未公开；也不应被当作待填事实清单处理"
+      },
+      {
+        "item": "tonight_actions",
+        "tier": "creator_owned",
+        "note": "含个人求职 / 储蓄 / 礼物信息；Liping 名字下游需 alias"
+      },
+      {
+        "item": "her_future_response",
+        "tier": "not_yet_authorized",
+        "note": "属于她，参与者授权未发生"
+      }
+    ],
+    "sources": [
+      "项目负责人 2026-08-22 方法校正（本 turn，原话）",
+      "idea7-data/runs/interview-v1/data.json（被校正的旧表示，保留对照）",
+      "idea7 书客松/_eazo-pastes/interview-v1.md §1、§5.1、§5.2（背景材料）"
+    ]
+  },
+  "method_case": {
+    "what_happened": "项目负责人校正：三个计划不是事实清单，是告别记忆 + 对这段关系的一种解释；今晚做的事是对那三个计划的回应；书中应以交互呈现——问她这是不是对计划的回应。",
+    "classification": {
+      "primary": "data_representation",
+      "secondary": "downstream_mapping",
+      "not": ["privacy_authorization", "project_understanding"]
+    },
+    "why": "旧数据把计划建模成待填事实字段（details_present: false / tier undecided），本质是把活材料当成可枚举事实槽；校正把它改回记忆/解释节点，并指明关联（回应）。交互指令（问她）属于 downstream_mapping：tonight 投影不是静态展示，而是交换。",
+    "repeated_pattern": "与 interview-v1 方法失败二（把单元压进预设抓手）同属「把亲历材料压成条目/槽位」家族——这是第二次出现，可作为 interview-method Skill / Workflow 升级的候选证据；按迭代规则本轮只记录为案例，是否升级由 Creator Mode 决定",
+    "worked": [
+      "旧表示保留在 interview-v1/data.json 中，校正有明确目标对象",
+      "负责人给出具体今晚行动与交互指令，使下一问有扎实素材",
+      "校正落在既有 v3 原则（两个人来回交换是产品核心）上，与已确认框架一致，不构成框架冲突"
+    ],
+    "next_time": [
+      "数据层：计划/记忆/解释类素材建模为节点 + 关联（memory / interpretation / response-to），不建模为待填事实清单",
+      "下一问：把第一问（对她的问题）发出，回应关系留给她判断",
+      "Creator Mode：评估「活材料不得建模为待填事实槽」是否升级进 Skill/Workflow/data contract",
+      "NOTES.md：建议追加本次校正记录（三个计划 = 记忆 + 解释；今晚 = 回应交互）"
+    ]
+  },
+  "status": "pending-confirmation"
+}

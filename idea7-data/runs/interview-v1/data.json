@@ -1,0 +1,162 @@
+{
+  "case_id": "interview-v1-lijiang-farewell",
+  "source": "idea7 书客松/_eazo-pastes/interview-v1.md",
+  "status": "candidate-data-only",
+  "source_scope": [
+    "interview-v1.md §1",
+    "interview-v1.md §5.1",
+    "interview-v1.md §5.2",
+    "interview-v1.md §5.4",
+    "interview-v1.md §5.5"
+  ],
+  "material": {
+    "scene": {
+      "value": "丽江与贵州行程结束、准备分别的时刻",
+      "evidence": "interview-v1.md §5.1",
+      "state": "source_material"
+    },
+    "speaker_action": {
+      "value": "她向创作者作出嘱托，并帮助创作者定下三个计划",
+      "evidence": "interview-v1.md §5.1",
+      "state": "source_material"
+    },
+    "direct_quote": {
+      "value": "不要输给自己。你可以输给命运、输给任务，但不要输给自己。",
+      "evidence": "interview-v1.md §5.1",
+      "state": "source_material",
+      "privacy": "open_candidate"
+    },
+    "plans": {
+      "value": "三个计划正在执行，并连接创作者的当下与下一步",
+      "evidence": "interview-v1.md §5.1 and §5.2 item 4",
+      "state": "source_material",
+      "details_present": false
+    },
+    "private_background": {
+      "value": "她回重庆后承受家庭压力，关系一度受到影响；她曾描述自己无法继续留在家中的状态",
+      "evidence": "interview-v1.md §5.1",
+      "state": "source_material_high_sensitivity",
+      "privacy": "not_yet_authorized",
+      "owner_boundary": "主要属于她的经历，不能由创作者或 Agent 代替确认"
+    },
+    "interaction_pattern": {
+      "value": "复盘、整理、敬自己；第一次离别时曾吃饭、喝酒、敬自己",
+      "evidence": "interview-v1.md §5.1",
+      "state": "source_material"
+    }
+  },
+  "creator_confirmed": [
+    {
+      "statement": "感动的来源是互相嘱托、对未来的期待，以及关系仍然良好的证据",
+      "evidence": "interview-v1.md §5.2 item 2",
+      "state": "confirmed_creator_interpretation"
+    },
+    {
+      "statement": "这段记忆对创作者来说是积极的、值得记住的",
+      "evidence": "interview-v1.md §5.2 item 6",
+      "state": "confirmed_creator_intent"
+    },
+    {
+      "statement": "这个单元可能同时连接过去与现在，因为三个计划仍在执行",
+      "evidence": "interview-v1.md §5.3 洞察二",
+      "state": "confirmed_as_candidate_interpretation"
+    },
+    {
+      "statement": "情感由具体时间、地点、剪裁、布局和色彩等呈现承担",
+      "evidence": "interview-v1.md §5.4",
+      "state": "confirmed_presentation_principle"
+    }
+  ],
+  "not_confirmed": [
+    {
+      "statement": "这段关系的最终封面论点是什么",
+      "evidence": "interview-v1.md §2 only offers a possible line",
+      "state": "hypothesis_only"
+    },
+    {
+      "statement": "三个计划的具体内容和公开程度",
+      "evidence": "interview-v1.md §5.1 does not enumerate them",
+      "state": "unknown"
+    },
+    {
+      "statement": "家庭压力背景是否由她补充、以何种形式补充",
+      "evidence": "interview-v1.md §5.4 leaves space for her supplementation",
+      "state": "participant_confirmation_required"
+    }
+  ],
+  "rejected_interpretations": [
+    {
+      "statement": "牛排馆敬酒是本单元的核心仪式",
+      "evidence": "interview-v1.md §5.2 item 1",
+      "state": "rejected_by_creator"
+    },
+    {
+      "statement": "不要输给自己是本单元唯一或主要的内容抓手",
+      "evidence": "interview-v1.md §5.2 item 3",
+      "state": "rejected_as_exclusive_hook",
+      "note": "原句仍作为 source material 保留"
+    },
+    {
+      "statement": "她的回应在产品中默认不需要",
+      "evidence": "interview-v1.md §5.2 item 5 is unit-specific, not global",
+      "state": "not_a_global_rule"
+    }
+  ],
+  "relationship_model_candidates": [
+    {
+      "candidate": "entrustment_to_future",
+      "value": "她的嘱托与三个计划把一次分别时刻连接到两人的未来行动",
+      "evidence": ["§5.1", "§5.2 item 2", "§5.2 item 4"],
+      "state": "candidate_not_ontology"
+    },
+    {
+      "candidate": "past_present_bridge",
+      "value": "过去发生的时刻仍通过正在执行的计划参与当前状态",
+      "evidence": ["§5.3 洞察二"],
+      "state": "candidate_not_ontology"
+    }
+  ],
+  "downstream_candidates": [
+    {
+      "target": "cover",
+      "candidate": "a memory point about farewell, entrustment, and plans",
+      "state": "candidate_only",
+      "must_not": "write final cover copy from this file"
+    },
+    {
+      "target": "timeline",
+      "candidate": "a concrete farewell unit connected to the relationship periods",
+      "state": "candidate_only"
+    },
+    {
+      "target": "tonight",
+      "candidate": "the three plans as currently continuing actions",
+      "state": "candidate_only"
+    }
+  ],
+  "privacy": [
+    {
+      "item": "direct_quote",
+      "tier": "open_candidate",
+      "authorization": "creator stated to retain it; final downstream approval still separate"
+    },
+    {
+      "item": "three_plans_fact",
+      "tier": "undecided",
+      "authorization": "creator must decide details and visibility"
+    },
+    {
+      "item": "family_pressure_and_dream",
+      "tier": "not_yet_authorized",
+      "authorization": "participant-owned; do not expose or transform"
+    }
+  ],
+  "explicit_unknowns": [
+    "完整关系模型的本体和数据库实现",
+    "一夜、主题、章节和关系事件之间的最终关系",
+    "封面记忆点的最终内容",
+    "三个计划的具体内容",
+    "另一方对本单元的确认和回应设计",
+    "每条素材的最终隐私等级和强制执行方式"
+  ]
+}

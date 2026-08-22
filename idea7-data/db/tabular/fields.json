@@ -1,0 +1,134 @@
+{
+  "schema": "tabular-v1",
+  "note": "每条字段带 source（blobId/creator-stated）+ destination（被哪页/工序消费）+ level + state。文案渲染只读这里。",
+  "fields": [
+    {
+      "id": "people.me.alias",
+      "value": "夏纳",
+      "source": "creator-stated",
+      "destination": "we.people[0].alias",
+      "level": "fact",
+      "state": "confirmed"
+    },
+    {
+      "id": "people.her.alias",
+      "value": "英扎",
+      "source": "creator-stated",
+      "destination": "we.people[1].alias",
+      "level": "fact",
+      "state": "confirmed"
+    },
+    {
+      "id": "people.me.city",
+      "value": "上海 / 杭州",
+      "source": "creator-stated",
+      "destination": "we.people[0].city",
+      "level": "fact",
+      "state": "confirmed"
+    },
+    {
+      "id": "people.her.city",
+      "value": "罗马（意大利）",
+      "source": "creator-stated",
+      "destination": "we.people[1].city",
+      "level": "fact",
+      "state": "confirmed"
+    },
+    {
+      "id": "timezone.offset",
+      "value": "时差 6h（夏令）/ 7h（冬令）",
+      "source": "creator-stated",
+      "destination": "we / tonight（第四级细节）",
+      "level": "time",
+      "state": "confirmed"
+    },
+    {
+      "id": "current-actions",
+      "value": "做鹊桥、一千零一晚安黑客松、学 DSH Harness、申请西班牙（学校/工作）、找工作、做个人网站、三个月存 3000 给英扎买礼物",
+      "source": "creator-stated（runs/identity-and-now）",
+      "destination": "we.relationship.status（当前在做的事）",
+      "level": "status",
+      "state": "confirmed"
+    },
+    {
+      "id": "three-plans.representation",
+      "value": "三个计划不是事实清单——是告别记忆的一部分 + 对这段关系的一种解释（互相的嘱托与对未来的期待）",
+      "source": "creator-stated（runs/idea7-interview-turn1）",
+      "destination": "tonight.interpretation",
+      "level": "event（过去的告别）",
+      "state": "confirmed"
+    },
+    {
+      "id": "tonight.responds-to-plans",
+      "value": "今晚做的事 = 对那三个计划的回应",
+      "source": "creator-stated（runs/idea7-interview-turn1）",
+      "destination": "tonight.question / tonight.interpretation",
+      "level": "status（当前行为对计划的回应）",
+      "state": "confirmed"
+    },
+    {
+      "id": "period.chongqing",
+      "value": "重庆·相恋",
+      "source": "eazo-archived（blob/interview-v1.original.md §1）",
+      "destination": "timeline",
+      "level": "event",
+      "state": "reference"
+    },
+    {
+      "id": "period.study-application",
+      "value": "陪申请留学 → 差点分手却更好 → 她出发",
+      "source": "eazo-archived（blob §1）",
+      "destination": "timeline",
+      "level": "event",
+      "state": "reference"
+    },
+    {
+      "id": "period.long-distance-1",
+      "value": "异地第一年（已过去）",
+      "source": "eazo-archived（blob §1）",
+      "destination": "timeline",
+      "level": "event",
+      "state": "reference"
+    },
+    {
+      "id": "period.lijiang",
+      "value": "丽江一个月",
+      "source": "eazo-archived（blob §1）",
+      "destination": "timeline",
+      "level": "event",
+      "state": "reference"
+    },
+    {
+      "id": "period.long-distance-2",
+      "value": "异地第二年·现在",
+      "source": "eazo-archived（blob §1）",
+      "destination": "timeline",
+      "level": "event",
+      "state": "reference"
+    },
+    {
+      "id": "candidate-theme",
+      "value": "我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。",
+      "source": "eazo-archived（blob §2，标注『可能，仅记录，不作定论』）",
+      "destination": "（候选，未定）",
+      "level": "candidate",
+      "state": "candidate-only"
+    },
+    {
+      "id": "plans.spain",
+      "value": "申请西班牙（学校/工作）",
+      "source": "creator-stated（current-actions 内）",
+      "destination": "we（作为 plan，标注计划）",
+      "level": "plan",
+      "state": "confirmed"
+    }
+  ],
+  "removed-invented": [
+    "『在准备去西班牙的申请』当身份——西班牙是 plan 不是 status",
+    "『异地第二年』两页重复",
+    "『罗马下午·上海晚上』当页面主体——time 是第四级",
+    "『没有见证，没有人替我们证明』——编造",
+    "『四年多』——无记录",
+    "『她在大洋那边求学』——无原话"
+  ]
+}

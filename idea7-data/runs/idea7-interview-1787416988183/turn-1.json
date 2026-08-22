@@ -1,0 +1,93 @@
+{
+  "session": "idea7-interview-1787416988183",
+  "turn": 1,
+  "preset": "interview",
+  "question": "丽江分别时，她嘱托你「不要输给自己」，还帮你定下三个计划——这三个计划你现在还在做，今晚在做的事也是对它们的回应。你们俩最近一次聊到这些计划，是在聊什么？",
+  "data_case": {
+    "run_scope": [
+      {
+        "block": 1,
+        "target": "书第二页「可分享的、正在讨论的话题」（解释层，体现两个人有什么特别）",
+        "goal": "负责人自己说：一个具体、正在讨论、愿意分享给读者的话题，以及它怎么体现「两个人有什么特别的」；给读者积极的反馈",
+        "to_collect": "负责人说出正在讨论且可分享的话题；话题如何体现特别之处；逐项隐私形态（open / alias / mask / redact）",
+        "method_instruction": "第一问必须具体、有记忆切口（如：丽江分别时她嘱托你、三个计划、一个具体的时刻或物件），禁止「哪些话题你愿意分享」式抽象问法；若负责人说没什么想说的，如实记录为待定，不换方式重复同一抽象问题",
+        "source": "操作员本轮指令"
+      },
+      {
+        "block": 2,
+        "target": "书第三页「今晚的具体案例演练」",
+        "goal": "不暴露隐私，把此刻的时区、日历、两个人的状态、现在想对对方说的话，在实际场景里演练出来",
+        "to_collect": "负责人说清楚：今晚这个实际状态是什么",
+        "source": "操作员本轮指令",
+        "state": "pending（先完成 block 1，再进入 block 2）"
+      }
+    ],
+    "context_used": [
+      "runs/identity-and-now/data-case.json：化名（夏纳/英扎）、城市与时区（上海/杭州 东八区 vs 罗马，时差 6h/7h）",
+      "runs/idea7-interview-1787408204400/data-case.json：三个计划 = 告别记忆的一部分 + 对这段关系的一种解释（互相嘱托、对未来的期待）；今晚做的事 = 对那三个计划的回应（均为 confirmed）",
+      "runs/idea7-interview-1787416067356/turn-1.json：上一轮曾以「正在做的事清单」为 block 1 提问锚点，停留 awaiting-user，未产生负责人素材",
+      "runs/idea7-interview-1787416659418/turn-1.json：再上一轮用开放问法（「哪些话题你愿意让读者看到」），停留 awaiting-user，未产生负责人素材",
+      "db/tabular/fields.json：three-plans.representation / tonight.responds-to-plans（confirmed）；removed-invented 里记录过「编造字段」清单",
+      "db/graph/nodes.json：plan-spain / plan-job / plan-site / plan-gift 节点；action-tonight 对四者的「回应」边",
+      "idea7 书客松/PAGES-DESIGN.md：P6 话题页（topics[] 待采集）"
+    ],
+    "new_material": [],
+    "confirmed": [],
+    "corrections": [],
+    "unresolved": [
+      "哪些话题是两人正在讨论的、且愿意分享给读者（待负责人自己说，不预设）",
+      "话题如何体现「两个人有什么特别的」（解释层，待负责人自己的说法）",
+      "分享形态（open / alias / mask / redact）逐项未定，待负责人表态",
+      "若负责人答「没在聊」或「没什么想说的」：如实记录为待定，不硬问（本轮问题已预留此出口）"
+    ],
+    "privacy_state": [
+      {
+        "note": "本轮不假设任何话题默认可公开；「三个计划」本身为 creator_undecided（内容未公开），只作为记忆切口与已确认关联（今晚=回应）使用，不作为预设页面主题"
+      }
+    ],
+    "projection_links": [
+      {
+        "target": "第二页（话题页 topics[]，解释层）",
+        "state": "candidate_only",
+        "note": "层级纪律：三个计划/分别时刻属细节层，不直接提升为页面主题；只有负责人在解释层自己说出的「正在讨论的、可分享的话题」才进入该页候选；本 turn 尚未产生确认"
+      },
+      {
+        "target": "第三页（今晚案例演练）",
+        "state": "pending",
+        "note": "block 2 未开始，无候选"
+      }
+    ],
+    "sources": [
+      "操作员本轮访谈指令（block 1 采集范围 + 第一问必须具体有记忆切口 + 无话可说则记待定）",
+      "runs/identity-and-now/data-case.json",
+      "runs/idea7-interview-1787408204400/data-case.json",
+      "runs/idea7-interview-1787416067356/turn-1.json",
+      "runs/idea7-interview-1787416659418/turn-1.json",
+      "db/tabular/fields.json",
+      "db/graph/nodes.json",
+      "idea7 书客松/PAGES-DESIGN.md"
+    ]
+  },
+  "method_case": {
+    "what_happened": "本轮为访谈开场。此前两轮 block 1（1787416067356 以「正在做的事清单」为锚、1787416659418 开放问法「哪些话题你愿意分享」）均停留在 awaiting-user、未产生负责人素材。操作员本轮指令明确：第一问必须具体、有记忆切口，禁止抽象问法。本问改用具体记忆切口——丽江分别时她的嘱托原句「不要输给自己」+ 三个计划（confirmed：仍在执行、今晚做的事是对计划的回应）——顺着这个记忆问一个具体问题：最近一次聊到这些计划在聊什么。",
+    "classification": {
+      "primary": "interview_method（开场问题方式：从具体记忆切口进入，替代抽象类别问法）",
+      "correction": "无（尚未发生校正）",
+      "note": "前两轮抽象/清单问法未产生素材，本轮按指令修正开场方式。按迭代规则：单次方法修正先记录为案例；若后续轮次仍出现「抽象问法未产生素材」，再升级 interview-method Skill。"
+    },
+    "worked": [
+      "问题锚定在具体记忆（嘱托原句 + 三个计划）与已确认关联（今晚做的事=对计划的回应）上，不是空白问题表",
+      "一次只问一个能继续的问题：最近一次聊到这些计划在聊什么",
+      "把「话题是什么、特别之处是什么」的解释权留给负责人，不预设线索",
+      "预留「没在聊 / 没什么想说的 = 待定」出口；若负责人如此回答，如实记录并转 block 2，不换方式重复同一抽象问题"
+    ],
+    "failed": [],
+    "next_time": [
+      "负责人回答后：先区分新事实 / 负责人理解 / 未决，保留原话",
+      "若给出具体话题：就其中一个自然追问「这个话题你愿意让读者看到吗？它怎么体现我们俩有什么特别的」（仍在解释层，不预设答案）",
+      "若说没在聊或没什么想说的：如实记录为待定，不硬问，进入 block 2（今晚实际状态）",
+      "分享话题逐项记录隐私形态（open / alias / mask / redact），由负责人表态"
+    ]
+  },
+  "status": "awaiting-user"
+}

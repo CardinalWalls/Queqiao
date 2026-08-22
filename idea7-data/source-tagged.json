@@ -1,0 +1,40 @@
+{
+  "schema": "source-tagged-v1",
+  "note": "所有条目保留原话，不加工。来源类型：creator-stated（项目负责人原述）/ eazo-archived（Eazo 归档，仅参考）/ derived（推导，必须标注）/ invented（编造，禁止）",
+  "people": [
+    { "id": "me", "alias": "夏纳", "city": "上海 / 杭州", "timezone": "东八区", "source": "creator-stated", "ref": "runs/identity-and-now/data-case.json" },
+    { "id": "her", "alias": "英扎", "city": "罗马", "timezone": "欧洲中部时间，时差 6h（夏令）/7h（冬令）", "source": "creator-stated", "ref": "runs/identity-and-now/data-case.json" }
+  ],
+  "current-actions": {
+    "value": "做鹊桥、一千零一晚安黑客松、学 DSH Harness、申请西班牙（学校/工作）、找工作、做个人网站、三个月存 3000 给英扎买礼物",
+    "source": "creator-stated",
+    "ref": "runs/identity-and-now/data-case.json"
+  },
+  "three-plans": {
+    "correction": "三个计划不是事实清单——是告别记忆的一部分 + 对这段关系的一种解释（互相的嘱托与对未来的期待）",
+    "tonight-is-response": "今晚做的事 = 对那三个计划的回应",
+    "source": "creator-stated",
+    "ref": "runs/idea7-interview-1787408204400/data-case.json"
+  },
+  "periods": [
+    { "label": "重庆·相恋", "source": "eazo-archived", "ref": "_eazo-pastes/interview-v1.md §1" },
+    { "label": "陪申请留学 → 差点分手却更好 → 她出发", "source": "eazo-archived", "ref": "interview-v1 §1" },
+    { "label": "异地第一年（已过去）", "source": "eazo-archived", "ref": "interview-v1 §1" },
+    { "label": "丽江一个月", "source": "eazo-archived", "ref": "interview-v1 §1" },
+    { "label": "异地第二年·现在", "source": "eazo-archived", "ref": "interview-v1 §1" }
+  ],
+  "candidate-theme": {
+    "value": "我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。",
+    "source": "eazo-archived（interview-v1 §2，明确标注『可能，仅记录，不作定论』）",
+    "status": "candidate-only",
+    "note": "不作为已确认内容"
+  },
+  "what-is-invented-by-me-and-must-be-removed": [
+    "『在准备去西班牙的申请』当作身份/状态——西班牙是计划（challenges 层级），不是状态",
+    "『异地第二年』在两页重复——层级混淆",
+    "『罗马下午·上海晚上』当页面主体——时区是第四级细节",
+    "『我们没法一起出现在谁面前，没有见证，没有人替我们证明』——编造",
+    "『四年多』——记录里没有，编造",
+    "『她在大洋那边求学』——原话没有，编造"
+  ]
+}
