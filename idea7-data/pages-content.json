@@ -81,12 +81,6 @@
         }
       }
     ],
-    "situation": {
-      "value": "异地第二年。两个人隔着时差，各自过着各自的日子。这段关系每天在流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。",
-      "period": "异地第二年",
-      "periodSource": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）",
-      "source": "we-dynamic: 解读运算 2026-08-22（基于 core-understanding S1，含 period 子字段）"
-    },
     "timeOffset": {
       "value": {
         "offsetHours": 6,
@@ -163,8 +157,7 @@
               "what": "休息 / 自习"
             }
           ]
-        },
-        "reading": "我的早安是她的凌晨；我的晚安是她的下午"
+        }
       },
       "source": "推算（时差6h夏令）+ SAMPLE-DATA 虚拟 calendar（我的周历）+ 留学生合理周历（她），2026-08-22"
     },
@@ -174,6 +167,10 @@
         "不要输给自己"
       ],
       "source": "访谈原话（blob interview-v1 + 负责人确认 2026-08-22 可展示）"
+    },
+    "period": {
+      "value": "异地第二年",
+      "source": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）"
     }
   },
   "tonight": {

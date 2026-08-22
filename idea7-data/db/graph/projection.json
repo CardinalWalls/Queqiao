@@ -53,11 +53,6 @@
       "label": "她·时区"
     },
     {
-      "id": "slot:we.situation",
-      "kind": "slot",
-      "label": "关系处境（侧写动线）"
-    },
-    {
       "id": "slot:tonight.goal",
       "kind": "slot",
       "label": "今晚页目标"
@@ -116,6 +111,11 @@
       "id": "slot:we.impressions",
       "kind": "slot",
       "label": "三句话印象（访谈原话）"
+    },
+    {
+      "id": "slot:we.period",
+      "kind": "slot",
+      "label": "异地第几年（状态）"
     }
   ],
   "edges": [
@@ -154,12 +154,6 @@
       "to": "slot:we.people[1].timezone",
       "relation": "projects_to",
       "source": "creator-stated"
-    },
-    {
-      "from": "me",
-      "to": "slot:we.situation",
-      "relation": "projects_to",
-      "source": "creator-stated（处境句，待侧写）"
     },
     {
       "from": "me",
@@ -262,6 +256,12 @@
       "to": "slot:we.impressions",
       "relation": "projects_to",
       "source": "访谈原话（blob interview-v1）"
+    },
+    {
+      "from": "me",
+      "to": "slot:we.period",
+      "relation": "projects_to",
+      "source": "creator-stated（timeline 时期）"
     }
   ]
 }

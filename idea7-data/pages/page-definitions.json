@@ -48,7 +48,7 @@
       "hierarchy": {
         "subject": "两个化名的对置（夏纳 / 英扎）",
         "sub": "profile（身份/一周生活/爱好）",
-        "body": "situation 关系侧写（含 period 子字段）+ timeOffset 作息错开",
+        "body": "纯展示：作息时间轴（对齐）+ 一周 + 三句话印象",
         "meta": "时区/时差（细节，最小）"
       },
       "slots": [
@@ -58,7 +58,7 @@
         "we.people[1].alias",
         "we.people[1].city",
         "we.people[1].profile",
-        "we.situation",
+        "we.period",
         "we.timeOffset",
         "we.impressions"
       ],

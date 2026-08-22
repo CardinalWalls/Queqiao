@@ -1,5 +1,5 @@
 {
-  "schema": "pages-schema-v12",
+  "schema": "pages-schema-v14",
   "source": "projected-from:pages-content.json (apply-run, render-ready)",
   "consistent": false,
   "violations": [
@@ -60,7 +60,6 @@
           }
         }
       ],
-      "situation": "异地第二年。两个人隔着时差，各自过着各自的日子。这段关系每天在流动的是：分享彼此的生活、讨论各自的人生话题、互相鼓励。",
       "period": "异地第二年",
       "periodSource": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）",
       "timeOffset": {
@@ -138,8 +137,7 @@
               "what": "休息 / 自习"
             }
           ]
-        },
-        "reading": "我的早安是她的凌晨；我的晚安是她的下午"
+        }
       },
       "timeOffsetSource": "推算（时差6h夏令）+ SAMPLE-DATA 虚拟 calendar（我的周历）+ 留学生合理周历（她），2026-08-22",
       "impressions": [

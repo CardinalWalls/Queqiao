@@ -89,16 +89,6 @@
       ]
     },
     {
-      "id": "we.situation",
-      "page": "we",
-      "label": "关系侧写（解读产物，含 period 异地第几年 子字段）",
-      "required": true,
-      "source_levels": [
-        "status",
-        "candidate"
-      ]
-    },
-    {
       "id": "tonight.goal",
       "page": "tonight",
       "label": "今晚页目标（项目定义）",
@@ -202,6 +192,15 @@
       "required": false,
       "source_levels": [
         "candidate"
+      ]
+    },
+    {
+      "id": "we.period",
+      "page": "we",
+      "label": "异地第几年（状态）",
+      "required": true,
+      "source_levels": [
+        "status"
       ]
     }
   ],
