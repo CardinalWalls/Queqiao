@@ -191,7 +191,7 @@
         <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
           <h2 style="font-size:30px;font-weight:800;color:var(--ink)">访谈：唯一授权入口</h2>
           <div style="font-size:15px;color:var(--grey);margin-top:8px;line-height:1.6">所有内容只从访谈进来——一次只问一个具体问题，顺着对话推进</div>
-          <div style="font-size:16px;color:#333;line-height:1.75;margin-top:18px">封闭子 Agent 按八原则访谈我→我答→我校正→原话三层落盘（turn-N/data-case/method-case）。真实例：turn-1「你觉得这算是对我们那三个计划的回应吗？」+ 我的校正。</div>
+          <div style="font-size:16px;color:#333;line-height:1.75;margin-top:18px">访谈=唯一授权入口。封闭子Agent按八原则（一次一问/顺着推进/记忆切口/尊重边界/客观记录/重视重复/核实留原话/用心说话）访谈我→我答→我校正→原话三层落盘（turn-N/data-case/method-case）。真实例：turn-1「你觉得这算是对我们那三个计划的回应吗？」+我的校正。</div>
           <div style="margin-top:20px"><div style="display:flex;gap:12px;margin-top:12px;align-items:baseline"><span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);font-weight:600">01</span><span style="font-size:15px;color:var(--ink);font-weight:600;line-height:1.5">所有内容只从访谈进来</span></div><div style="display:flex;gap:12px;margin-top:12px;align-items:baseline"><span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);font-weight:600">02</span><span style="font-size:15px;color:var(--ink);font-weight:600;line-height:1.5">一次一问、顺着推进、记忆切口、留原话</span></div><div style="display:flex;gap:12px;margin-top:12px;align-items:baseline"><span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);font-weight:600">03</span><span style="font-size:15px;color:var(--ink);font-weight:600;line-height:1.5">原话三层落盘，每个元件有出处</span></div></div>
         </div></div>
     <div class="ev" style="margin-top:16px;font-size:11px;color:var(--grey)">证据：interview-package.md + runs/ 6 轮</div>
@@ -207,10 +207,10 @@
     </div>
     <h2>关系模型与元件：书是 1001 页一夜一页</h2>
     <div class="sub">对齐点 = 元件 = 关系模型实体；每页 2-3 个元件，可单独更新</div>
-    
-    <div class="core-body">把访谈素材切成元件=关系模型实体（人/处境/事件/解释）；书页=元件容器每页 2-3 个；多对多（三句话印象=1 元件引用 3 实体：怪胎/嘱托/第三句，注册表 component-entity.json）；可单独更新。</div>
-    <div class="vis-line"><b>主视觉</b>：元件-实体多对多图：三句话印象(1元件) → 怪胎/嘱托/第三句(3实体)</div>
-    <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">对齐点=元件=关系模型实体</div></div><div class="pt"><div class="pn">02</div><div class="pd">每页 2-3 个元件</div></div><div class="pt"><div class="pn">03</div><div class="pd">多对多注册，可单独更新</div></div></div>
+    <div class="page-img-wrap"><img class="page-img" src="media/three-db-model.svg" alt=""><div class="page-img-cap">三库：Blob 原始 / Tabular 解释 / Graph 关系</div></div>
+    <div class="core-body">把访谈素材切成元件=关系模型实体（人/处境/事件/解释）；书页=元件容器每页2-3个；多对多（三句话印象=1元件引用3实体：怪胎/嘱托/第三句，注册表component-entity.json）；可单独更新。三库：Blob（原始原话只读）/Tabular（解释数据带source/destination/state）/Graph（实体节点+边）。实例：印象两句话——原始(Blob)→解释(Tabular)→侧写(truth)→书页(View)。</div>
+    <div class="vis-line"><b>主视觉</b>：三库图（Blob/Tabular/Graph 接关系模型）+ 实例链路（原始→解释→侧写→书页）</div>
+    <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">对齐点=元件=关系模型实体</div></div><div class="pt"><div class="pn">02</div><div class="pd">多对多注册，可单独更新</div></div><div class="pt"><div class="pn">03</div><div class="pd">原始→解释→侧写→书页，每一跳可追溯</div></div></div>
     <div class="ev">证据：component-entity.json + component.schema.json + interaction-case.md</div>
   </section>
 
@@ -225,7 +225,7 @@
     <h2>侧写：把隐私的话换一种说法</h2>
     <div class="sub">隐私不删掉，是换一种说法——原话→转译→真相(truth)，书只用 truth</div>
     
-    <div class="core-body">原话「你只会说和你没关系」→转译→「深夜的情绪，找不到一个人来接」——外人懂、认不出是谁。转译三规则：情感不能丢/身份不能留/不编造。侧写=已执行规则（Bible）：化名（夏纳/英扎）、地点（罗马）。书要用哪句那一刻才转译。</div>
+    <div class="core-body">侧写=把隐私的话换一种说法。原话「你只会说和你没关系」→转译→「深夜的情绪，找不到一个人来接」——外人懂、认不出是谁。转译三规则：情感不能丢/身份不能留/不编造。侧写=已执行规则（Bible）：化名（夏纳/英扎）、地点（罗马）。书要用哪句那一刻才转译；truth 标注 dataKind，书/PPT 只用 truth。</div>
     <div class="vis-line"><b>主视觉</b>：侧写对照图：左栏原话(不可上书) → 中间三规则 → 右栏truth(可上书)</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">隐私不删掉，是换一种说法</div></div><div class="pt"><div class="pn">02</div><div class="pd">情感不能丢/身份不能留/不编造</div></div><div class="pt"><div class="pn">03</div><div class="pd">书只用 truth，用的时候再转译</div></div></div>
     <div class="ev">证据：cexie-sidewrite skill + sidewrite-demo.md + chat-classify.md</div>
@@ -242,7 +242,7 @@
     <h2>闭环与 EAZO：访谈→模型→侧写→书页→她</h2>
     <div class="sub">Eazo 只负责渲染（View），不拥有数据</div>
     
-    <div class="core-body">闭环：访谈（唯一入口）→模型（元件=关系模型）→侧写（Bible→truth）→书页（只用 truth）→她（打开/看到/回应/Remix）→回写模型→书继续长到 1001 夜。Eazo=View：书页从元件渲染，改一个元件=改一个实体，所有引用它的元件自动反映。</div>
+    <div class="core-body">闭环：访谈（唯一入口raw）→模型（元件=关系模型，多对多，可单独更新）→侧写（Bible规则→truth）→书页（只用truth）→她（打开/看到/回应/Remix）→优化解释、补充资料→回写模型→书继续长到1001夜。Eazo=View：书页从元件渲染，不拥有数据；改一个元件=改一个实体，所有引用它的元件自动反映；原始数据永远不离开raw层。</div>
     <div class="vis-line"><b>主视觉</b>：闭环图：访谈→模型→侧写→书页→她→回模型→书继续长（每箭头标真实产物）</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">Eazo 只负责渲染（View）</div></div><div class="pt"><div class="pn">02</div><div class="pd">改一个元件=改一个实体，自动反映</div></div><div class="pt"><div class="pn">03</div><div class="pd">原始数据永远不离开 raw 层</div></div></div>
     <div class="ev">证据：WORKFLOW.md §2 + eazo-fields.md + RELATIONSHIP-MODEL.md</div>
@@ -259,7 +259,7 @@
     <h2>Remix：她改一个元件，书就更新</h2>
     <div class="sub">书是一个个元件，她改其中一个，书就变——数据不变，解释被成功更改</div>
     
-    <div class="core-body">她打开看到一个元件（我的解释+资料）→她写下她怎么看→解释被优化、资料被补充→状态流转→书长新版本。人话：书是一堆零件拼的，她换其中一个，书就变。</div>
+    <div class="core-body">建模：元件=关系模型实体（每个可对齐的点）；书页=元件容器每页2-3个；多对多（三句话印象=1元件引用3实体：怪胎/嘱托/第三句，注册表component-entity.json）；可单独更新。Remix原理：她打开看到一个元件（我的解释+资料）→她写下她怎么看→解释被优化、资料被补充→状态流转→书长新版本。人话：书是一堆零件拼的，她换其中一个，书就变。</div>
     <div class="vis-line"><b>主视觉</b>：多对多图（元件↔实体）+ Remix 状态机（我先解释→对齐资料→她看到→她回应→优化→记录→书长）</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">书是一个个元件</div></div><div class="pt"><div class="pn">02</div><div class="pd">她改其中一个，书就变</div></div><div class="pt"><div class="pn">03</div><div class="pd">数据不变，解释被成功更改</div></div></div>
     <div class="ev">证据：remix-success.md + component-entity.json + INTERACTION-MODEL.md</div>
@@ -276,8 +276,8 @@
     <h2>收尾：这本书是一个努力</h2>
     <div class="sub">投入一段真实、特别、值得的关系；让同样处境的人看到真实的爱情</div>
     
-    <div class="core-body">书=1001 个晚安=1001 页，一夜一页；把晚安从说不出口的不平安变成动作点（写信/她的那一面/一来一回）。对齐后：说不出口→被看见被接住；话悬着→放在书里慢慢说；对齐过的体验沉淀成资产。</div>
-    <div class="vis-line"><b>主视觉</b>：书结构图（1001 页一夜一页骨架）+ 对齐动线图</div>
+    <div class="core-body">书=1001个晚安=1001页，一夜一页；把晚安从说不出口的不平安变成动作点（写信/她的那一面/一来一回）。为什么存在：投入一段真实、特别、值得的关系，让同样处境的人看到真实的爱情。对齐后：说不出口→被看见被接住；话悬着→放在书里慢慢说；对齐过的体验沉淀成资产。</div>
+    <div class="vis-line"><b>主视觉</b>：书结构图（1001页一夜一页骨架）+ 对齐动线图</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">投入一段真实、特别、值得的关系</div></div><div class="pt"><div class="pn">02</div><div class="pd">让同样处境的人看到真实的爱情</div></div><div class="pt"><div class="pn">03</div><div class="pd">书是活的，可以继续长</div></div></div>
     <div class="ev">证据：core-understanding + essentials.md</div>
   </section>
