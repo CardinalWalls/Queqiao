@@ -1,6 +1,6 @@
 {
   "schema": "graph-v1",
-  "note": "识别主体：节点 = 主体（person/event/period/plan/topic），边 = 关系。来源只来自 blob 原话或 creator 确认。 2026-08-23 派生链扩展：material→interpretation→sidewrite（derives-from 边，语义化ID） 边关系已收敛为结构词汇(involves/contains/occurs-in/responds-to/derives-from)；内容动词不再当边 derives-from 已移至 tabular/relations.json（表格维护结构关系）；图只留实体关系",
+  "note": "识别主体：节点 = 主体（person/event/period/plan/topic），边 = 关系。来源只来自 blob 原话或 creator 确认。 2026-08-23 派生链扩展：material→interpretation→sidewrite（derives-from 边，语义化ID） 边关系已收敛为结构词汇(involves/contains/occurs-in/responds-to/derives-from)；内容动词不再当边 derives-from 已移至 tabular/relations.json（表格维护结构关系）；图只留实体关系 嘱咐单元绑定：嘱托句/丽江事件/我的计划/她的位置/今晚页槽位 全部连成一张图",
   "nodes": [
     {
       "id": "me",
@@ -106,6 +106,26 @@
       "id": "side-movie-waiting",
       "kind": "sidewrite",
       "label": "侧写（待做）：看电影单元的读者表达（等待侧写）"
+    },
+    {
+      "id": "entrust-words",
+      "kind": "topic",
+      "label": "嘱托句「可以输给命运、输给任务，但不要输给自己」（她丽江分别时说）"
+    },
+    {
+      "id": "plan-fulfillment",
+      "kind": "plan",
+      "label": "我的计划/履行（申请西班牙、找工作、做网站、存钱给她买礼物）"
+    },
+    {
+      "id": "her-side-tonight",
+      "kind": "slot",
+      "label": "她的那一面（今晚页交互位，空着等她写）"
+    },
+    {
+      "id": "tonight",
+      "kind": "slot",
+      "label": "今晚页（页面槽位）"
     }
   ],
   "edges": [
@@ -186,6 +206,42 @@
       "to": "her",
       "relation": "异国恋关系",
       "source": "creator-stated"
+    },
+    {
+      "from": "entrust-words",
+      "to": "event-farewell",
+      "relation": "occurs-in",
+      "source": "interview"
+    },
+    {
+      "from": "entrust-words",
+      "to": "her",
+      "relation": "involves",
+      "source": "interview"
+    },
+    {
+      "from": "plan-fulfillment",
+      "to": "entrust-words",
+      "relation": "responds-to",
+      "source": "creator-stated"
+    },
+    {
+      "from": "plan-fulfillment",
+      "to": "me",
+      "relation": "involves",
+      "source": "creator-stated"
+    },
+    {
+      "from": "her-side-tonight",
+      "to": "tonight",
+      "relation": "belongs-to",
+      "source": "design"
+    },
+    {
+      "from": "her-side-tonight",
+      "to": "plan-fulfillment",
+      "relation": "responds-to",
+      "source": "design"
     }
   ]
 }
