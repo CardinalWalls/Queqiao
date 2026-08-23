@@ -1,0 +1,20 @@
+{
+  "schema": "expression-rules-v1",
+  "note": "闭环插件（clp-9）的表现规则：硬禁止（E）+ 质量标准（Q）。机器读，插件执行时校验每页表现。各页的独特'表达意图'在各页设计文档里，这里是通用规则。",
+  "forbidden": [
+    { "id": "E1", "pattern": "数据标注当正文", "check": "no_bracket_meta", "desc": "不允许（线上聊天时）/（投影自…）/（缺）等元信息标注在正文" },
+    { "id": "E2", "pattern": "简历体/信息卡", "check": "no_resume_card", "desc": "不允许'名字+身份+爱好'列表式信息卡，档案不是人" },
+    { "id": "E3", "pattern": "转述句", "check": "no_reporting", "desc": "不允许'她对我说：…'转述，原话直呈" },
+    { "id": "E4", "pattern": "数据换算/清单", "check": "no_data_list", "desc": "不允许'同时醒着14-24'/'8:30=罗马2:30'换算清单" },
+    { "id": "E5", "pattern": "结论句/解释句", "check": "no_conclusion", "desc": "不允许'我的早晨她的深夜'括号注记，show-don't-tell" },
+    { "id": "E6", "pattern": "编造冒充事实", "check": "no_fabrication", "desc": "数据必须真实或明确标注示例" }
+  ],
+  "quality": [
+    { "id": "Q1", "name": "画面情境", "channel": "transportation", "desc": "读者能想象'何时何地怎么说'" },
+    { "id": "Q2", "name": "人物在场", "channel": "social_simulation", "desc": "像两个人在说话/生活，不是信息陈列" },
+    { "id": "Q3", "name": "人话", "channel": "aesthetic", "desc": "像真人会认的表达" },
+    { "id": "Q4", "name": "情感靠呈现", "channel": "transportation", "desc": "话/画面承载情感，不写'他们很相爱'" },
+    { "id": "Q5", "name": "留白节奏", "channel": "flow", "desc": "不堆信息，页有呼吸" },
+    { "id": "Q6", "name": "钩子", "channel": "curiosity", "desc": "激发读者好奇" }
+  ]
+}
