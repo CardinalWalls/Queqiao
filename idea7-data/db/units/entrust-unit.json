@@ -65,7 +65,7 @@
       ],
       "rule": "书层改动必须回流：approved→pending_review→审定→approved；原始层(blob/访谈)只读"
     },
-    "sidewriteSkill": "cexie-sidewrite（.agents/skills/，闭环侧写工序）"
+    "sidewriteSkill": "cexie-sidewrite —— 由书的闭环在用数据时发起（用这一句时再转写），不挂 interview preset（访谈只采集）"
   },
   "entry": "interview（唯一授权入口：内容只能通过访谈进入模型，不直接取聊天）"
 }

@@ -76,6 +76,11 @@
       "at": "2026-08-23T06:10:00+08:00",
       "trigger": "cexie-sidewrite 采纳入闭环",
       "message": "侧写工序改用 cexie-sidewrite skill（五条硬规则+九步workflow+质量门）；丽江回忆侧写按skill重做（packet清单+守恒检查+质量门11项）；嘱咐单元侧写链=该skill"
+    },
+    {
+      "at": "2026-08-23T06:20:00+08:00",
+      "trigger": "侧写位置修正（负责人纠错）",
+      "message": "侧写不挂 interview preset（完全不同步骤）；侧写=用任何实际数据时都要做的步骤，由书的闭环发起——书页要用某句原话时，用的时候再转写（lazy on-use transcoding）"
     }
   ]
 }
