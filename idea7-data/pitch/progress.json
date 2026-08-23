@@ -61,9 +61,9 @@
     {
       "id": "e5",
       "label": "证据5 app 制作/游戏化",
-      "status": "todo",
-      "note": "封面 gameplay 有雏形",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "app 游戏化 = 集晚安信机制（封面 gameplay 衔接）",
+      "artifact": "evidence/prompts-game-italian.md"
     },
     {
       "id": "e6",
@@ -117,9 +117,9 @@
     {
       "id": "s342",
       "label": "3.4.2 提示词：游戏+意大利语学习",
-      "status": "todo",
-      "note": "",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "游戏（集1001个晚安信）+ 意大利语学习（buonanotte，她在罗马学意语）设计稿 v1",
+      "artifact": "evidence/prompts-game-italian.md"
     },
     {
       "id": "s35",
@@ -203,6 +203,11 @@
       "at": "2026-08-23T04:10:00+08:00",
       "phase": "update",
       "message": "本轮再产出 6 项 pending_review：E3.4.1 结构化方法 / E3.5+E6 Remix / E4 表现力 / E2 基本要素 / P PPT 设计v1。剩余 todo：E3.4.2 游戏+意大利语"
+    },
+    {
+      "at": "2026-08-23T04:20:00+08:00",
+      "phase": "update",
+      "message": "E3.4.2 游戏+意大利语产出。大纲全部 18 项均已有关联产物（17 pending_review + 1 in_progress）——证据提取完成，等待负责人逐项审定"
     }
   ]
 }
