@@ -1,0 +1,337 @@
+{
+  "schema": "pitch-cards-v1",
+  "updatedAt": "2026-08-23T06:33:58.019Z",
+  "currentFocus": "P1-hook",
+  "queue": [
+    "P1-hook",
+    "P2-insights",
+    "P3-solution",
+    "P4-done",
+    "P5-model",
+    "P6-sidewrite",
+    "P7-interaction",
+    "P8-eazo",
+    "P9-closing"
+  ],
+  "cards": [
+    {
+      "id": "P1-hook",
+      "title": "P1 · hook：异国恋如何说晚安？",
+      "outlineAnchor": "### 1 hook",
+      "state": "discussing",
+      "standard": [
+        {
+          "line": "对齐书介绍与项目介绍（我们是什么）",
+          "confirmed": false
+        },
+        {
+          "line": "有真实内容，不空洞（不是只有一句问题）",
+          "confirmed": false
+        },
+        {
+          "line": "锚定真实证据（chat-stats.md：149天/179次晚安/101天）",
+          "confirmed": false
+        },
+        {
+          "line": "侧写合规（只用侧写后数据；西班牙7h作废）",
+          "confirmed": false
+        },
+        {
+          "line": "主视觉 + 讲稿要点可讲",
+          "confirmed": false
+        }
+      ],
+      "statements": [
+        {
+          "at": "seed",
+          "type": "requirement",
+          "quote": "第一个 hook 不够强烈，需要完整的设计。hook 完全没有内容，应该跟书的介绍对齐、跟项目介绍对齐。现在我们是什么，说就完全不清楚。"
+        },
+        {
+          "at": "2026-08-23T06:30:32.712Z",
+          "type": "requirement",
+          "quote": "结构应该是这样的，这个模型有一个名字，然后它在访谈层面有一个状态，在最终的书籍里有一个状态，都是我反复会调整的。中间又有数据流转的关系链条"
+        },
+        {
+          "at": "2026-08-23T06:31:40.885Z",
+          "type": "note",
+          "quote": "没有其他单元，这是唯一我认同的。"
+        },
+        {
+          "at": "2026-08-23T06:32:16.083Z",
+          "type": "note",
+          "quote": "访谈是授权的唯一入口；丽江为什么没有注册到这个模型里"
+        },
+        {
+          "at": "2026-08-23T06:33:45.581Z",
+          "type": "question",
+          "quote": "所以这个模型怎么才算建立过，建立好了？我之后我怎么建立下一个模型？我们的书籍和访谈怎么继续？"
+        },
+        {
+          "at": "2026-08-23T06:34:20.552Z",
+          "type": "question",
+          "quote": "所以说现在从访谈层、从数据层，我能不能看到这个模型？如果我从，比如说从书籍层，我改了，我要进行它优化，那它会不会瞎改？它能不能从我们这个模型诞生出正确的结果？"
+        },
+        {
+          "at": "2026-08-23T06:34:36.084Z",
+          "type": "note",
+          "quote": "以上这些都是对模型层模型建立的这么一个约束，好好写。"
+        }
+      ],
+      "design": {
+        "content": "",
+        "visual": "",
+        "evidence": [
+          "idea7 书客松/evidence/chat-stats.md"
+        ],
+        "talkPoints": []
+      },
+      "openQuestions": [
+        "书介绍/项目介绍权威版本用哪个？（04-book.md 愿景 vs proposal.md vs PITCH P1）",
+        "PITCH P1「她在西班牙/七小时时差」是否按侧写版改为「罗马 / 东八区 vs 欧洲中部时间」？"
+      ],
+      "nextQuestion": "我们现在是什么？——先对齐书介绍（04-book.md：让两个人在不断变化的处境下仍然可以相爱）与项目介绍（proposal.md：让人们能够在变化的条件下相爱），提出候选表述逐行对齐，再定 hook 标准。",
+      "ownerConfirmed": false
+    },
+    {
+      "id": "P2-insights",
+      "title": "P2 · 三个 insight（递进）",
+      "outlineAnchor": "### 三个 insights",
+      "state": "todo",
+      "standard": [
+        {
+          "line": "三个 insight 递进成立（媒介→对齐易误解→解释才是核心）",
+          "confirmed": false
+        },
+        {
+          "line": "每个 insight 有真实聊天实例支撑（chat-classify.md）",
+          "confirmed": false
+        },
+        {
+          "line": "结构结论：数据分已解释 vs 未解释",
+          "confirmed": false
+        }
+      ],
+      "statements": [],
+      "design": {
+        "content": "",
+        "evidence": [
+          "idea7 书客松/evidence/chat-classify.md"
+        ],
+        "talkPoints": []
+      },
+      "openQuestions": [],
+      "nextQuestion": "逐行过三个 insight：每个 insight 的措辞与实例对吗？",
+      "ownerConfirmed": false
+    },
+    {
+      "id": "P3-solution",
+      "title": "P3 · Solution：一本书让解释可互动",
+      "outlineAnchor": "### 2 workflow",
+      "state": "todo",
+      "standard": [
+        {
+          "line": "一本书如何让解释可互动/可交互/可Remix，一条线讲清",
+          "confirmed": false
+        },
+        {
+          "line": "与 workflow 管线对应（隐私→访谈→侧写→结构化→EAZO→分享→Remix）",
+          "confirmed": false
+        },
+        {
+          "line": "《1001 个晚安》继续长下去（一来一回）",
+          "confirmed": false
+        }
+      ],
+      "statements": [],
+      "design": {
+        "content": "",
+        "evidence": [],
+        "talkPoints": []
+      },
+      "openQuestions": [],
+      "nextQuestion": "这条线的每一站对应哪个真实产物？逐站确认。",
+      "ownerConfirmed": false
+    },
+    {
+      "id": "P4-done",
+      "title": "P4 · 我们做了什么（访谈/侧写/模型）",
+      "outlineAnchor": "### 3 证据",
+      "state": "todo",
+      "standard": [
+        {
+          "line": "访谈：interview Agent 采集解释+期待回应，有落盘",
+          "confirmed": false
+        },
+        {
+          "line": "侧写：去隐私转可读",
+          "confirmed": false
+        },
+        {
+          "line": "关系模型+交互数据模型：每条指到真实产物",
+          "confirmed": false
+        }
+      ],
+      "statements": [],
+      "design": {
+        "content": "",
+        "evidence": [
+          "idea7 书客松/evidence/interview-package.md"
+        ],
+        "talkPoints": []
+      },
+      "openQuestions": [],
+      "nextQuestion": "三条线各自的真实产物路径，逐条列出确认。",
+      "ownerConfirmed": false
+    },
+    {
+      "id": "P5-model",
+      "title": "P5 · 关系模型（8维度/ID/追溯/Zod）",
+      "outlineAnchor": "#### 3.2.1 访谈背后的关系模型",
+      "state": "todo",
+      "standard": [
+        {
+          "line": "8 维度齐全（身份/现状/课题/事件/话题/解释/时间轴/问题感受）",
+          "confirmed": false
+        },
+        {
+          "line": "ID 可引用、解释过程可追溯",
+          "confirmed": false
+        },
+        {
+          "line": "Zod 严格校验（不变量）",
+          "confirmed": false
+        }
+      ],
+      "statements": [],
+      "design": {
+        "content": "",
+        "evidence": [
+          "idea7 书客松/RELATIONSHIP-MODEL.md"
+        ],
+        "talkPoints": []
+      },
+      "openQuestions": [],
+      "nextQuestion": "这页展示哪几块最有力？逐块定。",
+      "ownerConfirmed": false
+    },
+    {
+      "id": "P6-sidewrite",
+      "title": "P6 · 侧写（评估闭环）",
+      "outlineAnchor": "### 3.3 侧写 skill 介绍",
+      "state": "todo",
+      "standard": [
+        {
+          "line": "侧写=转译不是删掉，讲清",
+          "confirmed": false
+        },
+        {
+          "line": "至少一个原始 vs 侧写后真实对照",
+          "confirmed": false
+        },
+        {
+          "line": "侧写是书文字唯一合法来源",
+          "confirmed": false
+        }
+      ],
+      "statements": [],
+      "design": {
+        "content": "",
+        "evidence": [
+          "idea7 书客松/evidence/sidewrite-demo.md"
+        ],
+        "talkPoints": []
+      },
+      "openQuestions": [],
+      "nextQuestion": "对照例选哪一个？",
+      "ownerConfirmed": false
+    },
+    {
+      "id": "P7-interaction",
+      "title": "P7 · 交互（有消息/无消息分开）",
+      "outlineAnchor": "### 3.5 Remix",
+      "state": "todo",
+      "standard": [
+        {
+          "line": "有消息单元：引用注解+旁白",
+          "confirmed": false
+        },
+        {
+          "line": "无消息单元：访谈/口述侧写，标注回忆",
+          "confirmed": false
+        },
+        {
+          "line": "背后同一状态机（看现状→回应/Remix→回写）",
+          "confirmed": false
+        }
+      ],
+      "statements": [],
+      "design": {
+        "content": "",
+        "evidence": [
+          "idea7 书客松/INTERACTION-MODEL.md"
+        ],
+        "talkPoints": []
+      },
+      "openQuestions": [],
+      "nextQuestion": "两条路径的示例各选哪个真实案例？",
+      "ownerConfirmed": false
+    },
+    {
+      "id": "P8-eazo",
+      "title": "P8 · Eazo 展示清单",
+      "outlineAnchor": "### 3.4 EAZO 制作",
+      "state": "todo",
+      "standard": [
+        {
+          "line": "展示清单 6 件齐全（模型页/侧写对照/有消息/无消息/Remix/数据可见）",
+          "confirmed": false
+        },
+        {
+          "line": "每件都指向真实产物",
+          "confirmed": false
+        }
+      ],
+      "statements": [],
+      "design": {
+        "content": "",
+        "evidence": [
+          "idea7 书客松/evidence/eazo-fields.md"
+        ],
+        "talkPoints": []
+      },
+      "openQuestions": [],
+      "nextQuestion": "6 件展示逐件过：每件的真实产物路径？",
+      "ownerConfirmed": false
+    },
+    {
+      "id": "P9-closing",
+      "title": "P9 · 收尾（书是活的）",
+      "outlineAnchor": "### 3.5 Remix",
+      "state": "todo",
+      "standard": [
+        {
+          "line": "书=每晚睡前对齐陪伴一夜夜沉淀的样子",
+          "confirmed": false
+        },
+        {
+          "line": "活的：可续写、可派生（Remix）",
+          "confirmed": false
+        },
+        {
+          "line": "与 P1 呼应（我们是什么已立住）",
+          "confirmed": false
+        }
+      ],
+      "statements": [],
+      "design": {
+        "content": "",
+        "evidence": [],
+        "talkPoints": []
+      },
+      "openQuestions": [],
+      "nextQuestion": "收尾最后一句说什么？",
+      "ownerConfirmed": false
+    }
+  ]
+}

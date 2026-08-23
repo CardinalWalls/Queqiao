@@ -1,0 +1,49 @@
+{
+  "label": "ws-06",
+  "expectDecision": "create",
+  "decision": "create",
+  "tools": [
+    "invite_create",
+    "participant_update_state",
+    "working_stack_create",
+    "working_stack_list"
+  ],
+  "provider": "deepseek-official",
+  "model": "deepseek-v4-flash",
+  "systemIncludesA": true,
+  "systemIncludesB": false,
+  "hasRequestHeader": true,
+  "hasUser": true,
+  "hasAssistant": true,
+  "hasToolResult": true,
+  "toolCalls": [
+    {
+      "name": "working_stack_create",
+      "callId": "call_00_5jo8HitnCmSgLHFo8Gz88488",
+      "arguments": "{\"content\": \"今晚方案交出去了。\"}"
+    }
+  ],
+  "workingStackCountBefore": 4,
+  "workingStackCountAfter": 5,
+  "sqliteCount": 5,
+  "semantic": [
+    "WORKING_STACK_CREATED",
+    "AGENT_SESSION_CREATED",
+    "WORKING_STACK_CREATED",
+    "AGENT_SESSION_RESUMED",
+    "WORKING_STACK_CREATED",
+    "AGENT_SESSION_CREATED",
+    "WORKING_STACK_CREATED",
+    "AGENT_SESSION_RESUMED",
+    "WORKING_STACK_CREATED",
+    "AGENT_SESSION_CREATED"
+  ],
+  "receiptToolNames": [
+    "working_stack.create",
+    "working_stack.create",
+    "working_stack.create",
+    "working_stack.create",
+    "working_stack.create"
+  ],
+  "assistantLooksStatic": false
+}

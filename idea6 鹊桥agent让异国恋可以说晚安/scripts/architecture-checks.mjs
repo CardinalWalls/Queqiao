@@ -10,7 +10,10 @@ import { spawnSync } from 'node:child_process'
 import { QUEQIAO_ROOT } from './repo.mjs'
 
 const BASE = process.env.QUEQIAO_ORIGIN ?? 'http://127.0.0.1:8787'
-const EVIDENCE_ROOT = join(QUEQIAO_ROOT, 'openspec/changes/construct-m0-from-zero/evidence')
+const EVIDENCE_ROOT = join(
+  QUEQIAO_ROOT,
+  'openspec/changes/archive/2026-08-20-construct-m0-from-zero/evidence',
+)
 const LATEST_VERDICT = join(EVIDENCE_ROOT, 'latest-verdict.json')
 const WIRE_TOOLS = ['invite_create', 'participant_update_state', 'working_stack_create', 'working_stack_list']
 const EVIDENCE = join(

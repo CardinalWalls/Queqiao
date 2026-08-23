@@ -1,0 +1,42 @@
+{
+  "viewer": {
+    "displayName": "A"
+  },
+  "relation": {
+    "status": "INVITING"
+  },
+  "participant": {
+    "ordinal": 1,
+    "status": "CLAIMED"
+  },
+  "partnerSlot": {
+    "state": "INVITED_UNCLAIMED"
+  },
+  "package": {
+    "city": "Shanghai",
+    "timezone": "Asia/Shanghai",
+    "currentState": {
+      "label": "tired",
+      "note": "just finished a long day",
+      "selfReportedAt": 1787206989868
+    },
+    "recentEvent": {
+      "summary": "今晚刚把一个重要方案交出去 A_ONLY_CANARY_7F31",
+      "happenedAt": 1787206989868,
+      "place": "Shanghai",
+      "whyItMatters": "想让对方知道我忙完了",
+      "desiredResponse": "一句晚安就够"
+    },
+    "version": 1
+  },
+  "workingStackCount": 1,
+  "workingStack": [
+    {
+      "itemId": "cdf7dc33-38f8-438c-a502-fa255ec45938",
+      "content": "今晚方案交出去了。",
+      "state": "ACTIVE",
+      "visibility": "OWNER_RUNTIME_ONLY"
+    }
+  ],
+  "activeInvite": null
+}

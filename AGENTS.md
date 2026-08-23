@@ -21,9 +21,10 @@
 
 # 路演证据机制（2026-08-23 确立，跨 session 持久）
 
-- **大纲与进度由沟通插件 pitch-comm 维护**，不是分散文档：源码 `idea7 书客松/plugins/pitch-comm.cordis.js`（当前运行版 v5），行为契约 `plugins/pitch-comm-BEHAVIOR.md`，进度存储 `idea7-data/pitch/progress.json` + `communication.md`。
+- **大纲与进度由沟通插件 pitch-comm v10（焦点讨论卡）维护**，不是分散文档：源码 `idea7 书客松/plugins/pitch-comm.cordis.js`（当前运行版 v10），行为契约 `plugins/pitch-comm-BEHAVIOR.md`，状态存储 `idea7-data/pitch/cards.json`（机器）+ `discussion.md`（人读状态文档）+ `progress.json`（大纲证据轴）`communication.md`（沟通日志）。
+- **v10 机制 = 每页一张讨论卡**：PPT 每一页（PITCH.md P1–P9）一张卡，插件强制单点聚焦、负责人原话落卡（statements 只增不减）、标准逐行讨论、内容+证据齐了才流转（discussing→draft→pending_review→done），done 后写进 PITCH.md 对应节并切下一张卡。
 - **每个 session 启动时必须重注册 pitch-comm**（动态插件随 session 消失；源码与契约持久）：按 `pitch-comm-BEHAVIOR.md` 把 `pitch-comm.cordis.js` 的函数体通过 cordis_define 注册并 cordis_run 激活。
-- **原始数据与侧写数据分开存**；书页/PPT 只允许侧写后数据（"罗马"是侧写化名，"西班牙 7h"作废不认）；Eazo 只是 View，只渲染。
+- **原始数据与侧写数据分开存**；书页/PPT 只允许侧写后数据（"罗马"是侧写化名，"西班牙 7h"作废不认，P1 卡 openQuestions 待负责人拍板）；Eazo 只是 View，只渲染。
 - 证据机器校验：`python3 "idea7 书客松/evidence/scripts/validate-evidence.py"` → `idea7-data/pitch/evidence-report.json`（与 dsc-1 报告同模式）。
 
 # 硬规矩

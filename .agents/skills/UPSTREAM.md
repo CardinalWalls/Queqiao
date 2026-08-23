@@ -56,6 +56,15 @@
 - 借鉴/适配决策见 `idea7 书客松/INTEGRATION-MAP.md`（v2 反向盘点）。
 - Idea 7 在用这些 skill 时，应**主动识别 Idea 7 硬规矩**（per-item 隐私 4 档 / 数据可溯源 / level discipline / 访谈 ≠ 解释 / 本地不做最终实现）——上游方法论是参考，不是约束。
 
+### book2skills 上游（按需，2026-08-23 接入）
+
+- **来源仓库**：<https://github.com/simbajigege/book2skills>
+- **来源 commit**：`f90fa7a78e4c78c92312d06fd70f7d24282c937f`（2026-08-23 快照）
+- **快照位置**：`.agents/vendor/book2skills/`（只读上游镜像）
+- **入口 skill**：`.agents/skills/book2skills/SKILL.md`（本目录）+ `~/.cursor/skills/book2skills/`（跨项目）
+- **用法**：不要把 37 个上游 skill 搬进本目录当常驻加载。要某本书的方法时，按入口 skill 的目录去快照里读那一份 `SKILL.md`。
+- **硬规矩覆盖**：上游 memory skill 会叫你硬删过期记忆；本仓库禁止 `rm` / 硬删，一律归档。Idea 7 隐私 4 档、数据可溯源、本地不做最终实现，一律压过上游。
+
 ## 上游漂移
 
 上游 main commit SHA 变化时：

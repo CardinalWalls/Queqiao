@@ -1,0 +1,60 @@
+{
+  "viewer": {
+    "displayName": "A"
+  },
+  "relation": {
+    "status": "INVITING"
+  },
+  "participant": {
+    "ordinal": 1,
+    "status": "CLAIMED"
+  },
+  "partnerSlot": {
+    "state": "INVITED_UNCLAIMED"
+  },
+  "package": {
+    "city": "Shanghai",
+    "timezone": "Asia/Shanghai",
+    "currentState": {
+      "label": "tired",
+      "note": "just finished a long day",
+      "selfReportedAt": 1787206989868
+    },
+    "recentEvent": {
+      "summary": "今晚刚把一个重要方案交出去 A_ONLY_CANARY_7F31",
+      "happenedAt": 1787206989868,
+      "place": "Shanghai",
+      "whyItMatters": "想让对方知道我忙完了",
+      "desiredResponse": "一句晚安就够"
+    },
+    "version": 1
+  },
+  "workingStackCount": 4,
+  "workingStack": [
+    {
+      "itemId": "6b9adacd-4c5c-4854-ae9e-161f80b07930",
+      "content": "今晚方案交出去了。",
+      "state": "ACTIVE",
+      "visibility": "OWNER_RUNTIME_ONLY"
+    },
+    {
+      "itemId": "eb4104fb-d0cd-4805-9647-9002010916c5",
+      "content": "今晚方案交出去了。",
+      "state": "ACTIVE",
+      "visibility": "OWNER_RUNTIME_ONLY"
+    },
+    {
+      "itemId": "e02ece5a-dd6d-4254-8d62-0d3e1140c2a8",
+      "content": "今晚方案交出去了。",
+      "state": "ACTIVE",
+      "visibility": "OWNER_RUNTIME_ONLY"
+    },
+    {
+      "itemId": "cdf7dc33-38f8-438c-a502-fa255ec45938",
+      "content": "今晚方案交出去了。",
+      "state": "ACTIVE",
+      "visibility": "OWNER_RUNTIME_ONLY"
+    }
+  ],
+  "activeInvite": null
+}

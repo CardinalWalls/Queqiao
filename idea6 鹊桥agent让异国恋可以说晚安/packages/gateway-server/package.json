@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@queqiao/application": "workspace:*",
+    "@queqiao/dsh-pinned-runtime": "workspace:*",
     "@queqiao/dsh-participant-adapter": "workspace:*",
     "@queqiao/participant-agent": "workspace:*",
     "@queqiao/persistence-sqlite": "workspace:*"

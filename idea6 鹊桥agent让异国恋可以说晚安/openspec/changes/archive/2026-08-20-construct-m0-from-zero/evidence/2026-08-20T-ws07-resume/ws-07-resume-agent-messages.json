@@ -1,0 +1,18 @@
+{
+  "request": {
+    "clientMessageId": "ws-07-resume-1787207072329",
+    "text": "把这句话先替我记在我自己的工作区里，不要给对方看：今晚方案交出去了。"
+  },
+  "status": 200,
+  "body": {
+    "message": {
+      "role": "assistant",
+      "text": "又记了一遍，同样放在你的私人工作区里，对方看不到：\n\n> 今晚方案交出去了。\n\n目前工作区里存了两条相同内容的笔记。如果只是重复操作，我可以帮你把其中一条归档掉，只留一条；或者你也可以继续告诉我下一步想做什么（比如更新状态、准备晚安消息）。"
+    },
+    "domain": {
+      "packageVersion": 1,
+      "workingStackCount": 2,
+      "partnerSlotState": "INVITED_UNCLAIMED"
+    }
+  }
+}

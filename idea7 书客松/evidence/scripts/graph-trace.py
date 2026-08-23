@@ -24,8 +24,8 @@ def main():
         kind = nodes.get(sid, {}).get("kind", "?")
         print("  " * depth + f"[{kind}] {sid} — {label[:50]}")
         for e in edges:
-            if e["to"] == sid and e["relation"] == "derives-from":
-                trace_back(e["from"], depth + 1)
+            if e["from"] == sid and e["relation"] == "derives-from":
+                trace_back(e["to"], depth + 1)
 
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
     starts = [arg] if arg else [n["id"] for n in d["nodes"] if n.get("kind") == "sidewrite"]

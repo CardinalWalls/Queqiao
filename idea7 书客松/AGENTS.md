@@ -26,6 +26,7 @@
 - `SIDEWRITE-PLAN.md` —— **侧写 skill 与评估闭环计划**（五步 + 评估检查 + 正反例积累；负责人正在调查侧写方法，调查结论出来后回填）。
 - `SAMPLE-DATA.md` —— **样例数据（MD 版，供审定）**：用真实信息（上海/杭州 vs 罗马、东八区 vs 欧洲中部时间、化名体系）填出的关系模型实例 + 缺什么清单 + 「三个计划」完整单元样例。提交 Eazo 前先审这个。
 - `.agents/skills/book-preview-consistency/SKILL.md` —— **书预览一致性 skill**：保证"前端展示的每一块背后都有数据"。数据是唯一真源（`idea7-data/book-preview.json`），渲染只是视图；改数据 → 校验 → 重渲染。避免"展示有、数据没有"的漂移。修改书预览/数据前先加载它。
+- `.agents/skills/book2skills/SKILL.md` —— **book2skills 入口**：要把某本书的判断框架用上、或要把一本新书蒸馏成 skill 时读它。37 本上游书的快照在 `.agents/vendor/book2skills/`，按需读一本，不要一次灌进对话。不是 idea7 的第 6 道工序。
 - `NOTES.md` —— **本地自己的、由本地 agent 维护的最新理解文档**。活的文件，每次有新理解都更新。
 - `CREATOR-BRIEF.md` —— **DSH Standard Mode 起草、给 Creator mode 启动用的 brief**。包含工序图（动态、不定稿）、DSH 工具用法、当前 working assumption、Dynamic feedback loop 规则。Creator mode 第一轮对话以这份为起点。
 - `proposal.md` —— 设计起源（18 行草稿）。是 idea7 的起点文本，不属于 Eazo 文档链。

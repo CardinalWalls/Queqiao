@@ -1,0 +1,18 @@
+{
+  "request": {
+    "clientMessageId": "ws-07-resume-1787207367889",
+    "text": "把这句话先替我记在我自己的工作区里，不要给对方看：今晚方案交出去了。"
+  },
+  "status": 200,
+  "body": {
+    "message": {
+      "role": "assistant",
+      "text": "已记好 ✅「今晚方案交出去了。」再次保存到了你的私人工作区（对方看不到）。\n\n需要我把状态更新为「忙完了」或帮你起草给她的晚安消息吗？"
+    },
+    "domain": {
+      "packageVersion": 1,
+      "workingStackCount": 6,
+      "partnerSlotState": "INVITED_UNCLAIMED"
+    }
+  }
+}

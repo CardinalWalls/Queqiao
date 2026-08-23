@@ -44,6 +44,7 @@ import {
   seedClaimedParticipant,
 } from '@queqiao/persistence-sqlite'
 import { invitePage, nativeHomePage, onboardingPage } from './native-home.ts'
+export { registerEazoProbeHttp } from './eazo-probe-gateway.ts'
 
 const COOKIE_NAME = process.env.QUEQIAO_COOKIE_NAME ?? 'qq_session'
 

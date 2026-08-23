@@ -1,0 +1,18 @@
+{
+  "decision": "resume",
+  "dshSessionId": "qq-participant:participant-a-ws",
+  "listedIdsBefore": [
+    "qq-participant:0f2b3d32-1993-4490-a051-589519d1c020",
+    "qq-participant:75743ceb-4b87-4aa7-a1e6-86d08da3be78",
+    "qq-participant:9fbc2aaa-4ab8-46cf-ba4d-581099200e1c",
+    "qq-participant:b88a3286-3eb8-4be6-8c54-539be9062530",
+    "qq-participant:participant-05b-bc27e8c8-13d3-4c0a-8584-3948a22db26a",
+    "qq-participant:participant-05b-ec44419c-3dad-4d84-98f5-65d4ddd1d0b9",
+    "qq-participant:participant-a-sp",
+    "qq-participant:participant-a-ws",
+    "qq-participant:participant-b-sp"
+  ],
+  "seqBefore": 183,
+  "seqAfter": 354,
+  "bootstrapStillHasStack": true
+}

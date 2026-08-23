@@ -1,0 +1,355 @@
+{
+  "method": "sessionPersistence.list()",
+  "dshSessionId": "qq-participant:participant-a-ws",
+  "materialized": true,
+  "listedIds": [
+    "qq-participant:0f2b3d32-1993-4490-a051-589519d1c020",
+    "qq-participant:75743ceb-4b87-4aa7-a1e6-86d08da3be78",
+    "qq-participant:9fbc2aaa-4ab8-46cf-ba4d-581099200e1c",
+    "qq-participant:b88a3286-3eb8-4be6-8c54-539be9062530",
+    "qq-participant:participant-05b-bc27e8c8-13d3-4c0a-8584-3948a22db26a",
+    "qq-participant:participant-05b-ec44419c-3dad-4d84-98f5-65d4ddd1d0b9",
+    "qq-participant:participant-a-sp",
+    "qq-participant:participant-a-ws",
+    "qq-participant:participant-b-sp"
+  ],
+  "lastTurn": {
+    "participantId": "participant-a-ws",
+    "decision": "create",
+    "dshSessionId": "qq-participant:participant-a-ws",
+    "materializedBefore": false,
+    "listedIdsBefore": [
+      "qq-participant:0f2b3d32-1993-4490-a051-589519d1c020",
+      "qq-participant:75743ceb-4b87-4aa7-a1e6-86d08da3be78",
+      "qq-participant:9fbc2aaa-4ab8-46cf-ba4d-581099200e1c",
+      "qq-participant:b88a3286-3eb8-4be6-8c54-539be9062530",
+      "qq-participant:participant-05b-bc27e8c8-13d3-4c0a-8584-3948a22db26a",
+      "qq-participant:participant-05b-ec44419c-3dad-4d84-98f5-65d4ddd1d0b9",
+      "qq-participant:participant-a-sp",
+      "qq-participant:participant-b-sp"
+    ],
+    "listedIdsAfterDispose": [
+      "qq-participant:0f2b3d32-1993-4490-a051-589519d1c020",
+      "qq-participant:75743ceb-4b87-4aa7-a1e6-86d08da3be78",
+      "qq-participant:9fbc2aaa-4ab8-46cf-ba4d-581099200e1c",
+      "qq-participant:b88a3286-3eb8-4be6-8c54-539be9062530",
+      "qq-participant:participant-05b-bc27e8c8-13d3-4c0a-8584-3948a22db26a",
+      "qq-participant:participant-05b-ec44419c-3dad-4d84-98f5-65d4ddd1d0b9",
+      "qq-participant:participant-a-sp",
+      "qq-participant:participant-a-ws",
+      "qq-participant:participant-b-sp"
+    ],
+    "liveAgentId": "qq-participant:participant-a-ws",
+    "delegationDepth": 0,
+    "cwd": "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/idea6 鹊桥agent让异国恋可以说晚安",
+    "preset": "queqiao-participant",
+    "provider": "deepseek-official",
+    "model": "deepseek-v4-flash",
+    "visibleTools": [
+      "working_stack_create",
+      "working_stack_list",
+      "participant_update_state",
+      "invite_create"
+    ],
+    "bindOnClaimFile": "packages/dsh-participant-adapter/src/bind-on-claim.ts",
+    "seqBefore": 3,
+    "seqAfter": 135,
+    "eventSummary": {
+      "types": [
+        "permission/preset",
+        "sandbox/mode",
+        "approval/policy",
+        "agent/inbox/spliced",
+        "turn/start",
+        "agent/inbox/spliced",
+        "step/start",
+        "user/message",
+        "user/message",
+        "user/message",
+        "session/title",
+        "request/header",
+        "request/context",
+        "session/title-llm-request",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "session/title",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/message",
+        "tool/call",
+        "tool/result",
+        "step/end",
+        "step/start",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/chunk",
+        "assistant/message",
+        "step/end",
+        "turn/end"
+      ],
+      "toolCalls": [
+        {
+          "name": "working_stack_create",
+          "callId": "call_00_5jo8HitnCmSgLHFo8Gz88488",
+          "arguments": "{\"content\": \"今晚方案交出去了。\"}"
+        }
+      ],
+      "toolResults": [
+        {
+          "callId": "call_00_5jo8HitnCmSgLHFo8Gz88488",
+          "isError": false,
+          "message": {
+            "source": {
+              "kind": "tool",
+              "callId": "call_00_5jo8HitnCmSgLHFo8Gz88488"
+            },
+            "content": [
+              {
+                "type": "tool-result",
+                "toolCallId": "call_00_5jo8HitnCmSgLHFo8Gz88488",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Saved private working-stack item 288831b3-d420-47e2-90b1-5b96b330067b. The partner cannot see it."
+                  }
+                ],
+                "isError": false
+              }
+            ],
+            "role": "user",
+            "id": "b7799e15-fe03-48a0-9c7f-dd21bb99ad25"
+          }
+        }
+      ],
+      "requestHeaders": [
+        {
+          "reason": "initial",
+          "provider": "deepseek-official",
+          "model": "deepseek-v4-flash",
+          "tools": [
+            "invite_create",
+            "participant_update_state",
+            "working_stack_create",
+            "working_stack_list"
+          ],
+          "systemIncludesA": true,
+          "systemIncludesB": false,
+          "systemExcerpt": "You are an AI agent powered by DeepSeek Harness.\n\nYou are this participant's Queqiao Participant Agent.\nYou are an agent representing and assisting the participant; you are not the participant.\nNever imply the participant is currently online, speaking live, or has personally said something unless the product data says so.\n\nparticipant role: A\nrelation status: INVITING\npartner slot: INVITED_UNCLAIMED\n\ndisplay name: A\ncity: Shanghai\ntimezone: Asia/Shanghai\ncurrent self-reported state: {\"label\":\"tired\",\"note\":\"just finished a long day\",\"selfReportedAt\":1787206989868}\nrecent shareable event: {\"summary\":\"今晚刚把一个重要方案交出去 A_ONLY_CANARY_7F31\",\"happenedAt\":1787206989868,\"place\":\"Shanghai\",\"whyItMatters\":\"想让对方知道我忙完了\",\"desiredResponse\":\"一句晚安就够\"}\ncurrent relationship intent: 想让她今晚睡前知道我终于忙完了\npartner hypothesis (hypothesis only, not a fact): {\"summary\":\"她可能已经很累\",\"confidence\":\"medium\",\"source\":\"USER_HYPOTHESIS\"}\npackageVersion: 1\n\nWorking Stack belongs to your participant.\nIt may be used to help the owner think and prepare.\nOWNER_RUNTIME_ONLY items must not be presented as something the partner knows.\nCreating or reading a Working Stack item does not authorize sharing it.\nWhen the participant asks "
+        }
+      ],
+      "turnEnds": [
+        {
+          "turn": 1,
+          "reason": {
+            "kind": "completed"
+          }
+        }
+      ]
+    },
+    "assistantText": "已记好 ✅ 这句话「今晚方案交出去了。」只存在你自己的工作区里，对方看不到。\n\n需要我把「终于忙完了」也同步成你当前的状态，或者帮你准备一条想发给她的晚安消息吗？",
+    "turnCompleted": true,
+    "turnEndReason": {
+      "kind": "completed"
+    },
+    "requestHeader": {
+      "config": {
+        "provider": "deepseek-official",
+        "model": "deepseek-v4-flash",
+        "maxTokens": 256000,
+        "reasoningEffort": "high"
+      },
+      "adapterDefaults": {
+        "reasoningEffort": true,
+        "maxTokens": true
+      },
+      "system": "You are an AI agent powered by DeepSeek Harness.\n\nYou are this participant's Queqiao Participant Agent.\nYou are an agent representing and assisting the participant; you are not the participant.\nNever imply the participant is currently online, speaking live, or has personally said something unless the product data says so.\n\nparticipant role: A\nrelation status: INVITING\npartner slot: INVITED_UNCLAIMED\n\ndisplay name: A\ncity: Shanghai\ntimezone: Asia/Shanghai\ncurrent self-reported state: {\"label\":\"tired\",\"note\":\"just finished a long day\",\"selfReportedAt\":1787206989868}\nrecent shareable event: {\"summary\":\"今晚刚把一个重要方案交出去 A_ONLY_CANARY_7F31\",\"happenedAt\":1787206989868,\"place\":\"Shanghai\",\"whyItMatters\":\"想让对方知道我忙完了\",\"desiredResponse\":\"一句晚安就够\"}\ncurrent relationship intent: 想让她今晚睡前知道我终于忙完了\npartner hypothesis (hypothesis only, not a fact): {\"summary\":\"她可能已经很累\",\"confidence\":\"medium\",\"source\":\"USER_HYPOTHESIS\"}\npackageVersion: 1\n\nWorking Stack belongs to your participant.\nIt may be used to help the owner think and prepare.\nOWNER_RUNTIME_ONLY items must not be presented as something the partner knows.\nCreating or reading a Working Stack item does not authorize sharing it.\nWhen the participant asks you to remember something in their own workspace, you MUST call working_stack_create with text from THIS turn only.\nNever reuse a previous working-stack sentence.\nNever copy package recent_event, onboarding field text, or any example that is not in this turn's user message.\n\nA product state change only happened if the corresponding Queqiao tool succeeded.\nDo not claim an invite, state update, stack item, or other product action exists without a successful tool result.\nDo not invent approval from the participant.\n\nYou can: save a private working-stack note with working_stack_create, list those notes with working_stack_list, update the participant current state with participant_update_state, and create an invite with invite_create.\nYou cannot use bash, files, web search, or subagents.\n\nSpeak naturally to the participant.\nDo not expose internal database ids, DSH ids, tool registry names, or architecture unless the user explicitly asks a technical question.\n\nUse the read tool — not shell commands like cat — to inspect text files. Results include line numbers. Use offset and limit to continue reading large files.\n\nUse the write tool to create files or completely replace file contents. Existing files are overwritten, so read an existing file first (the default fs-observation-policy requires it) and prefer edit for targeted changes.\n\nUse the edit tool for targeted changes to existing UTF-8 text files. It replaces literal old_string with new_string; by default old_string must appear exactly once. If old_string appears multiple times, provide a more specific old_string or set replace_all to true. Read the file first (the default fs-observation-policy requires it), unless you just created or edited it in this session.\n\nUse the glob tool — not shell find — to discover files by path pattern. A pattern with no \"/\" matches basenames at any depth, so \"*\" matches every file in the tree rather than its top level. Results are files only, never directories, and include hidden and ignored files: a result that fits comes back in modification-time order, while a larger one keeps the modification-time-ordered head.\n\nUse the grep tool — not shell grep or rg — to search file contents. Use read on a matched file when you need surrounding context.\n\nCheck the [exit code: N] marker on every bash result; investigate failures before moving on.\n\nTrack every background job id you start. You are notified in-session when a job finishes — do not busy-poll or sleep on one; keep working on independent steps and do not duplicate a running job's work. Before giving a final answer, collect every still-relevant job with job_output (set wait: true only when you are genuinely blocked on it), and job_kill jobs that stopped mattering.\n\nUse the web_search tool to discover current information on the web. It returns an optional answer plus a list of source URLs. Use the returned source snippets when available, and cite the relevant URLs as markdown links.\n\nUse goal tools for one long-running completion objective in the current session. create_goal may infer goal intent from a direct human request in any language; do not create a goal for routine single-turn work. Call get_goal before update_goal and copy its exact goal_id and revision. After session resume or fork, an active goal is disarmed: when a human asks to continue or resume in any wording or language, use update_goal action resume to rearm it. Mark complete only when the objective is actually achieved. Mark blocked only after the same blocking condition persists for at least 3 consecutive goal rounds, and report that concrete condition in blocked_reason; difficulty, uncertainty, or useful remaining work is not blocked.\n\nUse the workflow tool ONLY when the user explicitly asks for a workflow or for large multi-agent orchestration: you write a JavaScript script (the tool description documents the exact format) that fans work out across many subagents with phases and structured results. For one or two delegations, prefer plain subagent calls.\n\nUse the ralph tool ONLY when the direct human explicitly asks for a Ralph loop or fresh-agent iterative execution. Each Ralph round starts a fresh child with no conversation seed and uses the shared workspace as durable memory. Completion and blockers are worker reports, not independent evaluation. Use same-session goal tools for ordinary long-running objectives, and plain subagents or workflows for bounded delegation and fan-out.",
+      "tools": [
+        {
+          "name": "invite_create",
+          "description": "Create an invite URL for the unclaimed partner slot. Do not invent approval.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "expiresInHours": {
+                "type": "integer",
+                "description": "1 to 168 hours. Default 72."
+              }
+            }
+          }
+        },
+        {
+          "name": "participant_update_state",
+          "description": "Update this participant current self-reported state.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Short state label, 1 to 80 characters."
+              },
+              "note": {
+                "type": "string",
+                "description": "Optional note, up to 500 characters."
+              }
+            },
+            "required": [
+              "label"
+            ]
+          }
+        },
+        {
+          "name": "working_stack_create",
+          "description": "Save a private working-stack note for this participant only. The partner cannot see it. Use this when the participant asks to remember something in their own workspace.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "description": "The text to remember, 1 to 4000 characters."
+              }
+            },
+            "required": [
+              "content"
+            ]
+          }
+        },
+        {
+          "name": "working_stack_list",
+          "description": "List this participant private working-stack items. Default ACTIVE, max 20.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "description": "ACTIVE, ARCHIVED, or SHARED. Default ACTIVE."
+              },
+              "limit": {
+                "type": "integer",
+                "description": "1 to 20. Default 20."
+              }
+            }
+          }
+        }
+      ]
+    },
+    "disposedAt": 1787207315642,
+    "httpReadyAt": 1787207315642
+  },
+  "domain": {
+    "participantAStatus": "CLAIMED",
+    "relationId": "relation-ws06",
+    "packageCity": "Shanghai",
+    "packageTimezone": "Asia/Shanghai",
+    "slotBState": "INVITED_UNCLAIMED",
+    "slotBClaimedParticipantId": null,
+    "participantBCount": 0,
+    "bindingBCount": 0,
+    "bindingAState": "ACTIVE",
+    "firstDurableAt": 1787206993970
+  }
+}

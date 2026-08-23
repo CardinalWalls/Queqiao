@@ -30,7 +30,10 @@ if (existsSync(envPath)) {
   }
 }
 
-const pin = spawnSync('git', ['-C', DSH_VENDOR, 'rev-parse', 'HEAD'], { encoding: 'utf8' })
+const pinFile = join(DSH_VENDOR, '.dsh-pin')
+const pin = existsSync(pinFile)
+  ? { status: 0, stdout: readFileSync(pinFile, 'utf8') }
+  : spawnSync('git', ['-C', DSH_VENDOR, 'rev-parse', 'HEAD'], { encoding: 'utf8' })
 if (pin.status !== 0) fail('start: vendor/deepseek-harness missing')
 const head = pin.stdout.trim()
 if (head !== DSH_PIN) {
