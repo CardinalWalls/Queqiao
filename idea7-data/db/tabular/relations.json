@@ -61,6 +61,26 @@
       "to_kind": "sidewrite",
       "state": "pending",
       "source": "待做"
+    },
+    {
+      "id": "rel-her-commit",
+      "from": "mat-three-plans-raw",
+      "from_kind": "material",
+      "relation": "commitment-of",
+      "to": "her",
+      "to_kind": "person",
+      "state": "confirmed",
+      "source": "interview（嘱咐原话）"
+    },
+    {
+      "id": "rel-me-commit",
+      "from": "mat-three-plans-raw",
+      "from_kind": "material",
+      "relation": "commitment-of",
+      "to": "me",
+      "to_kind": "person",
+      "state": "confirmed",
+      "source": "creator-stated（回应行动）"
     }
   ]
 }
