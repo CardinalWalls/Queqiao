@@ -20,9 +20,9 @@
     {
       "id": "d3",
       "topic": "模型层约束与整本书理解",
-      "state": "active",
+      "state": "done",
       "summary": "书=1001页一夜一页；对齐动线（开口→写→展示→她回应→对齐→沉淀→继续）；访谈唯一入口；侧写=Bible→truth；书只用truth",
-      "openQuestion": "五层对齐（状态/感受/承诺履行/记忆/未完成）对吗？动线顺序对吗？"
+      "openQuestion": "无——元件定案（对齐点=元件）"
     }
   ],
   "tasks": [],
@@ -36,5 +36,10 @@
   "evidence": {
     "note": "证据产物在 idea7 书客松/evidence/；校验脚本 validate-evidence.py / validate-model.py"
   },
-  "log": []
+  "log": [
+    {
+      "at": "2026-08-23T07:10:00+08:00",
+      "event": "元件定案：所有可对齐点=书内元件（状态/我的解释/原始资料/她回应/优化/记录），放Eazo让她Remix"
+    }
+  ]
 }

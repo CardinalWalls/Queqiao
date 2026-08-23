@@ -1,71 +1,31 @@
 {
-  "schema": "unit-v2",
-  "unit": {
-    "id": "unit-entrust",
-    "name": "嘱托",
-    "interviewState": "confirmed",
-    "bookState": "sidewritten",
-    "flow": [
-      {
-        "step": 1,
-        "stage": "访谈落盘",
-        "artifact": "runs/interview-v1/data.json（嘱托原话 §97-98）",
-        "state": "confirmed"
-      },
-      {
-        "step": 2,
-        "stage": "结构化",
-        "artifact": "tabular/interpretations.json → int-entrust-words",
-        "state": "confirmed"
-      },
-      {
-        "step": 3,
-        "stage": "侧写",
-        "artifact": "sidewrite/p2-impressions-v1.md（嘱托句侧写）",
-        "state": "sidewritten"
-      },
-      {
-        "step": 4,
-        "stage": "书页 View",
-        "artifact": "page-slots we.impressions（P2）",
-        "state": "approved"
-      }
+  "schema": "component-v1",
+  "component": {
+    "id": "comp-entrust",
+    "state": "awaiting_response",
+    "myInterpretation": "这是她对我的嘱托与期待（truth，来源 interview-v1）——我在履行：申请西班牙/找工作/做网站/存钱给她买礼物",
+    "rawMaterial": [
+      "runs/interview-v1/data.json（嘱托原话）",
+      "runs/identity-and-now/data-case.json（现状）"
     ],
-    "contents": [
+    "herResponse": "（她的那一面——她看到后写她怎么看：有没有在履行约定）",
+    "optimization": "（她回应后：优化解释 / 补充资料）",
+    "record": [
       {
-        "name": "嘱托句",
-        "source": "interview:runs/interview-v1/data.json §97-98",
-        "flow": [
-          "访谈落盘→结构化→侧写→P2 View"
-        ],
-        "bookState": "approved"
+        "at": "2026-08-22",
+        "event": "我做了第一次解释（访谈确认）",
+        "by": "me"
       },
       {
-        "name": "丽江回忆",
-        "source": "interview:runs/interview-v1/data.json（丽江/贵州分别单元）",
-        "flow": [
-          "访谈落盘→结构化→侧写(sidewrite/lijiang-memory-v1.md)→时间轴 View"
-        ],
-        "bookState": "sidewritten"
+        "at": "2026-08-23",
+        "event": "侧写转 truth（嘱托句 approved / 丽江回忆 sidewritten）",
+        "by": "me"
+      },
+      {
+        "at": "未来",
+        "event": "她看到元件，给出回应",
+        "by": "her"
       }
-    ],
-    "stateMachine": {
-      "interview": [
-        "creator-stated",
-        "candidate",
-        "confirmed",
-        "校正中"
-      ],
-      "book": [
-        "draft",
-        "sidewritten",
-        "pending_review",
-        "approved",
-        "published"
-      ],
-      "rule": "书层改动必须回流：approved→pending_review→审定→approved；原始层(blob/访谈)只读"
-    },
-    "sidewriteSkill": "cexie-sidewrite —— 由书的闭环在用数据时发起（用这一句时再转写），不挂 interview preset（访谈只采集）"
-  },
-  "entry": "interview（唯一授权入口：内容只能通过访谈进入模型，不直接取聊天）"
+    ]
+  }
 }

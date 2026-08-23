@@ -1,0 +1,21 @@
+{
+  "schema": "component-v1",
+  "note": "每个可对齐的点 = 书里的一个元件：有状态/我的解释/原始资料/她的回应/优化/记录；放 Eazo 让她 Remix。",
+  "component": {
+    "id": "string",
+    "state": "draft | my_interpreted | awaiting_response | responded | optimized | published",
+    "myInterpretation": "我先做的一次解释（truth，访谈来源）",
+    "rawMaterial": [
+      "原始资料引用（raw，只读，对齐用）"
+    ],
+    "herResponse": "她看到后的回应（她写）",
+    "optimization": "回应后对解释的优化 / 补充的资料",
+    "record": [
+      {
+        "at": "...",
+        "event": "...",
+        "by": "me|her"
+      }
+    ]
+  }
+}
