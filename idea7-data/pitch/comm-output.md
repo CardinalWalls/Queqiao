@@ -1,2 +1,6 @@
-【沟通 · pitch-comm】
-- 未定位到大纲项；整体状态：["hook:done","insights:done","workflow:in_progress","e1:pending_review","e2:pending_review","e3:pending_review","e4:pending_review","e5:pending_review","e6:pending_review","s31:pending_review","s32:pending_review","s321:pending_review","s33:pending_review","s34:pending_review","s341:pending_review","s342:pending_review","s35:pending_review","ppt:pending_review"]
+【沟通 · pitch-comm】本轮必须先按这个走
+- 触发：pre-step 插入
+- 推进：项目要推进；本轮该讨论的积压任务是 待你审定的项
+- 状态：done 2 / pending 15 / todo 0；校验 通过
+- 下一步：待你审定 15 项
+- 纪律：对话前插入（本块）；对话后输出（记录本轮结果到 communication.md）
