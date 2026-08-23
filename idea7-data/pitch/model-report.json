@@ -1,0 +1,14 @@
+{
+  "schema": "model-report-v1",
+  "consistent": true,
+  "units": [
+    {
+      "id": "unit-entrust",
+      "name": "嘱托",
+      "bookState": "sidewritten",
+      "issues": []
+    }
+  ],
+  "violations": [],
+  "note": "按 model-constraints.md 四条完成标准校验"
+}

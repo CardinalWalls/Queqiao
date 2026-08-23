@@ -44,11 +44,27 @@
         "name": "丽江回忆",
         "source": "interview:runs/interview-v1/data.json（丽江/贵州分别单元）",
         "flow": [
-          "访谈落盘→结构化→时间轴 View"
+          "访谈落盘→结构化→侧写(sidewrite/lijiang-memory-v1.md)→时间轴 View"
         ],
-        "bookState": "confirmed"
+        "bookState": "sidewritten"
       }
-    ]
+    ],
+    "stateMachine": {
+      "interview": [
+        "creator-stated",
+        "candidate",
+        "confirmed",
+        "校正中"
+      ],
+      "book": [
+        "draft",
+        "sidewritten",
+        "pending_review",
+        "approved",
+        "published"
+      ],
+      "rule": "书层改动必须回流：approved→pending_review→审定→approved；原始层(blob/访谈)只读"
+    }
   },
   "entry": "interview（唯一授权入口：内容只能通过访谈进入模型，不直接取聊天）"
 }
