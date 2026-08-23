@@ -217,6 +217,20 @@ These instructions apply to work under `idea7 书客松`. Use them as guidance w
 - [question] 2026-08-23T07:21:55.944Z：写内容了没有？你在这叨叨叨叨叨叨叨叨叨。
 - [question] 2026-08-23T07:22:38.623Z：让你起来吃 HTML 了？你 PPT 没有一个严谨的一个文档系统吗？你没有一个插件来维护这个事情吗？
 - [question] 2026-08-23T07:22:54.556Z：PPT 的系统在哪？插件在哪？别人在更新了。怎么办？别人在瞎写你的 HTML 了。
+- [confirmation] 2026-08-23T07:25:44.590Z：<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# 这里是什么
+
+这个项目已经结束黑客松阶段。当前活动线是 `idea7 书客松/`：为舒克松（书客松）准备路演交付——**《1001 个晚安》**，一本用 Eazo 以"写 APP"方式做的可发布互动书。`idea6 鹊桥agent让异国恋可以说晚安/`、`idea5 鹊桥协议/`、`idea1–4` 都停在历史备选，不再当主线。
+
+# 找东西
+
+- 做 Idea 7 时先读 `idea7 书客松/AGENTS.md`，再读 `idea7 书客松/PITCH.md`（PPT 讲稿）与 `idea7 书客松/proposal.md`。
+- **交付定义**：见 `idea7 书客松/PITCH.md`（路演讲稿）、`RELATIONSHIP-MODEL.md`（关系模型）、`INTERACTION-MODEL.md`（交互模型+状态机）、`SIDEWRITE-PLAN.md`（侧写评估闭环）。本地交付 = 一份完整文档交给 Eazo 一次成书。
+- Idea 7 当前可执行形态：`idea7 书客松/one-thousand-goodnights.zip` 解压后的 Eazo starter 骨架（`idea7 书客松/_extracted/`）。`README.md` 和 `AGENTS.md` 是 Eazo 平台自身的代码生成规范，与 idea7 的产品设计无关——只作平台能力参考。`src/**` 的 de…（截断）
 
 ### 设计内容（design）
 - 内容：【P1 封面 · 任务注册（负责人 2026-08-23 指令）】

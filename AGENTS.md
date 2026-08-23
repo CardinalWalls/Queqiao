@@ -25,6 +25,12 @@
 - **v10 机制 = 每页一张讨论卡**：PPT 每一页（PITCH.md P1–P9）一张卡，插件强制单点聚焦、负责人原话落卡（statements 只增不减）、标准逐行讨论、内容+证据齐了才流转（discussing→draft→pending_review→done），done 后写进 PITCH.md 对应节并切下一张卡。
 - **每个 session 启动时必须重注册 pitch-comm**（动态插件随 session 消失；源码与契约持久）：按 `pitch-comm-BEHAVIOR.md` 把 `pitch-comm.cordis.js` 的函数体通过 cordis_define 注册并 cordis_run 激活。
 - **原始数据与侧写数据分开存**；书页/PPT 只允许侧写后数据（"罗马"是侧写化名，"西班牙 7h"作废不认，P1 卡 openQuestions 待负责人拍板）；Eazo 只是 View，只渲染。
+- **PPT 制作系统（位置与纪律，2026-08-23 确立）**：
+  - **文档系统（唯一内容源）**：`idea7-data/ppt/ppt-pages.json`（10 页六问字段：title/core/content/evidence/state）。**改内容 = 改这份文档，不手改 HTML。**
+  - **渲染器**：`idea7 书客松/ppt-scripts/render-ppt.py`（HTML 只从 ppt-pages.json 渲染 → `idea7 书客松/ppt-build/1001-goodnights-8min.html`）。
+  - **设计系统（唯一排版权威）**：`idea7 书客松/ppt-scripts/PPT-DESIGN-SYSTEM.md`（每页开工前五项设计合同：观众任务/页面类型/唯一核心判断/主视觉/内容预算；色板/字体/边距/禁卡片堆叠禁阴影）。
+  - **把关插件**：`ppt-qa`（动态插件，跨 session 需重注册；源码契约 `idea7 书客松/ppt-scripts/ppt-qa-BEHAVIOR.md`）——每轮检查六问字段/状态/侧写合规/无旧PPT冒充/设计系统；报告 `idea7-data/ppt/qa-report.json`。
+  - **流程**：改 ppt-pages.json → `python3 idea7 书客松/ppt-scripts/render-ppt.py` → 重渲染 → ppt-qa 校验 consistent: True 才算过。任何 session 不得绕过文档系统直接手改 HTML。
 - 证据机器校验：`python3 "idea7 书客松/evidence/scripts/validate-evidence.py"` → `idea7-data/pitch/evidence-report.json`（与 dsc-1 报告同模式）。
 
 # 硬规矩

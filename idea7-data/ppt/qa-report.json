@@ -1,7 +1,7 @@
 {
   "schema": "ppt-qa-report-v2",
-  "at": "2026-08-23T07:24:54.428Z",
-  "trigger": "activate",
+  "at": "2026-08-23T07:25:44.568Z",
+  "trigger": "消息进入",
   "consistent": true,
   "total": 10,
   "violations": [],
