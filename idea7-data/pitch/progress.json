@@ -82,9 +82,9 @@
     {
       "id": "s32",
       "label": "3.2 访谈：数据+方法+截图",
-      "status": "todo",
-      "note": "runs/ 有 6 轮；截图/整理未做",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "访谈证据包已产出：数据(runs/6轮)+方法(八原则+封闭子Agent+自动落盘)+截图(问题+原话)",
+      "artifact": "evidence/interview-package.md"
     },
     {
       "id": "s321",
@@ -188,6 +188,11 @@
       "at": "2026-08-23T03:30:28.966Z",
       "phase": "evaluate",
       "message": "评估（执行后）：「pitch-trigger-test」结束（completed）——下一步：更新工作成果到进度存储 → 对照大纲检查（产物存在/方法可复现/只含侧写后数据/状态合法/冲突）→ 生成下一轮沟通"
+    },
+    {
+      "at": "2026-08-23T03:40:00+08:00",
+      "phase": "update",
+      "message": "E3.2 访谈证据包已产出（pending_review）——数据/方法/截图三部分齐备，待负责人审定"
     }
   ]
 }
