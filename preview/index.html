@@ -80,22 +80,19 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
     '<div class="story"><p>' + esc(c.situation) + '</p></div>' + field('cover.situation', c.situation) + '<div class="story" style="margin-top:12px"><ul>' + (Array.isArray(c.gameplay) ? c.gameplay.map(function(g){return '<li>' + esc((g && typeof g === 'object' && 'text' in g) ? g.text : g) + '</li>'}).join('') : '<li>' + esc((c.gameplay && typeof c.gameplay === 'object' && 'text' in c.gameplay) ? c.gameplay.text : c.gameplay) + '</li>') + '</ul></div>' + field('cover.gameplay', JSON.stringify(c.gameplay))
   );
   html += page('目标 · 让我们具体',
-    '<div style="font-size:16px;line-height:2.2;color:#333;max-width:32em">' +
-      '<p style="margin:0 0 20px">' +
-        esc(w.people[0].alias) + ' 在上海，' + esc((w.people[0].profile||{}).identityLine || '') + '。' +
-        esc(w.people[1].alias) + ' 在罗马，' + esc((w.people[1].profile||{}).identityLine || '') + '。' +
-        '隔着 ' + esc((w.timeOffset||{}).offsetHours || '') + ' 小时。' + esc(w.period || '') + '。' +
+    '<div style="font-size:16px;line-height:2.1;color:#333;max-width:32em">' +
+      '<p style="margin:0 0 22px">' +
+        esc(w.people[0].alias) + ' 在上海做数字游民，' +
+        esc(w.people[1].alias) + ' 在罗马留学。' +
+        esc(w.period || '') + '，隔着 6 小时。' +
       '</p>' +
-      renderTimeOffset(w.timeOffset) +
-      renderWeek(w.timeOffset) +
-      (w.impressions && w.impressions.length ? '<div style="margin-top:26px">' + w.impressions.map(function(i, idx){
+      (w.impressions && w.impressions.length ? w.impressions.map(function(i){
         var txt = (i && typeof i === 'object' && 'text' in i) ? i.text : i;
         var sc = (i && typeof i === 'object' && i.scene) ? i.scene : null;
-        return '<p style="margin:' + (idx === 0 ? '0 0 18px' : '18px 0 0') + ';font-size:19px;line-height:1.8">' +
-          esc(txt) +
-          (sc ? '<span style="display:block;font-size:13px;color:#999;margin-top:6px">' + esc(sc) + '</span>' : '') +
+        return '<p style="margin:22px 0 0;font-size:19px;line-height:1.9">' + esc(txt) +
+          (sc ? '<span style="display:block;font-size:13px;color:#999;margin-top:8px">' + esc(sc) + '</span>' : '') +
           '</p>';
-      }).join('') + '</div>' : '')
+      }).join('') : '')
     + '</div>'
   );
   html += page('目标 · ' + t.goal,
