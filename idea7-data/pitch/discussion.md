@@ -693,6 +693,7 @@ These instructions apply to work under `idea7 书客松`. Use them as guidance w
 # 文件结构
 
 - `…（截断）
+- [question] 2026-08-23T07:40:33.273Z：这第三页连内容都是错的。谈谈现在的理解，他没有一个设计目标吗？
 
 ### 设计内容（design）
 - 内容：【P1 封面 · 任务注册（负责人 2026-08-23 指令）】
