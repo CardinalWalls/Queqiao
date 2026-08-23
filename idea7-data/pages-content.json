@@ -123,10 +123,10 @@
         },
         "her": {
           "timezone": "罗马 UTC+2",
-          "wake": "13:00",
-          "sleep": "5:00",
-          "goodMorning": "13:30",
-          "goodNight": "5:00",
+          "wake": "8:00",
+          "sleep": "23:00",
+          "goodMorning": "8:30",
+          "goodNight": "23:00",
           "week": [
             {
               "day": "周一",
@@ -157,9 +157,24 @@
               "what": "休息 / 自习"
             }
           ]
+        },
+        "overlap": {
+          "shanghai": "14:00–23:00",
+          "hours": 9,
+          "note": "夏纳的下午到晚上，英扎的下午到傍晚",
+          "goodMorning": {
+            "me": "7:30",
+            "her": "1:30",
+            "note": "我的早晨，她的深夜（她还在睡）"
+          },
+          "goodNight": {
+            "me": "23:00",
+            "her": "17:00",
+            "note": "我的深夜，她的下午（她醒着）"
+          }
         }
       },
-      "source": "推算（时差6h夏令）+ SAMPLE-DATA 虚拟 calendar（我的周历）+ 留学生合理周历（她），2026-08-22"
+      "source": "推算：合理作息（上班族7-23 / 留学生8-23，罗马+6h=上海），重叠9h，2026-08-22"
     },
     "impressions": {
       "value": [

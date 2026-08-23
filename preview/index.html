@@ -54,38 +54,25 @@ const overlap = (a, b) => {
 };
 const renderTimeOffset = (to) => {
   if (!to || !to.me || !to.her) return '';
-  const me0 = toShanghai(to.me.wake, to.me.timezone), me1 = toShanghai(to.me.sleep, to.me.timezone);
-  const her0 = toShanghai(to.her.wake, to.her.timezone), her1 = toShanghai(to.her.sleep, to.her.timezone);
-  const meSegs = segs(me0, me1), herSegs = segs(her0, her1);
-  const ov = overlap(meSegs, herSegs);
-  const ovHours = ov.reduce(function(a, s){ return a + (s[1]-s[0]); }, 0);
-  const lane = (label, segList, color) => '<div style="margin:6px 0"><div style="font-size:12px;color:#777;margin-bottom:2px">' + esc(label) + '</div>' +
-    '<div style="position:relative;height:24px;background:#f4f1ea;border-radius:12px">' +
-    segList.map(function(s){return '<div style="position:absolute;left:' + (s[0]/24*100) + '%;width:' + ((s[1]-s[0])/24*100) + '%;background:' + color + ';opacity:.3;top:0;bottom:0"></div>'}).join('') +
-    '</div></div>';
-  const tick = (h) => '<div style="position:absolute;left:' + (h/24*100) + '%;top:-16px;transform:translateX(-50%);font-size:10px;color:#bbb">' + h + 'h</div>';
-  return '<div style="margin-top:14px;border:1px solid #e8e4de;border-radius:10px;padding:14px">' +
-    '<div style="font-size:13px;color:#777;margin-bottom:4px">一天里，两个人同时醒着的时间（上海时间）</div>' +
-    '<div style="position:relative;padding-top:14px">' + tick(0) + tick(6) + tick(12) + tick(18) + tick(24) +
-      lane('夏纳（上海）', meSegs, '#8b5cf6') +
-      lane('英扎（罗马）', herSegs, '#b45309') +
-      '<div style="position:relative;height:8px;margin:6px 0 0">' +
-        ov.map(function(s){return '<div style="position:absolute;left:' + (s[0]/24*100) + '%;width:' + ((s[1]-s[0])/24*100) + '%;background:#d946ef;height:8px;border-radius:4px;opacity:.7"></div>'}).join('') +
-      '</div>' +
-    '</div>' +
-    '<div style="font-size:11px;color:#777;margin-top:6px">重叠（紫色）' + ovHours.toFixed(1) + ' 小时 · 早安在重叠开始前，晚安在重叠结束时</div>' +
+  const ov = to.overlap || {};
+  const gm = ov.goodMorning || {}, gn = ov.goodNight || {};
+  const herTz = (to.her.timezone || '').split(' ')[0];
+  return '<div style="margin-top:14px;border:1px solid #e8e4de;border-radius:10px;padding:14px;font-size:14px;line-height:1.9;color:#444">' +
+    '<div style="font-size:13px;color:#777;margin-bottom:6px">时差下的作息</div>' +
+    esc(to.me.timezone) + '：' + esc(to.me.wake) + ' 醒，' + esc(to.me.sleep) + ' 睡。' +
+    '<br>' + esc(to.her.timezone) + '：' + esc(to.her.wake) + ' 醒，' + esc(to.her.sleep) + ' 睡（' + esc(to.offsetHours) + ' 小时时差）。' +
+    '<br><br>同时醒着：' + esc(ov.shanghai || '') + '，约 ' + esc(ov.hours || '') + ' 小时。' +
+    '<br>早安' + esc(gm.me || '') + ' 上海 = ' + esc(herTz) + ' ' + esc(gm.her || '') + '（' + esc(gm.note || '') + '）。' +
+    '<br>晚安' + esc(gn.me || '') + ' 上海 = ' + esc(herTz) + ' ' + esc(gn.her || '') + '（' + esc(gn.note || '') + '）。' +
     '</div>';
 };
 const renderWeek = (to) => {
   if (!to || !to.me || !to.her || !to.me.week || !to.her.week) return '';
-  const cell = (label, what, color) => '<td style="padding:8px 6px;border:1px solid #f0ece6;font-size:12px;vertical-align:top;width:14%"><div style="font-size:11px;color:#999">' + esc(label) + '</div><div style="margin-top:3px;font-size:12px;color:' + color + '">' + esc(what) + '</div></td>';
-  const days = to.me.week.map(function(d,i){ return d.day; });
-  return '<div style="margin-top:14px"><div style="font-size:13px;color:#777;margin-bottom:6px">各自的一周（他的晚上 = 她的下午）</div>' +
-    '<div style="font-size:11px;color:#8b5cf6;margin-bottom:2px">夏纳 · 上海</div>' +
-    '<table style="border-collapse:collapse;width:100%"><tr>' + to.me.week.map(function(d){return cell(d.day, d.what, '#8b5cf6')}).join('') + '</tr></table>' +
-    '<div style="font-size:11px;color:#b45309;margin:8px 0 2px">英扎 · 罗马</div>' +
-    '<table style="border-collapse:collapse;width:100%"><tr>' + to.her.week.map(function(d){return cell(d.day, d.what, '#b45309')}).join('') + '</tr></table>' +
-    '</div>';
+  const weekText = (label, week) => label + '：' + week.map(function(d){ return d.day + ' ' + d.what; }).join('；') + '。';
+  return '<div style="margin-top:14px;font-size:14px;line-height:1.9;color:#444">' +
+    '<div style="font-size:13px;color:#777;margin-bottom:6px">各自的一周</div>' +
+    esc(weekText('夏纳', to.me.week)) + '<br>' +
+    esc(weekText('英扎', to.her.week)) + '</div>';
 };
 const page = (goal, body) => '<section class="page"><div class="goal">' + esc(goal) + '</div>' + body + '</section>';
 fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
