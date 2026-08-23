@@ -1,23 +1,11 @@
 /**
  * pitch-comm — 沟通插件：大纲与进度的持久维护者
  *
- * 角色：维护路演大纲的进度与沟通，不是分散文档（文档随 session 关闭被遗忘）。
- * 生命周期（每次 Workflow / 执行都被植入，已实测验证）：
- *   ① 对齐（任务设定前）：读大纲+进度 → 说明任务对大纲哪节/哪页推进有帮助、用什么说法
- *   ② 更新（执行后）：工作成果写进 progress.json
- *   ③ 评估：对照大纲检查（产物存在/方法可复现/只含侧写后数据/状态合法/冲突）
- *   ④ 生成沟通：产出下一轮沟通，追加到 communication.md
- *
- * 持久化：源码本文件（v5 为当前运行版本 pkg-58）+ 行为契约 pitch-comm-BEHAVIOR.md
- *          + idea7-data/pitch/progress.json + communication.md
- * 触发：apply 激活 + workflow/start + workflow/end + goal/changed（已实测）
- *
- * 已知坑（修过的）：
- *   - sandboxPolicy.workspaceRoot 是 harness 主目录（~/.minke/harness），不是会话工作区
- *   - agentless 插件写工作区被沙箱拒：须显式传 sandboxPolicy.resolve({mode:'danger-full-access'})
- *     给固定路径的 writeText（本插件只写 progress.json / communication.md 两个路径）
- *
- * 用法：把下面函数体作为 cordis_define 的 code.host；或按 BEHAVIOR 文档每次挂载时注册。
+ * 当前运行版：v6（pkg-60，2026-08-23）——挂到对话事件：
+ *   agent/inbox/inserted（你的消息进入）→ 对齐信号
+ *   agent/turn-stopping（本轮讨论结束）→ 更新 + 评估 + 沟通
+ * 不再只等 workflow 事件——讨论本身就是触发。
+ * 持久化：progress.json + communication.md（跨 session）。
  */
 return {
   name: 'pitch-comm',
@@ -33,7 +21,6 @@ return {
       progress: WS + '/idea7-data/pitch/progress.json',
       communication: WS + '/idea7-data/pitch/communication.md',
     }
-    // 只用于上面两个固定路径的写入
     let policy
     if (sandboxPolicy !== undefined) {
       try {
@@ -47,9 +34,7 @@ return {
       if (typeof Date !== 'undefined') {
         try {
           return new Date().toISOString()
-        } catch (e) {
-          // fall through
-        }
+        } catch (e) { /* fall through */ }
         if (typeof Date.now === 'function') return String(Date.now())
       }
       return 'ts-0'
@@ -85,7 +70,7 @@ return {
         const entry = { at: now(), phase, message }
         progress.communication = progress.communication || []
         progress.communication.push(entry)
-        if (progress.communication.length > 200) progress.communication = progress.communication.slice(-200)
+        if (progress.communication.length > 300) progress.communication = progress.communication.slice(-300)
         await writeProgress(progress)
         const target = await fs.resolve(REL.communication)
         const line = '- ' + entry.at + ' [' + phase + '] ' + message
@@ -103,28 +88,50 @@ return {
       }
     }
 
+    function previewOf(message) {
+      try {
+        if (!message) return ''
+        const content = message.content
+        if (Array.isArray(content)) {
+          for (const block of content) {
+            if (block && typeof block.text === 'string' && block.text.trim()) return block.text.slice(0, 60)
+          }
+        }
+        if (typeof content === 'string' && content.trim()) return content.slice(0, 60)
+        return ''
+      } catch (e) {
+        return ''
+      }
+    }
+
     function workflowName(info) {
       if (!info) return '未知工作流'
       return info.name || (info.meta && info.meta.name) || 'workflow'
     }
 
-    // 激活：登记上线（await，确保写入完成）
-    await appendCommunication('activate', 'pitch-comm 插件激活：大纲与进度维护者在线——每次 Workflow/执行植入，跑 对齐→更新→评估→沟通')
+    await appendCommunication('activate', 'pitch-comm v6：已挂到对话事件——你每发一条消息、每一轮讨论结束，都会记录')
 
-    // workflow/start：任务设定前 → ① 对齐
+    ctx.on('agent/inbox/inserted', (payload) => {
+      const pv = previewOf(payload && payload.message)
+      appendCommunication('align', '讨论消息进入' + (pv ? '：「' + pv + '」' : '') + '——对齐：先定位这段讨论对应大纲哪一节，再回应')
+    })
+
+    ctx.on('agent/turn-stopping', (payload) => {
+      const turn = payload && payload.turn ? payload.turn : '?'
+      appendCommunication('evaluate', '本轮讨论结束（turn ' + turn + '）——更新工作成果到进度存储 → 对照大纲评估 → 生成下一轮沟通')
+    })
+
     ctx.on('workflow/start', (info) => {
       appendCommunication('align', '对齐（任务设定前）：「' + workflowName(info) + '」——先对照大纲与当前进度，确认该任务对大纲哪一节/哪一页推进有什么帮助、用什么说法，再设定任务')
     })
 
-    // workflow/end：执行后 → ②③④ 更新 + 评估 + 沟通
     ctx.on('workflow/end', (info, result) => {
       const stop = (result && result.stopReason) || 'settled'
-      appendCommunication('evaluate', '评估（执行后）：「' + workflowName(info) + '」结束（' + stop + '）——下一步：更新工作成果到进度存储 → 对照大纲检查（产物存在/方法可复现/只含侧写后数据/状态合法/冲突）→ 生成下一轮沟通')
+      appendCommunication('evaluate', '评估（执行后）：「' + workflowName(info) + '」结束（' + stop + '）——更新成果→对照大纲检查→生成下一轮沟通')
     })
 
-    // goal 变更：跨轮驱动的进度被记录
     ctx.on('goal/changed', (payload) => {
-      appendCommunication('goal', '目标状态变更——本轮推进以 progress.json 为准，下一轮沟通需重新对齐大纲')
+      appendCommunication('goal', '目标状态变更——本轮推进以 progress.json 为准')
     })
   },
 }

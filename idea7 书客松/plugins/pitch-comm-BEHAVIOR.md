@@ -27,11 +27,15 @@
 
 | 触发 | 动作 | 实测 |
 |---|---|---|
-| **Plugin 激活**（挂载/更新） | 登记上线 + 追加沟通 | ✅ 2026-08-23 activate 已写入 |
-| **workflow/start** | ① 对齐：记录即将执行的任务与对齐要求 | ✅ 「pitch-trigger-test」align 已写入 |
-| **workflow/end** | ②③④ 更新+评估+沟通：记录结果与下一步 | ✅ 「pitch-trigger-test」completed evaluate 已写入 |
-| **goal/changed** | 记录目标状态变更，提示重新对齐 | 待触发 |
-| 手动（Agent/负责人） | 更新 progress.json 状态 → 插件读它评估 | 可用 |
+| **对话事件：agent/inbox/inserted**（你的消息进入） | ① 对齐：定位这段讨论对应大纲哪一节，再回应 | v6 已挂（待下轮验证） |
+| **对话事件：agent/turn-stopping**（本轮讨论结束） | ②③④ 更新+评估+沟通 | v6 已挂（待下轮验证） |
+| **Plugin 激活**（挂载/更新） | 登记上线 + 追加沟通 | ✅ v6 activate 已写入 |
+| **workflow/start** | ① 对齐：记录即将执行的任务 | ✅ pitch-trigger-test align |
+| **workflow/end** | ②③④ 更新+评估+沟通 | ✅ completed evaluate |
+| **goal/changed** | 记录目标状态变更 | ✅ 已写入 |
+| 手动（Agent/负责人） | 更新 progress.json → 插件读它评估 | 可用 |
+
+> 教训（2026-08-23）：v1–v5 只挂了 workflow/goal 事件，**真实讨论（对话轮次）不触发**——"沟通插件"在沟通时是死的。v6 补上对话事件，讨论本身即触发。
 
 ## 3.1 · 实现坑（已修，换环境必看）
 
