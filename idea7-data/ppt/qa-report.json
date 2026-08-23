@@ -1,9 +1,16 @@
 {
   "schema": "ppt-qa-report-v3",
   "at": "2026-08-23",
-  "consistent": true,
+  "consistent": false,
   "total": 3,
-  "violations": [],
+  "violations": [
+    {
+      "id": "P3",
+      "issues": [
+        "信息层级违规(该页禁止出现): 149,179,12,227"
+      ]
+    }
+  ],
   "pages": [
     {
       "id": "P1",
@@ -18,7 +25,9 @@
     {
       "id": "P3",
       "script": "P3-Workflow.md",
-      "issues": []
+      "issues": [
+        "信息层级违规(该页禁止出现): 149,179,12,227"
+      ]
     }
   ],
   "note": "由 validate-ppt.py 生成：设计合同五项 / 侧写合规 / 无旧PPT冒充 / 主视觉 / 设计系统色板（正文字号≥14pt 需人工复核 HTML）"
