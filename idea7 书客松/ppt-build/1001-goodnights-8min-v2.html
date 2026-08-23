@@ -8,9 +8,10 @@
 <style>
   /* ============ 主题：深色学术底（复赛版本 2 设计系统 §1.1） ============ */
   :root{
-    --bg:#0D1117; --panel:#132A47; --panel-2:#0F1B2E; --cream:#F2EFE9;
-    --gold:#DDBA67; --blue:#7FB2FF; --teal:#6FD3C7; --coral:#F08C7E;
-    --soft:#A8B3C4; --dim:#7A8798; --line:#2A4A6E; --fog:#C2D1DA;
+    --bg:#07152B; --panel:#0B1D36; --panel-2:#0F1B2E; --cream:#E4D8C0;
+    --gold:#F3B56A; --blue:#5872A6; --teal:#236B7A; --coral:#D15F55;
+    --soft:#AEB9C7; --dim:#8796AA; --line:#1B3552; --fog:#C2D1DA;
+    --green:#70A99C; --yellow:#E9C85F; --quiet:#6E7F94;
     --sans:"Inter","PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -32,10 +33,10 @@
   .hd .data-block .d3{font-size:10px;color:var(--dim);font-style:italic;margin-top:2px}
 
   /* ---------- P1 封面 ---------- */
-  .slide.cover{padding:0;background:#0D0D18}
+  .slide.cover{padding:0;background:var(--bg)}
   .cover .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px}
   .cover .logo{position:absolute;top:34px;left:64px;width:50px;height:50px;object-fit:contain}
-  .cover .bridge{width:min(44vh,540px);height:min(44vh,540px);border-radius:18px;object-fit:cover;border:1px solid rgba(221,186,103,.35);box-shadow:0 28px 90px rgba(0,0,0,.6)}
+  .cover .bridge{width:min(44vh,540px);height:min(44vh,540px);border-radius:18px;object-fit:cover;border:1px solid rgba(221,186,103,.35);}
   .cover h1{font-size:58px;font-weight:900;margin-top:30px;letter-spacing:.02em;color:#fff}
   .cover .sub{color:var(--gold);font-size:22px;margin-top:12px;font-weight:600}
   .cover .core{color:rgba(255,255,255,.88);font-size:19px;margin-top:18px;max-width:32em;line-height:1.75}

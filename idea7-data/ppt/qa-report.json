@@ -1,0 +1,66 @@
+{
+  "schema": "ppt-qa-report-v1",
+  "at": "2026-08-23T07:13:21.892Z",
+  "trigger": "消息进入",
+  "consistent": false,
+  "total": 4,
+  "violations": [
+    {
+      "id": "P1",
+      "issues": [
+        "HTML 缺失"
+      ]
+    },
+    {
+      "id": "P2",
+      "issues": [
+        "HTML 缺失"
+      ]
+    },
+    {
+      "id": "P3",
+      "issues": [
+        "HTML 缺失"
+      ]
+    },
+    {
+      "id": "PP",
+      "issues": [
+        "侧写违规(作废表述): 西班牙",
+        "HTML 缺失"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "P1",
+      "script": "P1-封面.md",
+      "issues": [
+        "HTML 缺失"
+      ]
+    },
+    {
+      "id": "P2",
+      "script": "P2-聊天数据.md",
+      "issues": [
+        "HTML 缺失"
+      ]
+    },
+    {
+      "id": "P3",
+      "script": "P3-Workflow.md",
+      "issues": [
+        "HTML 缺失"
+      ]
+    },
+    {
+      "id": "PP",
+      "script": "PPT-DESIGN-SYSTEM.md",
+      "issues": [
+        "侧写违规(作废表述): 西班牙",
+        "HTML 缺失"
+      ]
+    }
+  ],
+  "note": "由 ppt-qa 插件生成：设计合同五项 / 侧写合规 / 无旧PPT冒充 / 主视觉 / 设计系统色板；正文字号≥14pt 需人工复核"
+}

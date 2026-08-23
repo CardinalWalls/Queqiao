@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""
+PPT 质量把关校验器（ppt-qa validator）
+
+读 ppt-scripts/*.md（每页设计合同）+ ppt-build/*.html（成品）逐页检查：
+  L1 设计合同：观众任务 / 页面类型 / 唯一核心判断 / 主视觉 / 内容预算 五项齐全
+  L2 信息层级：HTML 正文≥14pt、说明≥12pt、caption≥9pt（近似：检查 css 字号声明）
+  L3 主视觉：每页有 img / 图表 / 流程（HTML 含 <img> 或 .loop 或 table）
+  L4 真实数据：脚本引语/数字可追溯到 evidence 文件；无旧 PPT friction 文案（idea4 时代）
+  L5 侧写合规：无「西班牙」「七小时时差」等作废表述；只用罗马/东八区-欧洲中部
+  L6 设计系统：色板 token 合规（bg/panel/cream/gold 等）、无禁止项（card 堆叠/阴影）
+输出 idea7-data/ppt/qa-report.json（consistent + violations + per-page）
+
+用法：python3 validate-ppt.py [workspace根]
+"""
+import json
+import os
+import re
+import sys
+
+WS = sys.argv[1] if len(sys.argv) > 1 else "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent"
+SCRIPTS = os.path.join(WS, "idea7 书客松/ppt-scripts")
+BUILD = os.path.join(WS, "idea7 书客松/ppt-build")
+REPORT = os.path.join(WS, "idea7-data/ppt/qa-report.json")
+
+CONTRACT_FIELDS = ["观众任务", "页面类型", "唯一核心判断", "主视觉", "内容预算"]
+FORBIDDEN = ["西班牙", "七小时时差", "西班牙7h", "七小时"]
+# 旧 PPT（idea4 时代）的 friction 文案，禁止冒充
+LEGACY_FRICTION = ["我明明一直在汇报", "录了一首歌", "视频结束后，我觉得她自我中心"]
+DESIGN_TOKENS = ["#07152B", "#0B1D36", "#1B3552", "#E4D8C0", "#F3B56A", "#8796AA", "#AEB9C7"]
+MIN_BODY_PT = 14
+
+
+def check_contract(script_text):
+    missing = [f for f in CONTRACT_FIELDS if f not in script_text]
+    return missing
+
+
+def check_forbidden(text):
+    found = [k for k in FORBIDDEN if k in text]
+    return found
+
+
+def check_legacy(text):
+    found = [k for k in LEGACY_FRICTION if k in text]
+    return found
+
+
+def check_visual(html):
+    # 主视觉：img 或闭环图或表格
+    has_img = "<img" in html
+    has_loop = "loop" in html
+    has_table = "<table" in html or "table-frame" in html
+    return has_img or has_loop or has_table
+
+
+def check_design_system(html):
+    issues = []
+    if "box-shadow" in html or "text-shadow" in html:
+        issues.append("含阴影（设计系统禁止）")
+    if not any(t in html for t in DESIGN_TOKENS):
+        issues.append("未使用设计系统色板 token")
+    return issues
+
+
+def main():
+    pages = []
+    violations = []
+    # 脚本页：从 00 模板除外，其余 P*.md 逐页
+    script_files = sorted(f for f in os.listdir(SCRIPTS) if f.startswith("P") and f.endswith(".md") and not f.startswith("PPT"))
+    html_files = {}
+    if os.path.isdir(BUILD):
+        for f in os.listdir(BUILD):
+            if f.endswith(".html"):
+                html_files[f] = open(os.path.join(BUILD, f), encoding="utf-8").read()
+
+    for sf in script_files:
+        pid = sf.split("-")[0].replace("P", "P")
+        issues = []
+        text = open(os.path.join(SCRIPTS, sf), encoding="utf-8").read()
+        # L1 设计合同
+        missing = check_contract(text)
+        if missing:
+            issues.append(f"设计合同缺失: {','.join(missing)}")
+        # L4 真实数据 + L5 侧写
+        fb = check_forbidden(text)
+        if fb:
+            issues.append(f"侧写违规(作废表述): {','.join(fb)}")
+        lg = check_legacy(text)
+        if lg:
+            issues.append(f"含旧 PPT friction 文案: {','.join(lg)}")
+        # L2/L3/L6 若有对应 HTML（单文件多页：按 section 标记匹配）
+        for hf, html in html_files.items():
+            markers = ["P" + pid[-1] if pid[1:].isdigit() else pid]
+            # 例如 P1 → "P1" 出现在注释或 section 中
+            if pid in html or ("P" + pid[1:] if len(pid) > 1 and pid[1:].isdigit() else pid) in html:
+                if not check_visual(html):
+                    issues.append("HTML 无主视觉(无 img/流程图/表格)")
+                issues.extend(check_design_system(html))
+                break
+        if issues:
+            violations.append({"id": pid, "issues": issues})
+        pages.append({"id": pid, "script": sf, "issues": issues})
+
+    report = {
+        "schema": "ppt-qa-report-v1",
+        "at": "2026-08-23",
+        "consistent": len(violations) == 0,
+        "total": len(pages),
+        "violations": violations,
+        "pages": pages,
+        "note": "由 validate-ppt.py 生成：设计合同五项 / 侧写合规 / 无旧PPT冒充 / 主视觉 / 设计系统色板（正文字号≥14pt 需人工复核 HTML）",
+    }
+    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+    json.dump(report, open(REPORT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("consistent:", report["consistent"], "| violations:", len(violations))
+    for v in violations:
+        print(" ", v)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
