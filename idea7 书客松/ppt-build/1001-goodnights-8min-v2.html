@@ -46,47 +46,33 @@
   /* ---------- P2：25 小时表格 + FRICTION/ROOT/INSIGHT 三列 + 双词云 ---------- */
   .p2-title{font-size:30px;font-weight:800;color:var(--cream)}
   .p2-sub{font-size:15px;color:var(--soft);margin-top:8px}
-  .tbl-wrap{margin-top:16px}
-  .tbl25{width:100%;border-collapse:collapse;font-size:13px}
-  .tbl25 thead th{background:var(--panel);color:var(--cream);font-weight:700;font-size:12.5px;padding:10px 12px;text-align:left;border-bottom:2px solid var(--gold)}
-  .tbl25 tbody td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top;line-height:1.45}
+  .tbl-wrap{margin-top:12px}
+  .tbl25{width:100%;border-collapse:collapse;font-size:11.5px}
+  .tbl25 thead th{background:var(--panel);color:var(--cream);font-weight:700;font-size:11.5px;padding:8px 10px;text-align:left;border-bottom:2px solid var(--gold)}
+  .tbl25 tbody td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top;line-height:1.35}
   .tbl25 tbody tr:hover td{background:var(--panel-2)}
   .tbl25 tbody tr.f1 td{background:rgba(211,95,85,.12)}
   .tbl25 tbody tr.f2 td{background:rgba(243,181,106,.10)}
   .tbl25 td:first-child{color:var(--cream);font-weight:600;white-space:nowrap}
   .cap{font-size:10.5px;color:var(--quiet);margin-top:6px}
-  /* 三列 FRICTION / ROOT CAUSE / INSIGHT（还原原版式：三列共享基线，无框） */
-  .fris{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px}
-  .fri-col{border-left:1px solid var(--line);padding-left:18px}
-  .fri-col .fri-h{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.12em}
-  .fri-col .fri-q{font-size:15px;font-weight:700;color:var(--cream);line-height:1.45;margin-top:10px}
-  .fri-col .fri-root{font-size:12px;color:var(--soft);line-height:1.5;margin-top:10px}
-  .fri-col .fri-insight{font-size:16px;font-weight:800;color:var(--gold);line-height:1.4;margin-top:12px}
-  /* 底部：双词云对比（还原原 PPT） */
-  .wc-label{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.06em;margin-top:18px}
-  .wc-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
-  .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center}
-  .wc-box img{width:100%;height:76px;object-fit:contain}
-  .wc-cap{font-size:11px;color:#1F2A38;font-weight:700;letter-spacing:.1em;margin-top:6px}
+  /* 下方左右分栏：左 = 三列 FRICTION/ROOT/INSIGHT，右 = 双词云 */
+  .p2-lower{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:20px;align-items:start}
+  .fris{display:flex;flex-direction:column;gap:14px}
+  .fri-col{border-left:1px solid var(--line);padding-left:16px}
+  .fri-col .fri-h{font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.12em}
+  .fri-col .fri-q{font-size:14px;font-weight:700;color:var(--cream);line-height:1.4;margin-top:8px}
+  .fri-col .fri-root{font-size:11.5px;color:var(--soft);line-height:1.45;margin-top:8px}
+  .fri-col .fri-insight{font-size:15px;font-weight:800;color:var(--gold);line-height:1.4;margin-top:10px}
+  /* 右侧：双词云（保持原图比例，不拍扁） */
+  .wc-side{display:flex;flex-direction:column}
+  .wc-label{font-size:11.5px;font-weight:700;color:var(--dim);letter-spacing:.06em;margin-bottom:8px}
+  .wc-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+  .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+  .wc-box img{width:100%;height:auto;object-fit:contain;display:block}
+  .wc-cap{font-size:10.5px;color:#1F2A38;font-weight:700;letter-spacing:.08em;margin-top:6px}
   .src{margin-top:auto;padding-top:20px;font-size:11px;color:var(--dim)}
   .p2-title{font-size:30px;font-weight:800;color:var(--cream)}
   .p2-sub{font-size:15px;color:var(--soft);margin-top:8px}
-  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
-  .card.c-blue::before{background:var(--blue)} .card.c-teal::before{background:var(--teal)} .card.c-coral::before{background:var(--coral)}
-  .card .num{font-size:15px;font-weight:800;color:var(--cream);letter-spacing:.1em}
-  .card .num b{color:var(--gold);font-size:20px;margin-right:6px}
-  .card .fric{font-size:15px;font-weight:700;color:var(--cream);line-height:1.45;margin-top:14px}
-  .card .root{font-size:12px;color:var(--soft);line-height:1.5;margin-top:12px}
-  .card .insight{font-size:14px;font-weight:700;color:var(--gold);line-height:1.5;margin-top:14px}
-
-  /* 底部：双词云对比（还原原 PPT） */
-  .wc-label{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.06em;margin-top:26px}
-  .wc-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
-  .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center}
-  .wc-box img{width:100%;height:88px;object-fit:contain}
-  .wc-cap{font-size:11px;color:#1F2A38;font-weight:700;letter-spacing:.1em;margin-top:6px}
 
   /* ---------- P3 Workflow 闭环 ---------- */
   .p3-title{font-size:30px;font-weight:800}
@@ -160,41 +146,43 @@
       <div class="cap">表 1　25 小时关系流转（真实导出 08/13–08/14，chat-stats 统计口径）</div>
     </div>
 
-    <!-- 三列：FRICTION / ROOT CAUSE / INSIGHT -->
-    <div class="fris">
-      <div class="fri-col">
-        <div class="fri-h">FRICTION · 01</div>
-        <div class="fri-q">「我明明一直在汇报，你为什么还是觉得我没回应？」</div>
-        <div class="fri-root">状态被维护在一处，真正需要状态的互动却发生在另一处。</div>
-        <div class="fri-insight">对齐状态后，沟通才有意义。</div>
+    <!-- 下方左右分栏：左 = 三列 FRICTION/ROOT/INSIGHT，右 = 双词云 -->
+    <div class="p2-lower">
+      <div class="fris">
+        <div class="fri-col">
+          <div class="fri-h">FRICTION · 01</div>
+          <div class="fri-q">「我明明一直在汇报，你为什么还是觉得我没回应？」</div>
+          <div class="fri-root">状态被维护在一处，真正需要状态的互动却发生在另一处。</div>
+          <div class="fri-insight">对齐状态后，沟通才有意义。</div>
+        </div>
+        <div class="fri-col">
+          <div class="fri-h">FRICTION · 02</div>
+          <div class="fri-q">「我花一小时录了一首歌，为什么还是觉得没有被回应？」</div>
+          <div class="fri-root">信息交换完成，不意味着关系意义完成。</div>
+          <div class="fri-insight">体验需要反复对齐，形成资产。</div>
+        </div>
+        <div class="fri-col">
+          <div class="fri-h">FRICTION · 03</div>
+          <div class="fri-q">「视频结束后，我觉得她自我中心、不断否定我。」</div>
+          <div class="fri-root">最重要的判断，往往不是形成后立刻发送。</div>
+          <div class="fri-insight">解释需要单人各自工作。</div>
+        </div>
       </div>
-      <div class="fri-col">
-        <div class="fri-h">FRICTION · 02</div>
-        <div class="fri-q">「我花一小时录了一首歌，为什么还是觉得没有被回应？」</div>
-        <div class="fri-root">信息交换完成，不意味着关系意义完成。</div>
-        <div class="fri-insight">体验需要反复对齐，形成资产。</div>
-      </div>
-      <div class="fri-col">
-        <div class="fri-h">FRICTION · 03</div>
-        <div class="fri-q">「视频结束后，我觉得她自我中心、不断否定我。」</div>
-        <div class="fri-root">最重要的判断，往往不是形成后立刻发送。</div>
-        <div class="fri-insight">解释需要单人各自工作。</div>
+      <div class="wc-side">
+        <div class="wc-label">同一个人的两个空间：说出口的 vs 想清楚的</div>
+        <div class="wc-pair">
+          <div class="wc-box">
+            <img src="media/wordcloud-chat.png" alt="说出口的词云">
+            <div class="wc-cap">说出口的 · WHAT WE SAY</div>
+          </div>
+          <div class="wc-box">
+            <img src="media/wordcloud-diary.png" alt="想清楚的词云">
+            <div class="wc-cap">想清楚的 · WHAT WE WORK THROUGH</div>
+          </div>
+        </div>
+        <div class="cap">图 1　聊天记录与个人日记的词云对照</div>
       </div>
     </div>
-
-    <!-- 图 1：双词云对比 -->
-    <div class="wc-label">同一个人的两个空间：说出口的 vs 想清楚的</div>
-    <div class="wc-pair">
-      <div class="wc-box">
-        <img src="media/wordcloud-chat.png" alt="说出口的词云">
-        <div class="wc-cap">说出口的 · WHAT WE SAY</div>
-      </div>
-      <div class="wc-box">
-        <img src="media/wordcloud-diary.png" alt="想清楚的词云">
-        <div class="wc-cap">想清楚的 · WHAT WE WORK THROUGH</div>
-      </div>
-    </div>
-    <div class="cap">图 1　聊天记录与个人日记的词云对照</div>
     <div class="src">证据：evidence/chat-stats.md（149 天 / 179 次 / 101 天）+ evidence/chat-classify.md（沟通顺畅 / 争吵原因 / 金句真实实例）｜表格数据：真实导出 08/13–08/14</div>
   </section>
 
