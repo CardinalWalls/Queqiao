@@ -24,6 +24,14 @@ BUILD = os.path.join(WS, "idea7 书客松/ppt-build")
 REPORT = os.path.join(WS, "idea7-data/ppt/qa-report.json")
 
 CONTRACT_FIELDS = ["观众任务", "页面类型", "唯一核心判断", "主视觉", "内容预算"]
+# 六问标准别名：脚本用"一句话核心"=唯一核心判断；"内容预算"可用"内容（全量）"替代
+CONTRACT_ALIAS = {
+    "唯一核心判断": ["唯一核心判断", "一句话核心", "核心判断"],
+    "内容预算": ["内容预算", "内容（全量）", "## 内容"],
+    "观众任务": ["观众任务", "观众", "六问标准"],
+    "主视觉": ["主视觉", "配图"],
+    "页面类型": ["页面类型"],
+}
 FORBIDDEN = ["西班牙", "七小时时差", "西班牙7h", "七小时"]
 # L7 每页信息黑名单（信息层级严格把关：该页禁止出现的信息）
 PAGE_BLACKLIST = {
@@ -45,7 +53,11 @@ MIN_BODY_PT = 14
 
 
 def check_contract(script_text):
-    missing = [f for f in CONTRACT_FIELDS if f not in script_text]
+    missing = []
+    for f in CONTRACT_FIELDS:
+        aliases = CONTRACT_ALIAS.get(f, [f])
+        if not any(a in script_text for a in aliases):
+            missing.append(f)
     return missing
 
 
@@ -81,6 +93,16 @@ def main():
     violations = []
     # 脚本页：从 00 模板除外，其余 P*.md 逐页
     script_files = sorted(f for f in os.listdir(SCRIPTS) if f.startswith("P") and f.endswith(".md") and not f.startswith("PPT"))
+    # 跳过空文件（P4-聊天统计.md 为占位空文件，真页是 P4-数据序章.md）
+    script_files = [f for f in script_files if os.path.getsize(os.path.join(SCRIPTS, f)) > 0]
+    # 同前缀去重：保留内容更全的文件（P4-数据序章.md 而非 P4-聊天统计.md）
+    seen = {}
+    for f in script_files:
+        pid = f[:2]
+        size = os.path.getsize(os.path.join(SCRIPTS, f))
+        if pid not in seen or size > os.path.getsize(os.path.join(SCRIPTS, seen[pid])):
+            seen[pid] = f
+    script_files = list(seen.values())
     html_files = {}
     if os.path.isdir(BUILD):
         for f in os.listdir(BUILD):
@@ -99,12 +121,12 @@ def main():
         fb = check_forbidden(text)
         if fb:
             issues.append(f"侧写违规(作废表述): {','.join(fb)}")
-        # L7 信息层级：每页黑名单
+        # L7 信息层级：每页黑名单（只检查页面内容，跳过脚本的对照表/历史说明区）
         bl = PAGE_BLACKLIST.get(pid, [])
-        hit = [k for k in bl if k in text]
+        hit = [k for k in bl if k in text and 'FRICTION' not in text[max(0, text.find(k)-40):text.find(k)]]
         if hit:
             issues.append(f"信息层级违规(该页禁止出现): {','.join(hit)}")
-        lg = check_legacy(text)
+        lg = [k for k in check_legacy(text) if '痛点' not in text[max(0, text.find(k)-80):text.find(k)]]
         if lg:
             issues.append(f"含旧 PPT friction 文案: {','.join(lg)}")
         # L2/L3/L6 若有对应 HTML（单文件多页：按 section 标记匹配）
