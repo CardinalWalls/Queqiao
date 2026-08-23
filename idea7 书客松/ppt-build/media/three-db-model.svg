@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="PingFang SC, sans-serif">
+  <rect width="900" height="520" fill="#fafaf8"/>
+  <!-- 中间：真实模型 嘱咐单元 -->
+  <rect x="300" y="30" width="300" height="110" rx="10" fill="#002FA7"/>
+  <text x="450" y="62" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">嘱咐单元 comp-entrust（真实模型）</text>
+  <text x="450" y="88" fill="#cfe0ff" font-size="13" text-anchor="middle">我的解释：这是她对我的嘱托与期待</text>
+  <text x="450" y="108" fill="#cfe0ff" font-size="12" text-anchor="middle">状态：awaiting_response · 她在等待回应</text>
+  <text x="450" y="128" fill="#cfe0ff" font-size="12" text-anchor="middle">record：我解释 → 侧写转 truth → 她回应（未来）</text>
+
+  <!-- 三个库 -->
+  <rect x="35" y="290" width="255" height="180" rx="10" fill="#fff" stroke="#002FA7" stroke-width="2"/>
+  <rect x="35" y="290" width="255" height="36" rx="10" fill="#002FA7"/>
+  <text x="162" y="313" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Blob · 原始材料</text>
+  <text x="50" y="350" fill="#333" font-size="13">· 丽江嘱托原话</text>
+  <text x="62" y="372" fill="#888" font-size="12">runs/interview-v1/data.json</text>
+  <text x="50" y="398" fill="#333" font-size="13">· 我的现状清单</text>
+  <text x="62" y="420" fill="#888" font-size="12">runs/identity-and-now/data-case.json</text>
+  <text x="50" y="450" fill="#888" font-size="11">原样存，只读</text>
+
+  <rect x="322" y="290" width="255" height="180" rx="10" fill="#fff" stroke="#002FA7" stroke-width="2"/>
+  <rect x="322" y="290" width="255" height="36" rx="10" fill="#002FA7"/>
+  <text x="450" y="313" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Tabular · 解释数据</text>
+  <text x="337" y="350" fill="#333" font-size="13">· 我的解释：这是她的嘱托与期待</text>
+  <text x="337" y="376" fill="#888" font-size="12">source → interview-v1（truth）</text>
+  <text x="337" y="400" fill="#888" font-size="12">destination → P2 印象槽位</text>
+  <text x="337" y="424" fill="#888" font-size="12">state：confirmed · dataKind：truth</text>
+  <text x="337" y="452" fill="#888" font-size="11">侧写后 = 真相，书只用它</text>
+
+  <rect x="610" y="290" width="255" height="180" rx="10" fill="#fff" stroke="#002FA7" stroke-width="2"/>
+  <rect x="610" y="290" width="255" height="36" rx="10" fill="#002FA7"/>
+  <text x="737" y="313" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Graph · 实体关系</text>
+  <text x="625" y="350" fill="#333" font-size="13">· 节点：她 / 我</text>
+  <text x="625" y="374" fill="#333" font-size="13">· 节点：丽江事件 / 嘱托句</text>
+  <text x="625" y="398" fill="#333" font-size="13">· 节点：我的计划（履行）</text>
+  <text x="625" y="422" fill="#888" font-size="12">· 边：她 involves 嘱托句</text>
+  <text x="625" y="444" fill="#888" font-size="12">· 边：我的计划 responds-to 嘱托</text>
+  <text x="625" y="466" fill="#888" font-size="11">语义化 ID 连接</text>
+
+  <!-- 箭头 -->
+  <line x1="390" y1="140" x2="180" y2="285" stroke="#002FA7" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="450" y1="140" x2="450" y2="285" stroke="#002FA7" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="510" y1="140" x2="720" y2="285" stroke="#002FA7" stroke-width="2" marker-end="url(#a)"/>
+  <text x="215" y="215" fill="#002FA7" font-size="12">原始材料 →</text>
+  <text x="395" y="215" fill="#002FA7" font-size="12">我的解释 →</text>
+  <text x="650" y="215" fill="#002FA7" font-size="12">实体关系 →</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#002FA7"/></marker></defs>
+
+  <text x="450" y="505" fill="#333" font-size="14" text-anchor="middle">一个真实模型（嘱咐单元）→ 分放进三库：原话进 Blob、解释进 Tabular、关系进 Graph</text>
+</svg>

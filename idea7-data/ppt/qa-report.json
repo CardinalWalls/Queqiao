@@ -1,55 +1,172 @@
 {
   "schema": "ppt-qa-report-v3",
-  "at": "2026-08-23",
-  "consistent": true,
-  "total": 9,
-  "violations": [],
-  "pages": [
+  "at": "2026-08-23T08:39:58.750Z",
+  "trigger": "turn 结束",
+  "consistent": false,
+  "total": 10,
+  "violations": [
     {
-      "id": "P1",
-      "script": "P1-封面.md",
-      "issues": []
+      "id": "p1",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     },
     {
-      "id": "P2",
-      "script": "P2-聊天数据.md",
-      "issues": []
+      "id": "p2",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     },
     {
-      "id": "P3",
-      "script": "P3-Workflow.md",
-      "issues": []
+      "id": "p3",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     },
     {
-      "id": "P4",
-      "script": "P4-数据序章.md",
-      "issues": []
+      "id": "p4",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     },
     {
-      "id": "P5",
-      "script": "P5-访谈.md",
-      "issues": []
+      "id": "p5",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     },
     {
-      "id": "P6",
-      "script": "P6-关系模型与元件.md",
-      "issues": []
+      "id": "p6",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     },
     {
-      "id": "P7",
-      "script": "P7-侧写.md",
-      "issues": []
+      "id": "p7",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     },
     {
-      "id": "P8",
-      "script": "P8-闭环与EAZO.md",
-      "issues": []
+      "id": "p8",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     },
     {
-      "id": "P9",
-      "script": "P9-Remix.md",
-      "issues": []
+      "id": "p9",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p10",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
     }
   ],
-  "note": "由 validate-ppt.py 生成：设计合同五项 / 侧写合规 / 无旧PPT冒充 / 主视觉 / 设计系统色板（正文字号≥14pt 需人工复核 HTML）"
+  "pages": [
+    {
+      "id": "p1",
+      "title": "《一千零一个晚安》",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "25 小时：时差与误解的真实一天",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Workflow：两个人的解释，合起来才是这本书",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "数据序章：我要对齐的真实信息",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "访谈：唯一授权入口",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "关系模型与元件：书是 1001 页一夜一页",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "侧写：把隐私的话换一种说法",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p8",
+      "title": "闭环与 EAZO：访谈→模型→侧写→书页→她",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p9",
+      "title": "Remix：她改一个元件，书就更新",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    },
+    {
+      "id": "p10",
+      "title": "收尾：这本书是一个努力",
+      "state": "draft",
+      "issues": [
+        "HTML 含阴影(禁止)",
+        "HTML 未用设计系统色板"
+      ]
+    }
+  ],
+  "note": "由 ppt-qa v4 生成：六问字段/状态/侧写合规/无旧PPT冒充/设计系统/L7信息层级黑名单；HTML 只从文档渲染"
 }
