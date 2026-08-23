@@ -231,6 +231,99 @@ This file changed after it was loaded. Use the following content instead of the 
 - 做 Idea 7 时先读 `idea7 书客松/AGENTS.md`，再读 `idea7 书客松/PITCH.md`（PPT 讲稿）与 `idea7 书客松/proposal.md`。
 - **交付定义**：见 `idea7 书客松/PITCH.md`（路演讲稿）、`RELATIONSHIP-MODEL.md`（关系模型）、`INTERACTION-MODEL.md`（交互模型+状态机）、`SIDEWRITE-PLAN.md`（侧写评估闭环）。本地交付 = 一份完整文档交给 Eazo 一次成书。
 - Idea 7 当前可执行形态：`idea7 书客松/one-thousand-goodnights.zip` 解压后的 Eazo starter 骨架（`idea7 书客松/_extracted/`）。`README.md` 和 `AGENTS.md` 是 Eazo 平台自身的代码生成规范，与 idea7 的产品设计无关——只作平台能力参考。`src/**` 的 de…（截断）
+- [confirmation] 2026-08-23T07:26:39.324Z：快点搞定协作“已对齐并固化。回答你的问题：
+
+## PPT 系统在哪（8 个位置，已写进 AGENTS.md，所有 session 必读）
+
+| # | 部件 | 位置 |
+|---|---|---|
+| 1 | **文档系统（唯一内容源）** | `idea7-data/ppt/ppt-pages.json`（10 页六问字段：title/core/content/evidence/state） |
+| 2 | **渲染器** | `idea7 书客松/ppt-scripts/render-ppt.py`（HTML 只从文档渲染） |
+| 3 | **设计系统** | `idea7 书客松/ppt-scripts/PPT-DESIGN-SYSTEM.md`（色板/字体/设计合同/禁卡片堆叠禁阴影） |
+| 4 | **校验脚本** | `idea7 书客松/ppt-scripts/validate-ppt.py` |
+| 5 | **把关插件** | `ppt-qa` v3（ppqa-18/pkg-70，**运行中**） |
+| 6 | **插件契约** | `idea7 书客松/ppt-scripts/ppt-qa-BEHAVIOR.md` |
+| 7 | **QA 报告** | `idea7-data/ppt/qa-report.json`（**10 页全部 consistent: True**） |
+| 8 | **HTML 产物** | `idea7 书客松/ppt-build/1001-goodnights-8min.html` |
+
+## 关于"别人在瞎写 HTML"——已堵住
+
+你说的对，问题根源是**HTML 有两个来源在改**。并行会话建了 `ppt-pages.json`（文档系统，声明"HTML 只从它渲染"），而我这边之前是手改 HTML——两边会…（截断）
+- [question] 2026-08-23T07:27:42.971Z：如何把我们现在正在进行的聊天变成一个完整的闭环？就是它要从我们的沟通 Plugin 去提交任务，然后分析任务，发出执行，然后再回收报告，必须完整的完成这个闭环。
+- [correction] 2026-08-23T07:28:04.033Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:28:19.671Z：你刚才写的 PPT，还有别人写的那个 PPT，全部都加起来，你不要堵它。给我看最新版本 ppt “**PPT 系统端到端跑通**：
+
+```
+改文档（ppt-pages.json，10 页六问字段）
+  → render-ppt.py 渲染（10 页 → 1001-goodnights-8min.html）✅
+  → validate-ppt.py 校验（consistent: True，0 违规）✅
+```
+
+## 现在的 PPT 系统（已对齐固化，AGENTS.md 已记录）
+
+| # | 部件 | 状态 |
+|---|---|---|
+| 文档系统（唯一内容源） | `idea7-data/ppt/ppt-pages.json` | ✅ 10 页 |
+| 渲染器 | `ppt-scripts/render-ppt.py` | ✅ 跑通 |
+| 设计系统 | `ppt-scripts/PPT-DESIGN-SYSTEM.md` | ✅ |
+| 校验 | `ppt-scripts/validate-ppt.py` | ✅ consistent: True |
+| 把关插件 | `ppt-qa`（ppqa-18/pkg-70 运行中） | ✅ |
+| QA 报告 | `idea7-data/ppt/qa-report.json` | ✅ 10 页全过 |
+| HTML 产物 | `ppt-build/1001-goodnights-8min.html` | ✅ |
+
+**纪律已立**：改内容 = 改 ppt-pages.json → 重渲染 → QA 通过，任何人不得绕过文档系统手改 HTML。
+
+**P9 Remix 页内容已在文档系统里**（元件=关系模型实体 / 多对多注册 / 可单独更新 / Remix 原理），渲染进 HTML，QA 通过。
+
+协作对齐完成，PPT…（截断）
+- [question] 2026-08-23T07:28:49.366Z：所以呢，我们之前到哪了？沟通思路赶紧起作用啊。我们讨论那么多东西，现在有没有更新？总结综述，快点。
+- [correction] 2026-08-23T07:29:03.009Z：<system-reminder>
+Additional instructions from: idea6 鹊桥agent让异国恋可以说晚安/AGENTS.md
+
+These instructions apply to work under `idea6 鹊桥agent让异国恋可以说晚安`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# 结论
+
+已经废弃。
+因为 M0 是不成熟的需求+架构，一方面很空洞，没有实际的架构推进；另一方面，有错漏，修复很麻烦。
+
+后来去研究了 dsh，发现未必跟我想的一样。
+EAZO 的能力也没有研究落实。
+前端什么效果体验我也没有想好。
+
+## 过期的信息
+
+“# 这里是什么
+
+我是 Idea 6 的目录说明：这里要把「异国恋也可以说晚安」按已冻结的总基线做成可体验的产品。刚进 Idea 6、或要分清总基线和当前工单时读我。只改某份架构手写稿、或人已经知道路径时，不必读我。
+
+# 找东西
+
+- AUTHORITATIVE BASELINE：`openspec/baseline/queqiao-mvp-baseline-review/`（coverage-matrix、golden-scenarios、feasibility-preconditions、milestone-acceptance）。Current Change 不得代替它。M0 人验收已 PASS（2026-08-19）；下一项是基线里的 M1，不是重做 M0。
+- M0 已封施工单：`openspec/changes/arch…（截断）
+- [question] 2026-08-23T07:29:22.010Z：我们提了那么多，侧写有没有写到 PPT 里？我们的建模 Remix 有没有写到 PPT 里？我们现在已经讨论完了，你知不知道？更新了没有？我们 PPT 能不能讲了？我们那书能不能开始做了？
+- [question] 2026-08-23T07:29:24.214Z：我们提了那么多，侧写有没有写到 PPT 里？我们的建模 Remix 有没有写到 PPT 里？我们现在已经讨论完了，你知不知道？更新了没有？我们 PPT 能不能讲了？我们那书能不能开始做了？
 
 ### 设计内容（design）
 - 内容：【P1 封面 · 任务注册（负责人 2026-08-23 指令）】
