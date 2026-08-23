@@ -1,0 +1,193 @@
+{
+  "schema": "pitch-progress-v1",
+  "updatedAt": "2026-08-23T03:30:28.966Z",
+  "anchor": "idea7 书客松/evidence/00-原文大纲.md",
+  "note": "大纲与进度的机器可读存储，由沟通插件 pitch-comm 维护，跨 session 持久。原始数据与侧写数据分开存；只有侧写后数据可被使用。",
+  "layers": {
+    "L0_outline": "整个大纲是沟通闭环：负责人的每个要求→OWNER-FEEDBACK-LOG→映射应修层→改→校验",
+    "L1_item": "大纲每个细节是闭环：原始数据→侧写→使用的数据→解读→优化（skills）",
+    "L2_page": "每个书页是闭环：封面/我们/今晚/时间轴/话题，逐页数据+侧写+表现+审定"
+  },
+  "outlineSections": [
+    {
+      "id": "hook",
+      "label": "1 hook（异国恋如何说晚安）",
+      "status": "done",
+      "note": "问题本身即 hook；由 E3.1 数字支撑",
+      "artifact": ""
+    },
+    {
+      "id": "insights",
+      "label": "三个 insights（对齐/体验/解释）",
+      "status": "done",
+      "note": "来自聊天数据分析；本轮 E1 提供素材",
+      "artifact": "evidence/chat-classify.md"
+    },
+    {
+      "id": "workflow",
+      "label": "2 workflow（隐私数据-访谈-侧写-结构化-EAZO-分享-Remix）",
+      "status": "in_progress",
+      "note": "与 WORKFLOW.md 10 步映射；结构化=三库层",
+      "artifact": ""
+    },
+    {
+      "id": "e1",
+      "label": "证据1 微信导出/定位时间/三类分类",
+      "status": "pending_review",
+      "note": "已产出 chat-classify.md，待审定",
+      "artifact": "evidence/chat-classify.md"
+    },
+    {
+      "id": "e2",
+      "label": "证据2 值得分享/记忆的基本要素",
+      "status": "todo",
+      "note": "",
+      "artifact": ""
+    },
+    {
+      "id": "e3",
+      "label": "证据3 侧写去除隐私",
+      "status": "todo",
+      "note": "有 p2-impressions 样本；缺聊天素材版对照",
+      "artifact": "idea7-data/sidewrite/p2-impressions-v1.md"
+    },
+    {
+      "id": "e4",
+      "label": "证据4 结构化+表现力解读（作息→读者描述）",
+      "status": "todo",
+      "note": "",
+      "artifact": ""
+    },
+    {
+      "id": "e5",
+      "label": "证据5 app 制作/游戏化",
+      "status": "todo",
+      "note": "封面 gameplay 有雏形",
+      "artifact": ""
+    },
+    {
+      "id": "e6",
+      "label": "证据6 修改数据→再解释→新 app",
+      "status": "todo",
+      "note": "与 3.5 Remix 同源",
+      "artifact": ""
+    },
+    {
+      "id": "s31",
+      "label": "3.1 聊天记录：天数+晚安次数",
+      "status": "pending_review",
+      "note": "149天/179次晚安/101天；待审定口径",
+      "artifact": "evidence/chat-stats.md"
+    },
+    {
+      "id": "s32",
+      "label": "3.2 访谈：数据+方法+截图",
+      "status": "todo",
+      "note": "runs/ 有 6 轮；截图/整理未做",
+      "artifact": ""
+    },
+    {
+      "id": "s321",
+      "label": "3.2.1 关系模型：三库+Pydantic+交互案例",
+      "status": "in_progress",
+      "note": "三库已建；具体交互案例缺失",
+      "artifact": ""
+    },
+    {
+      "id": "s33",
+      "label": "3.3 侧写 skill：可入书数据量取决于侧写能力",
+      "status": "todo",
+      "note": "",
+      "artifact": ""
+    },
+    {
+      "id": "s34",
+      "label": "3.4 EAZO 字段清单",
+      "status": "todo",
+      "note": "page-slots/fields 已建；整理成文未做；Eazo=View 只渲染",
+      "artifact": ""
+    },
+    {
+      "id": "s341",
+      "label": "3.4.1 结构化翻译方法+必填兜底",
+      "status": "todo",
+      "note": "",
+      "artifact": ""
+    },
+    {
+      "id": "s342",
+      "label": "3.4.2 提示词：游戏+意大利语学习",
+      "status": "todo",
+      "note": "",
+      "artifact": ""
+    },
+    {
+      "id": "s35",
+      "label": "3.5 Remix：成功更改一个解释",
+      "status": "todo",
+      "note": "",
+      "artifact": ""
+    },
+    {
+      "id": "ppt",
+      "label": "P PPT 8min 设计（hook→insights→workflow→证据）",
+      "status": "todo",
+      "note": "PITCH.md 前三页已确认；结构按大纲重设计",
+      "artifact": "idea7 书客松/PITCH.md"
+    }
+  ],
+  "bookPages": [
+    {
+      "id": "cover",
+      "label": "封面",
+      "status": "done",
+      "note": "layout/process 报告 ok；待 final 审定"
+    },
+    {
+      "id": "we",
+      "label": "我们",
+      "status": "done",
+      "note": "含侧写对照 p2-impressions"
+    },
+    {
+      "id": "tonight",
+      "label": "今晚",
+      "status": "in_progress",
+      "note": "closed-loop 报告：tonight.timezone 占位符"
+    },
+    {
+      "id": "timeline",
+      "label": "时间轴",
+      "status": "todo",
+      "note": "periods 待从 pages-content 落地"
+    },
+    {
+      "id": "topics",
+      "label": "话题",
+      "status": "todo",
+      "note": "待访谈采集可分享话题"
+    }
+  ],
+  "communication": [
+    {
+      "at": "2026-08-22T20:40:00+08:00",
+      "phase": "init",
+      "message": "进度存储建立。机制定位：大纲+进度由沟通插件 pitch-comm 维护（非分散文档）；原始与侧写分开存；Eazo=View。"
+    },
+    {
+      "at": "2026-08-23T03:30:09.178Z",
+      "phase": "activate",
+      "message": "pitch-comm v5 插件激活：大纲与进度维护者在线——每次 Workflow/执行植入，跑 对齐→更新→评估→沟通"
+    },
+    {
+      "at": "2026-08-23T03:30:24.916Z",
+      "phase": "align",
+      "message": "对齐（任务设定前）：「pitch-trigger-test」——先对照大纲与当前进度，确认该任务对大纲哪一节/哪一页推进有什么帮助、用什么说法，再设定任务"
+    },
+    {
+      "at": "2026-08-23T03:30:28.966Z",
+      "phase": "evaluate",
+      "message": "评估（执行后）：「pitch-trigger-test」结束（completed）——下一步：更新工作成果到进度存储 → 对照大纲检查（产物存在/方法可复现/只含侧写后数据/状态合法/冲突）→ 生成下一轮沟通"
+    }
+  ]
+}
