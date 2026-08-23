@@ -1,25 +1,71 @@
 {
   "schema": "ppt-qa-report-v3",
-  "at": "2026-08-23",
+  "at": "2026-08-23T07:35:47.890Z",
+  "trigger": "turn 结束",
   "consistent": true,
-  "total": 3,
+  "total": 10,
   "violations": [],
   "pages": [
     {
-      "id": "P1",
-      "script": "P1-封面.md",
+      "id": "p1",
+      "title": "异国恋如何说晚安？",
+      "state": "draft",
       "issues": []
     },
     {
-      "id": "P2",
-      "script": "P2-聊天数据.md",
+      "id": "p2",
+      "title": "三个 insights",
+      "state": "draft",
       "issues": []
     },
     {
-      "id": "P3",
-      "script": "P3-Workflow.md",
+      "id": "p3",
+      "title": "Workflow",
+      "state": "draft",
+      "issues": []
+    },
+    {
+      "id": "p4",
+      "title": "聊天数据",
+      "state": "draft",
+      "issues": []
+    },
+    {
+      "id": "p5",
+      "title": "访谈：唯一授权入口",
+      "state": "draft",
+      "issues": []
+    },
+    {
+      "id": "p6",
+      "title": "关系模型与元件",
+      "state": "draft",
+      "issues": []
+    },
+    {
+      "id": "p7",
+      "title": "侧写：把隐私的话换一种说法",
+      "state": "draft",
+      "issues": []
+    },
+    {
+      "id": "p8",
+      "title": "闭环与 EAZO",
+      "state": "draft",
+      "issues": []
+    },
+    {
+      "id": "p9",
+      "title": "Remix：她改一个元件，书就更新",
+      "state": "draft",
+      "issues": []
+    },
+    {
+      "id": "p10",
+      "title": "收尾",
+      "state": "draft",
       "issues": []
     }
   ],
-  "note": "由 validate-ppt.py 生成：设计合同五项 / 侧写合规 / 无旧PPT冒充 / 主视觉 / 设计系统色板（正文字号≥14pt 需人工复核 HTML）"
+  "note": "由 ppt-qa v4 生成：六问字段/状态/侧写合规/无旧PPT冒充/设计系统/L7信息层级黑名单；HTML 只从文档渲染"
 }
