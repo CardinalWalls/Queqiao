@@ -141,10 +141,10 @@
       },
       "timeOffsetSource": "推算（时差6h夏令）+ SAMPLE-DATA 虚拟 calendar（我的周历）+ 留学生合理周历（她），2026-08-22",
       "impressions": [
-        "我们是不是怪胎，这样也能谈",
-        "不要输给自己"
+        "两个觉得自己是怪胎的人，在没人看得见的地方，把一段关系认真谈了下去。",
+        "分别的时候，她对我说：可以输给命运、输给任务，但不要输给自己。"
       ],
-      "impressionsSource": "访谈原话（blob interview-v1 + 负责人确认 2026-08-22 可展示）"
+      "impressionsSource": "侧写（SIDEWRITE-PLAN 五步 + 评估闭环，approved 2026-08-22）— 素材 blob interview-v1 §58/§97-98"
     },
     "tonight": {
       "goal": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",
