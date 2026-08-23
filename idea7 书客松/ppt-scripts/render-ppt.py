@@ -50,6 +50,14 @@ CSS = """
   .core{margin-top:20px;font-size:18px;color:var(--cream);line-height:1.7;max-width:30em}
   .core b{color:var(--gold)}
   .ev{margin-top:auto;padding-top:18px;font-size:11px;color:var(--dim)}
+  /* 证据页支持点（P4-P10） */
+  .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .pt{border-left:3px solid var(--gold);padding:14px 16px;background:var(--panel)}
+  .pt .pn{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.1em}
+  .pt .pd{font-size:15px;font-weight:700;color:var(--cream);line-height:1.45;margin-top:8px}
+  .core-body{margin-top:18px;font-size:16.5px;color:var(--soft);line-height:1.7;max-width:44em}
+  .vis-line{margin-top:14px;font-size:12.5px;color:var(--dim)}
+  .vis-line b{color:var(--gold)}
   /* 封面 */
   .cover{background:var(--bg)}
   .cover .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px}
@@ -204,6 +212,17 @@ def render_workflow(p, pid, total):
   </section>"""
 
 def render_generic(p, pid, total, idx):
+    d = p.get("detail", {})
+    pts = d.get("points", [])
+    if pts:
+        pts_html = '<div class="pts">' + "".join(
+            f'<div class="pt"><div class="pn">{i+1:02d}</div><div class="pd">{esc(x)}</div></div>'
+            for i, x in enumerate(pts[:3])
+        ) + '</div>'
+    else:
+        pts_html = ""
+    vis = d.get("visual", "")
+    vis_html = f'<div class="vis-line"><b>主视觉</b>：{esc(vis)}</div>' if vis else ""
     return f"""
   <!-- {esc(pid.upper())} {esc(p.get('title',''))} -->
   <section class="slide">
@@ -215,10 +234,11 @@ def render_generic(p, pid, total, idx):
     </div>
     <h2>{esc(p.get('title',''))}</h2>
     <div class="sub">{esc(p.get('core',''))}</div>
-    <div class="core">{esc(p.get('content',''))}</div>
+    <div class="core-body">{esc(p.get('content',''))}</div>
+    {vis_html}
+    {pts_html}
     <div class="ev">证据：{esc(p.get('evidence',''))}</div>
   </section>"""
-
 
 def main():
     data = json.load(open(PAGES, encoding="utf-8"))
