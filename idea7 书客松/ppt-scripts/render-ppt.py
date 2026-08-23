@@ -79,14 +79,17 @@ CSS = """
   .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:9px;padding:7px 9px;text-align:center}
   .wc-box img{width:100%;height:auto;object-fit:contain;display:block}
   .wc-cap{font-size:10px;color:#1F2A38;font-weight:700;letter-spacing:.07em;margin-top:5px}
-  /* P3 闭环 */
-  .loop{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:26px;flex-wrap:wrap}
-  .loop .node{border:1.5px solid var(--gold);background:var(--panel);border-radius:12px;padding:15px 18px;text-align:center;min-width:122px}
-  .loop .node .n{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.08em}
-  .loop .node .d{font-size:13.5px;font-weight:700;color:var(--cream);margin-top:5px}
-  .loop .node .p{font-size:9.5px;color:var(--soft);margin-top:7px;font-family:ui-monospace,monospace}
-  .loop .sep{color:var(--gold);font-weight:900;font-size:19px}
-  .loop .back{flex-basis:100%;text-align:center;color:var(--gold);font-size:12.5px;margin-top:8px;letter-spacing:.12em}
+  /* P3 闭环 · S14 Loop Diagram（guizang-ppt-skill 瑞士风）
+     左 4 步编号台阶 + 右 SVG 同心圆环 + 中央 LOOP */
+  .loop-wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:48px;margin-top:28px;align-items:center}
+  .loop-steps{display:flex;flex-direction:column;gap:14px}
+  .loop-step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 16px;background:var(--panel);border-left:3px solid var(--gold)}
+  .loop-step .num{font-size:22px;font-weight:200;color:var(--gold);letter-spacing:.04em;line-height:1}
+  .loop-step .d{font-size:14.5px;font-weight:700;color:var(--cream);line-height:1.35}
+  .loop-step .p{font-size:10.5px;color:var(--soft);margin-top:6px;font-family:ui-monospace,monospace;letter-spacing:.02em}
+  .loop-svg{width:100%;max-width:460px;justify-self:center}
+  .loop-core{margin-top:26px;font-size:19px;color:var(--cream);line-height:1.7;text-align:center}
+  .loop-core b{color:var(--gold)}
 """
 
 
@@ -163,15 +166,45 @@ def render_chat25(p, pid, total):
 
 def render_workflow(p, pid, total):
     d = p.get("detail", {})
-    nodes = "".join(
-        f'<div class="node"><div class="n">{esc(n.get("n",""))}</div>'
-        f'<div class="d">{esc(n.get("d",""))}</div>'
-        f'<div class="p">{esc(n.get("p",""))}</div></div><div class="sep">\u2192</div>'
-        for n in d.get("loop", [])
-    )
-    nodes = nodes[: -len('<div class="sep">\u2192</div>')] if nodes else ""
+    loop = d.get("loop", [])
+    # 左侧 4 步编号台阶（S14：顶对齐编号步骤）
+    steps = ""
+    for i, n in enumerate(loop, 1):
+        steps += (
+            f'<div class="loop-step"><div class="num">{i:02d}</div>'
+            f'<div><div class="d">{esc(n.get("d",""))}</div>'
+            f'<div class="p">{esc(n.get("p",""))}</div></div></div>'
+        )
+    # 右侧 SVG 同心圆环（S14：4 节点时钟序 + 中心 LOOP）
+    svg = f'''
+      <svg class="loop-svg" viewBox="0 0 460 460" aria-label="闭环示意图">
+        <defs>
+          <marker id="arrH" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#F3B56A"/>
+          </marker>
+        </defs>
+        <circle cx="230" cy="230" r="185" fill="none" stroke="rgba(243,181,106,.25)" stroke-width="1.2"/>
+        <path d="M 230 45 A 185 185 0 0 1 415 230" fill="none" stroke="#F3B56A" stroke-width="1.3" marker-end="url(#arrH)"/>
+        <path d="M 415 230 A 185 185 0 0 1 230 415" fill="none" stroke="#F3B56A" stroke-width="1.3" marker-end="url(#arrH)"/>
+        <path d="M 230 415 A 185 185 0 0 1 45 230" fill="none" stroke="#F3B56A" stroke-width="1.3" marker-end="url(#arrH)"/>
+        <path d="M 45 230 A 185 185 0 0 1 230 45" fill="none" stroke="#F3B56A" stroke-width="1.3" marker-end="url(#arrH)"/>
+        <g fill="#0B1D36" stroke="#F3B56A" stroke-width="1.5">
+          <rect x="196" y="11" width="68" height="68" rx="4"/>
+          <rect x="381" y="196" width="68" height="68" rx="4"/>
+          <rect x="196" y="381" width="68" height="68" rx="4"/>
+          <rect x="11" y="196" width="68" height="68" rx="4"/>
+        </g>
+        <g fill="#F3B56A" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">
+          <text x="230" y="52">01</text>
+          <text x="415" y="237">02</text>
+          <text x="230" y="422">03</text>
+          <text x="45" y="237">04</text>
+        </g>
+        <text x="230" y="210" text-anchor="middle" fill="#E4D8C0" font-family="Inter, sans-serif" font-size="40" font-weight="800" letter-spacing="4">LOOP</text>
+        <text x="230" y="250" text-anchor="middle" fill="#8796AA" font-family="Inter, sans-serif" font-size="13">每晚一次 · 一夜一夜</text>
+      </svg>'''
     return f"""
-  <!-- P3 Workflow -->
+  <!-- P3 Workflow · S14 Loop Diagram -->
   <section class="slide">
     <div class="hd">
       <img class="logo" src="media/logo.png" alt="logo">
@@ -181,8 +214,11 @@ def render_workflow(p, pid, total):
     </div>
     <h2>{esc(d.get('title', p.get('title','')))}</h2>
     <div class="sub">{esc(d.get('sub',''))}</div>
-    <div class="loop">{nodes}<div class="back">{esc(d.get('back',''))}</div></div>
-    <div class="core">{esc(d.get('core',''))}</div>
+    <div class="loop-wrap">
+      <div class="loop-steps">{steps}</div>
+      {svg}
+    </div>
+    <div class="loop-core">{esc(d.get('core',''))}</div>
     <div class="ev">证据：{esc(p.get('evidence',''))}</div>
   </section>"""
 

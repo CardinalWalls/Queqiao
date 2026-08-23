@@ -329,6 +329,370 @@ EAZO 的能力也没有研究落实。
 - [requirement] 2026-08-23T07:32:54.959Z：每一页 PPT 应该出现的信息，它是有严格的限制的，它是根据每一页 PPT 的目的进行严格筛选的，信息的层级是有严格的把门的。
 - [requirement] 2026-08-23T07:32:58.316Z：每一页 PPT 应该出现的信息，它是有严格的限制的，它是根据每一页 PPT 的目的进行严格筛选的，信息的层级是有严格的把门的。
 - [note] 2026-08-23T07:34:09.824Z：逐个把他们所有每一页 PPT，这个 6 页证据全都作为 6 个任务，再次走一轮。哎，就是我们刚才沟通了半天，全都没有落到 PPT 里，我就觉得浪费时间。
+- [question] 2026-08-23T07:36:33.859Z：我们这个路演思路的证据，这个 workflow 的这个证据是思路是很清晰的哈，它就，你可以把它整个梳理一遍。我思路非常清晰，非常好，让完整的一个清晰，现在只需要证据了。它的逻辑就是核心的那个 Workflow， 就是你就讲清楚每一步，在 Workflow 那页写清楚每一步都是什么，发生了什么，它大概是什么样子，然后拆到每页 PPT 里，就是这页背后的原理是什么，证据是什么，架构是什么。然后我们就去拿一页截图去进行画图，或者是去实际做样例截图出来。哦，我看你这个所谓的 6 页证据，那我觉得这个逻辑你还是没有盘清楚。哎，聊天数据那个作为一张 PPT，它的原理是什么？它为什么要出现这张 PPT？你都没有搞清楚，你没有找到地方。去使用 PPT 的这个 Plugin 去搞明白。
+- [note] 2026-08-23T07:37:23.223Z：直接把它变成 Workflow，并行把所有的 PPT 全部都整理了，我们现在没时间了，直接给我反馈。
+- [note] 2026-08-23T07:37:25.752Z：直接把它变成 Workflow，并行把所有的 PPT 全部都整理了，我们现在没时间了，直接给我反馈。
+- [note] 2026-08-23T07:37:41.821Z：每一页 PPT 都是一个闭环，直接 6 个并行。
+- [note] 2026-08-23T07:37:42.900Z：每一页 PPT 都是一个闭环，直接 6 个并行。
+- [note] 2026-08-23T07:38:01.141Z：现在第三页这个 PPT，这个 Workflow 太丑了，用上你的 Skill 进行重新排版。
+- [requirement] 2026-08-23T07:38:26.463Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p1 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p1 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p1
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.570Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p2 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p2 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p2
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.601Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p3 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p3 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p3
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.617Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p4 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p4 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p4
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.648Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p5 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p5 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p5
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.788Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p6 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p6 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p6
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.804Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p7 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p7 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p7
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.822Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p8 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p8 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p8
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.845Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p9 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p9 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p9
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [requirement] 2026-08-23T07:38:26.866Z：你是《1001 个晚安》路演 PPT 的页面整理 Agent。任务：整理第 p10 页的最终内容。
+
+步骤：
+1. 读 idea7-data/ppt/ppt-pages.json，找到 id=p10 的页，取出它现有的 title/core/content/full/diagram/evidence/workflowStep（如有）。
+2. 读 idea7 书客松/evidence/ppt-content-inventory.md（本次讨论的全部细节盘点，29 条）——该页相关的细节都要用上。
+3. 产出该页完整最终内容（JSON）：
+   - id：p10
+   - title：页标题（人话）
+   - core：一句话核心（大白话，听众只能记住这一句）
+   - full：完整内容（不压缩，写全；全部来自文件，绝不编造）
+   - diagram：这一页配什么图（描述清楚：闭环图/对齐动线图/多对多图/侧写对照图/日历图/样例截图等；优先真实样例截图建议）
+   - principle：这一页的原理——它对应核心 Workflow（隐私数据→访谈→结构化→侧写→EAZO→分享→Remix）的哪一步、为什么这一页存在
+   - evidence：这一页锚定的真实证据（文件/数据，从文件里取）
+   - workflowStep：它对应 Workflow 的第几步（如"1 隐私数据""2 访谈"）
+4. 不编造：所有内容必须来自上述两个文件。
+5. 返回 JSON。
+- [correction] 2026-08-23T07:38:31.909Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:38:31.990Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:38:32.257Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:38:32.434Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:38:32.542Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:38:33.220Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:38:37.070Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:38:37.880Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T07:38:38.941Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
 
 ### 设计内容（design）
 - 内容：【P1 封面 · 任务注册（负责人 2026-08-23 指令）】
