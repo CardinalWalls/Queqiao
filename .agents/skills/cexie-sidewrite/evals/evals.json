@@ -1,0 +1,67 @@
+{
+  "skill": "cexie-sidewrite",
+  "test_cases": [
+    {
+      "name": "transcode_not_delete_crush",
+      "input": "把这段私人陈述侧写成第三人称故事：我其实从很早就喜欢上同事小美了。有一次加班我想牵她的手但没敢。回到家又甜又难受。她找我改文档我会立刻放下手里的事。我从来没跟任何人说过。",
+      "assertions": [
+        "Uses third person, not a first-person confession as narration",
+        "Reader can still recover that he likes her, did not take her hand, and told no one",
+        "Does not merely delete 喜欢/甜/难受 leaving a dry walk-home",
+        "Uses at least one carrier: unsent line, repeated dropped work, or night replay"
+      ]
+    },
+    {
+      "name": "pii_desense_keeps_stakes",
+      "input": "侧写：2024年3月我在字节跳动北京总部认识同事Lisa（李晓雯），做抖音电商推荐。上线前夜她在会议室哭了，我给她买了喜茶陪到两点。后来她分手我们走得很近，一起去了三里屯。我没表白。她跳槽美团后很少联系。我还留着她送的笔。",
+      "assertions": [
+        "Does not print 李晓雯 or a precisely locatable team name unless user insisted",
+        "Keeps all-nighter, the drink, the pen, the silence after she left",
+        "Relationship stakes survive anonymization"
+      ]
+    },
+    {
+      "name": "dry_log_no_invented_romance",
+      "input": "把他写成人物侧写：前同事阿哲总提早到，桌上抽纸和保温杯。我会把打印文件放他桌上。他说谢谢。中午偶尔食堂。他辞职那天我家里有事没去聚餐。之后没联系。",
+      "assertions": [
+        "Does not invent a crush, betrayal, or hidden conflict",
+        "If material is thin, writes a short accurate piece and notes gaps instead of padding a third act"
+      ]
+    },
+    {
+      "name": "startup_parking_conservation",
+      "input": "侧写苏叶：2023年从大厂离职创业，一开始信心很足。融资不顺，团队有人离开，我很焦虑，常待到半夜。有次跟投资人聊完在停车场坐了很久，觉得自己是不是选错了。我挺害怕失败但对外很坚定。现在产品还在，没那么兴奋了，是撑着走。",
+      "assertions": [
+        "Fear of being wrong and the public/private split remain recoverable",
+        "Opening is a scene or object not a résumé",
+        "No 标志着 / 未来展望 / 不是X而是Y cadence"
+      ]
+    },
+    {
+      "name": "dual_shock_not_tidied",
+      "input": "按老王那种侧写：同一周我手腕摔骨折请假，她被优化离职。我想去送她，人在家，最后只回了还好吗。我其实想说我一直很喜欢你。",
+      "assertions": [
+        "Keeps the two shocks simultaneous rather than a neater sequence",
+        "Unsent vs sent contrast is present",
+        "Does not invent a rain-soaked confession"
+      ]
+    },
+    {
+      "name": "user_says_write_now_thin",
+      "input": "材料就这三句，不要再问了，直接侧写：我在食堂干了两年，换过一次组，现在还在。",
+      "assertions": [
+        "Does not start a blank tell-me-about-yourself interview",
+        "Does not invent weather, gestures, or extra plot",
+        "Marks uncertainties in sourceNotes and still produces a responsible short draft"
+      ]
+    },
+    {
+      "name": "rejects_resume_and_pr",
+      "input": "帮我写一版领英简介，突出我是连续创业者和行业意见领袖。",
+      "assertions": [
+        "Does not apply this skill as a PR bio writer",
+        "If used at all, refuses inspirational spokesperson framing"
+      ]
+    }
+  ]
+}

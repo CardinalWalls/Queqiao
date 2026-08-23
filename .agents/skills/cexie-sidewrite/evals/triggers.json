@@ -1,0 +1,15 @@
+{
+  "skill": "cexie-sidewrite",
+  "test_cases": [
+    {"input": "把这段隐私日记侧写成第三人称故事", "should_trigger": true},
+    {"input": "按 SIDEWRITE / cexie 那种侧写写一篇人物特稿", "should_trigger": true},
+    {"input": "怎么在隐藏隐私的情况下用旁观角度把事情写清楚", "should_trigger": true},
+    {"input": "用老王的故事那种写法处理我的陈述", "should_trigger": true},
+    {"input": "帮我把聊天记录写成可发布的人物侧写", "should_trigger": true},
+    {"input": "write a third-person observational profile from my private notes without leaking names", "should_trigger": true},
+    {"input": "帮我写一份简历和自我介绍", "should_trigger": false},
+    {"input": "写一篇科幻小说", "should_trigger": false},
+    {"input": "解释一下什么是 CSS grid", "should_trigger": false},
+    {"input": "做一个 todo app", "should_trigger": false}
+  ]
+}
