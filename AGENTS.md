@@ -1,27 +1,45 @@
 # 这里是什么
 
-这个项目已经结束黑客松阶段。当前活动线是 `idea6 鹊桥agent让异国恋可以说晚安/`：把「异国恋也可以说晚安」落成可执行的候选实现 H0。`idea5 鹊桥协议/` 停在探索，不再当主线。
+这个项目已经结束黑客松阶段。当前活动线是 `idea7 书客松/`：为舒克松（书客松）准备路演交付——**《1001 个晚安》**，一本用 Eazo 以"写 APP"方式做的可发布互动书。`idea6 鹊桥agent让异国恋可以说晚安/`、`idea5 鹊桥协议/`、`idea1–4` 都停在历史备选，不再当主线。
 
 # 找东西
 
-- 做 Idea 6 时先读 `idea6 鹊桥agent让异国恋可以说晚安/AGENTS.md`。
-- AUTHORITATIVE BASELINE：`idea6 鹊桥agent让异国恋可以说晚安/openspec/baseline/queqiao-mvp-baseline-review/`。M0 人验收已 PASS（2026-08-19）；施工单封在 `idea6 鹊桥agent让异国恋可以说晚安/openspec/changes/archive/2026-08-20-construct-m0-from-zero/`。Current Change 不得代替 Baseline。规范输入不是旧 Proposal。旧 `ship-m0-first-thing-agent` 不再当主工单。下一项是基线 M1。
-- 只有追溯协议探索时才读 `idea5 鹊桥协议/`。Idea 1–4 都不是当前方案。
+- 做 Idea 7 时先读 `idea7 书客松/AGENTS.md`，再读 `idea7 书客松/PITCH.md`（PPT 讲稿）与 `idea7 书客松/proposal.md`。
+- **交付定义**：见 `idea7 书客松/PITCH.md`（路演讲稿）、`RELATIONSHIP-MODEL.md`（关系模型）、`INTERACTION-MODEL.md`（交互模型+状态机）、`SIDEWRITE-PLAN.md`（侧写评估闭环）。本地交付 = 一份完整文档交给 Eazo 一次成书。
+- Idea 7 当前可执行形态：`idea7 书客松/one-thousand-goodnights.zip` 解压后的 Eazo starter 骨架（`idea7 书客松/_extracted/`）。`README.md` 和 `AGENTS.md` 是 Eazo 平台自身的代码生成规范，与 idea7 的产品设计无关——只作平台能力参考。`src/**` 的 demo 代码信息层级没理清，不当最终形态。
+- Idea 7 的设计输入目前只有 `idea7 书客松/proposal.md`（18 行草稿）+ 项目负责人口头校正（2026-08-22，权威）。正式 plan 已整理为 PITCH / RELATIONSHIP-MODEL / INTERACTION-MODEL / SIDEWRITE-PLAN。
+- 只有追溯基线/验收时才读 `idea6 鹊桥agent让异国恋可以说晚安/`（活动线收尾于 M0 PASS 2026-08-19，M1 待定）。
+- 只有追溯协议探索时才读 `idea5 鹊桥协议/`。
+- Idea 1–4 都不是当前方案。
 - 比赛期 OpenSpec 在仓库根 `openspec/changes/archive/`，不能当产品规格。
-- 旧实验 change 已归档在 `idea6 鹊桥agent让异国恋可以说晚安/openspec/changes/archive/2026-08-19-gate-architecture-v01-experiments/`。其 E1/E2 PASS 整份作废，不得当架构证据。
 
 # 能跑的东西
 
-- Idea 6 的 OpenSpec：在 `idea6 鹊桥agent让异国恋可以说晚安/` 下跑 `openspec list --json`。
-- 仓库根 `openspec/` 是比赛归档仓（被 gitignore），不要在那里开新 change。
-- Idea 6 产品：在 `idea6 鹊桥agent让异国恋可以说晚安/` 下 `pnpm bootstrap` / `pnpm start`，打开 `http://127.0.0.1:8787/`。旧 overlay 的 `/health` 不是产品。旧 Python harness 不是被测系统。
+- Idea 7 的 Eazo starter：在 `idea7 书客松/_extracted/` 下 `bun install && bun dev`，跑在 `http://localhost:3000`。注意：跑通不等于 idea7 的产品形态被认可，demo 代码待重写。
+- Idea 6 的 OpenSpec：在 `idea6 鹊桥agent让异国恋可以说晚安/` 下跑 `openspec list --json`（仅追溯）。
+- Idea 6 产品：`idea6 鹊桥agent让异国恋可以说晚安/` 下 `pnpm bootstrap` / `pnpm start`，打开 `http://127.0.0.1:8787/`（仅追溯）。
+
+# 路演证据机制（2026-08-23 确立，跨 session 持久）
+
+- **大纲与进度由沟通插件 pitch-comm 维护**，不是分散文档：源码 `idea7 书客松/plugins/pitch-comm.cordis.js`（当前运行版 v5），行为契约 `plugins/pitch-comm-BEHAVIOR.md`，进度存储 `idea7-data/pitch/progress.json` + `communication.md`。
+- **每个 session 启动时必须重注册 pitch-comm**（动态插件随 session 消失；源码与契约持久）：按 `pitch-comm-BEHAVIOR.md` 把 `pitch-comm.cordis.js` 的函数体通过 cordis_define 注册并 cordis_run 激活。
+- **原始数据与侧写数据分开存**；书页/PPT 只允许侧写后数据（"罗马"是侧写化名，"西班牙 7h"作废不认）；Eazo 只是 View，只渲染。
+- 证据机器校验：`python3 "idea7 书客松/evidence/scripts/validate-evidence.py"` → `idea7-data/pitch/evidence-report.json`（与 dsc-1 报告同模式）。
 
 # 硬规矩
 
-- 不继续实现、修补或扩写 Idea 1–4；它们只保留为可追溯历史。（出处：用户 2026-08-16 裁定「之前的都要停下来」）
-- 当前主线是 Idea 6 的 H0；Idea 5 不再当活动线。（出处：用户 2026-08-18 裁定「现在的主要任务在 idea6」）
-- 总基线负责不再失忆；当前施工 change 不得代替 Baseline。（出处：用户 2026-08-19 纠正 propose 把开工基线误当成 M0 工单）
-- 架构验证必须先写下候选实现 H 和真实 SUT；缺 H、或用替身程序冒充 SUT，不得开跑、不得记 PASS。（出处：用户 2026-08-18 本会话）
-- 旧 A1/A2（实验稿里的 E1/E2）PASS 整体无效，不是「把测试脚本修一修」就能复活。（出处：用户 2026-08-18 本会话）
-- DeepSeek Harness 源码只读，不在本仓库复制或修改。（出处：用户 2026-08-16；Idea 6 设计沿用）
-- 常驻说明保持短小，只记录已确认边界。（出处：用户 2026-08-16 裁定「不要写太多」）
+- 当前主线是 Idea 7（书客松准备）；Idea 1–6 都停在历史备选。（出处：用户 2026-08-22 裁定「idea7就是主线」）
+- Idea 7 的 zip 是 Eazo 平台官方 starter 骨架，不是 idea7 的产品设计；产品设计以 `proposal.md` 为唯一输入。
+- Idea 7 解压产物中的 demo 代码信息层级没理清，不当最终形态；正式 plan 落地之前不基于 demo 做产品决策。
+- 不继续实现、修补或扩写 Idea 1–6；它们只保留为可追溯历史。
+- 常驻说明保持短小，只记录已确认边界。
+
+# 文件操作纪律（全局，2026-08-22 确立）
+
+1. **禁止 `rm`、禁止硬删除**。任何要移除的内容必须**软删除 / 归档**：移到 `archive/` 或 `_eazo-pastes/` 等归档区，或标记为 `deprecated` / `archived`，保留原文可追溯。绝不直接删除文件或内容。
+2. **禁止直接 rewrite（覆盖写）**。修改现有文件时：
+   - 优先 `edit`（局部替换，保留其余内容）；
+   - 必须整文件替换时，先归档旧版本（备份到 `archive/` 或保留 git 历史），再写新版本；
+   - 绝不无备份地覆盖一个已存在文件。
+3. **所有东西都在 Git 管理之下**。工作空间内的文档、数据、配置、产物，一律纳入 Git；每次变更可追溯（`git status` / `git diff` / `git log`）。不在 Git 之外散落无法追溯的文件。
+4. 违规操作（rm / 硬删 / 无备份 rewrite）即使"看起来更快"，也一律禁止——可追溯性优先于速度。
