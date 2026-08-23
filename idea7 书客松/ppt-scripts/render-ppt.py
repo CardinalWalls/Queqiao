@@ -79,17 +79,22 @@ CSS = """
   .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:9px;padding:7px 9px;text-align:center}
   .wc-box img{width:100%;height:auto;object-fit:contain;display:block}
   .wc-cap{font-size:10px;color:#1F2A38;font-weight:700;letter-spacing:.07em;margin-top:5px}
-  /* P3 Workflow · 两行管线（上4步+下3步）+ 回写闭环；字号达标：步骤15/含义13.5/产物11 */
-  .wf-rows{display:flex;flex-direction:column;gap:14px;margin-top:24px}
-  .wf-row{display:grid;gap:12px;align-items:stretch}
-  .wf-row.r4{grid-template-columns:repeat(4,1fr)}
-  .wf-row.r3{grid-template-columns:repeat(3,1fr)}
-  .wf-step{background:var(--panel);border-left:3px solid var(--gold);padding:16px 18px;display:flex;flex-direction:column}
-  .wf-step .n{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:.06em}
-  .wf-step .d{font-size:13.5px;font-weight:700;color:var(--cream);line-height:1.4;margin-top:10px}
-  .wf-step .p{font-size:11px;color:var(--soft);margin-top:10px;font-family:ui-monospace,monospace;line-height:1.5}
-  .wf-sep{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold);font-size:16px;font-weight:900;letter-spacing:.3em}
-  .wf-back{margin-top:16px;text-align:center;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.06em}
+  /* P3 Workflow · S11 Horizontal Timeline（guizang-ppt-skill）
+     一根 hairline 横线 + 7 个均布节点（mono 编号 + 名称 + 描述，上下交替） */
+  .tl-h{position:relative;margin-top:56px;padding:0 12px}
+  .tl-h::before{content:"";position:absolute;top:0;left:3%;right:3%;height:1px;
+    background:repeating-linear-gradient(to right,var(--gold) 0 4px,transparent 4px 8px);opacity:.4}
+  .tl-row{position:relative;width:100%;display:grid;grid-template-columns:repeat(7,1fr);align-items:start;padding-top:0}
+  .tl-node{position:relative;display:flex;justify-content:center}
+  .tl-node .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);position:absolute;top:0;transform:translateY(-50%);z-index:1}
+  .tl-node .label{position:absolute;left:50%;transform:translateX(-50%);width:12.5vw;text-align:center;display:flex;flex-direction:column;gap:6px}
+  .tl-node.up .label{bottom:calc(0px + 26px)}
+  .tl-node.down .label{top:26px}
+  .tl-node .yr{font-family:ui-monospace,monospace;font-size:14px;letter-spacing:.05em;color:var(--gold);font-weight:600}
+  .tl-node .name{font-size:15px;font-weight:700;color:var(--cream);line-height:1.25}
+  .tl-node .desc{font-size:12px;color:var(--soft);line-height:1.45}
+  .tl-node .prod{font-size:10.5px;color:var(--dim);font-family:ui-monospace,monospace;margin-top:2px}
+  .wf-back{margin-top:150px;text-align:center;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.06em}
   .wf-core{margin-top:12px;font-size:19px;color:var(--cream);line-height:1.7;text-align:center}
   .wf-core b{color:var(--gold)}
 """
@@ -169,19 +174,18 @@ def render_chat25(p, pid, total):
 def render_workflow(p, pid, total):
     d = p.get("detail", {})
     steps = d.get("steps", d.get("loop", []))
-    def cell(s, i):
-        return (
-            f'<div class="wf-step"><div class="n">{i:02d} · {esc(s.get("n",""))}</div>'
-            f'<div class="d">{esc(s.get("d",""))}</div>'
-            f'<div class="p">{esc(s.get("p",""))}</div></div>'
+    nodes = ""
+    for i, s in enumerate(steps):
+        updown = "up" if i % 2 == 0 else "down"
+        nodes += (
+            f'<div class="tl-node {updown}"><span class="dot"></span>'
+            f'<div class="label"><span class="yr">{i+1:02d}</span>'
+            f'<span class="name">{esc(s.get("n",""))}</span>'
+            f'<span class="desc">{esc(s.get("d",""))}</span>'
+            f'<span class="prod">{esc(s.get("p",""))}</span></div></div>'
         )
-    # 两行：上 4 步（隐私→访谈→结构化→侧写），下 3 步（EAZO→分享→Remix）
-    row1 = steps[:4]
-    row2 = steps[4:]
-    r1 = "".join(cell(s, i + 1) for i, s in enumerate(row1))
-    r2 = "".join(cell(s, i + 5) for i, s in enumerate(row2))
     return f"""
-  <!-- P3 Workflow · 两行管线 + 回写闭环 -->
+  <!-- P3 Workflow · S11 Horizontal Timeline -->
   <section class="slide">
     <div class="hd">
       <img class="logo" src="media/logo.png" alt="logo">
@@ -191,10 +195,8 @@ def render_workflow(p, pid, total):
     </div>
     <h2>{esc(d.get('title', p.get('title','')))}</h2>
     <div class="sub">{esc(d.get('sub',''))}</div>
-    <div class="wf-rows">
-      <div class="wf-row r4">{r1}</div>
-      <div class="wf-sep">\u2193</div>
-      <div class="wf-row r3">{r2}</div>
+    <div class="tl-h">
+      <div class="tl-row">{nodes}</div>
     </div>
     <div class="wf-back">{esc(d.get('back',''))}</div>
     <div class="wf-core">{esc(d.get('core',''))}</div>

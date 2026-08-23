@@ -61,17 +61,22 @@
   .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:9px;padding:7px 9px;text-align:center}
   .wc-box img{width:100%;height:auto;object-fit:contain;display:block}
   .wc-cap{font-size:10px;color:#1F2A38;font-weight:700;letter-spacing:.07em;margin-top:5px}
-  /* P3 Workflow · 两行管线（上4步+下3步）+ 回写闭环；字号达标：步骤15/含义13.5/产物11 */
-  .wf-rows{display:flex;flex-direction:column;gap:14px;margin-top:24px}
-  .wf-row{display:grid;gap:12px;align-items:stretch}
-  .wf-row.r4{grid-template-columns:repeat(4,1fr)}
-  .wf-row.r3{grid-template-columns:repeat(3,1fr)}
-  .wf-step{background:var(--panel);border-left:3px solid var(--gold);padding:16px 18px;display:flex;flex-direction:column}
-  .wf-step .n{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:.06em}
-  .wf-step .d{font-size:13.5px;font-weight:700;color:var(--cream);line-height:1.4;margin-top:10px}
-  .wf-step .p{font-size:11px;color:var(--soft);margin-top:10px;font-family:ui-monospace,monospace;line-height:1.5}
-  .wf-sep{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold);font-size:16px;font-weight:900;letter-spacing:.3em}
-  .wf-back{margin-top:16px;text-align:center;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.06em}
+  /* P3 Workflow · S11 Horizontal Timeline（guizang-ppt-skill）
+     一根 hairline 横线 + 7 个均布节点（mono 编号 + 名称 + 描述，上下交替） */
+  .tl-h{position:relative;margin-top:56px;padding:0 12px}
+  .tl-h::before{content:"";position:absolute;top:0;left:3%;right:3%;height:1px;
+    background:repeating-linear-gradient(to right,var(--gold) 0 4px,transparent 4px 8px);opacity:.4}
+  .tl-row{position:relative;width:100%;display:grid;grid-template-columns:repeat(7,1fr);align-items:start;padding-top:0}
+  .tl-node{position:relative;display:flex;justify-content:center}
+  .tl-node .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);position:absolute;top:0;transform:translateY(-50%);z-index:1}
+  .tl-node .label{position:absolute;left:50%;transform:translateX(-50%);width:12.5vw;text-align:center;display:flex;flex-direction:column;gap:6px}
+  .tl-node.up .label{bottom:calc(0px + 26px)}
+  .tl-node.down .label{top:26px}
+  .tl-node .yr{font-family:ui-monospace,monospace;font-size:14px;letter-spacing:.05em;color:var(--gold);font-weight:600}
+  .tl-node .name{font-size:15px;font-weight:700;color:var(--cream);line-height:1.25}
+  .tl-node .desc{font-size:12px;color:var(--soft);line-height:1.45}
+  .tl-node .prod{font-size:10.5px;color:var(--dim);font-family:ui-monospace,monospace;margin-top:2px}
+  .wf-back{margin-top:150px;text-align:center;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.06em}
   .wf-core{margin-top:12px;font-size:19px;color:var(--cream);line-height:1.7;text-align:center}
   .wf-core b{color:var(--gold)}
 </style>
@@ -119,7 +124,7 @@
     <div class="ev">证据：chat-classify.md + 25小时流转表</div>
   </section>
 
-  <!-- P3 Workflow · 两行管线 + 回写闭环 -->
+  <!-- P3 Workflow · S11 Horizontal Timeline -->
   <section class="slide">
     <div class="hd">
       <img class="logo" src="media/logo.png" alt="logo">
@@ -129,10 +134,8 @@
     </div>
     <h2>从隐私数据，到两个人的书</h2>
     <div class="sub">每一步都有真实产物；她 Remix 回来，书继续长</div>
-    <div class="wf-rows">
-      <div class="wf-row r4"><div class="wf-step"><div class="n">01 · 隐私数据</div><div class="d">原始聊天 / 访谈原话</div><div class="p">真实但不能直接给人看 → blob/</div></div><div class="wf-step"><div class="n">02 · 访谈</div><div class="d">唯一授权入口 · 八原则采集我的印象</div><div class="p">runs/（data-case + 原话落盘）</div></div><div class="wf-step"><div class="n">03 · 结构化</div><div class="d">L1 原始素材 → 结构化字段（三库）</div><div class="p">db/tabular（id/value/source/dest/level/state）</div></div><div class="wf-step"><div class="n">04 · 侧写</div><div class="d">L2 字段 → 读者语言（五步+评估）</div><div class="p">sidewrite/（书文字唯一合法来源）</div></div></div>
-      <div class="wf-sep">↓</div>
-      <div class="wf-row r3"><div class="wf-step"><div class="n">05 · 放进 EAZO</div><div class="d">L3 字段 → 页面槽位（View 渲染）</div><div class="p">preview/（Eazo 不拥有数据）</div></div><div class="wf-step"><div class="n">06 · 分享 APP</div><div class="d">书发给她</div><div class="p">published → sent_to_her</div></div><div class="wf-step"><div class="n">07 · Remix</div><div class="d">她回应 / 改元件</div><div class="p">her_remixed → 回写模型 → 书继续长</div></div></div>
+    <div class="tl-h">
+      <div class="tl-row"><div class="tl-node up"><span class="dot"></span><div class="label"><span class="yr">01</span><span class="name">隐私数据</span><span class="desc">原始聊天 / 访谈原话</span><span class="prod">真实但不能直接给人看 → blob/</span></div></div><div class="tl-node down"><span class="dot"></span><div class="label"><span class="yr">02</span><span class="name">访谈</span><span class="desc">唯一授权入口 · 八原则采集我的印象</span><span class="prod">runs/（data-case + 原话落盘）</span></div></div><div class="tl-node up"><span class="dot"></span><div class="label"><span class="yr">03</span><span class="name">结构化</span><span class="desc">L1 原始素材 → 结构化字段（三库）</span><span class="prod">db/tabular（id/value/source/dest/level/state）</span></div></div><div class="tl-node down"><span class="dot"></span><div class="label"><span class="yr">04</span><span class="name">侧写</span><span class="desc">L2 字段 → 读者语言（五步+评估）</span><span class="prod">sidewrite/（书文字唯一合法来源）</span></div></div><div class="tl-node up"><span class="dot"></span><div class="label"><span class="yr">05</span><span class="name">放进 EAZO</span><span class="desc">L3 字段 → 页面槽位（View 渲染）</span><span class="prod">preview/（Eazo 不拥有数据）</span></div></div><div class="tl-node down"><span class="dot"></span><div class="label"><span class="yr">06</span><span class="name">分享 APP</span><span class="desc">书发给她</span><span class="prod">published → sent_to_her</span></div></div><div class="tl-node up"><span class="dot"></span><div class="label"><span class="yr">07</span><span class="name">Remix</span><span class="desc">她回应 / 改元件</span><span class="prod">her_remixed → 回写模型 → 书继续长</span></div></div></div>
     </div>
     <div class="wf-back">两个人的解释合流成资产 ↺ 书继续长，每晚一次，一夜一夜</div>
     <div class="wf-core">隐私数据不能直接给人看；两个人的解释合流成资产——这就是这本书。</div>
