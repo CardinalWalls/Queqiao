@@ -1,0 +1,30 @@
+{
+  "schema": "component-entity-v1",
+  "note": "多对多注册：书层元件 ↔ 关系模型实体。一个元件引用多个实体（每句/每块一个，可单独更新）；一个实体可被多个元件引用。",
+  "mappings": [
+    {
+      "id": "m1",
+      "component": "comp-we-impressions",
+      "component_label": "我们页·三句话印象（书层元件）",
+      "entity": "int-freak",
+      "entity_label": "怪胎句（关系模型·解释实体）",
+      "role": "句1"
+    },
+    {
+      "id": "m2",
+      "component": "comp-we-impressions",
+      "component_label": "我们页·三句话印象",
+      "entity": "int-entrust-words",
+      "entity_label": "嘱托句（关系模型·承诺/解释实体）",
+      "role": "句2"
+    },
+    {
+      "id": "m3",
+      "component": "comp-we-impressions",
+      "component_label": "我们页·三句话印象",
+      "entity": "int-third",
+      "entity_label": "第三句（待访谈采集）",
+      "role": "句3"
+    }
+  ]
+}
