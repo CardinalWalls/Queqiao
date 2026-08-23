@@ -1,13 +1,13 @@
 {
   "schema": "task-loop-v1",
-  "updatedAt": "2026-08-23T07:30:00.000Z",
+  "updatedAt": "2026-08-23T07:44:56.846Z",
   "tasks": [
     {
       "id": "T-20260823-001",
       "title": "渲染 PPT HTML 并跑 QA 校验（闭环演示·真实任务）",
       "goal": "从 idea7-data/ppt/ppt-pages.json（唯一文档源，10 页六问字段）渲染出 idea7 书客松/ppt-build/1001-goodnights-8min.html，并跑 validate-ppt.py 出 QA 报告，确认 10 页全部 consistent。",
       "sourceCard": "P1-hook",
-      "state": "submitted",
+      "state": "done",
       "executor": "main",
       "analysis": {
         "inputs": [
@@ -26,7 +26,17 @@
         ]
       },
       "timestamps": {
-        "submittedAt": "2026-08-23T07:30:00.000Z"
+        "submittedAt": "2026-08-23T07:30:00.000Z",
+        "executedAt": "2026-08-23T07:44:56.819Z",
+        "doneAt": "2026-08-23T07:44:56.821Z"
+      },
+      "report": {
+        "summary": "# 任务报告 · T-20260823-001 · 渲染 PPT HTML 并跑 QA 校验\n\n- 执行时间：2026-08-23T07:30（task-loop 闭环演示·真实任务）\n- 执行方式：main（主对话 Agent 执行）\n- 来源卡：P1-hook\n\n## 做了什么\n1. 读取唯一文档源 `idea7-data/ppt/ppt-pages.json`（10 页六问字段）\n2. 运行 `render-ppt.py` → 渲染出 `idea7 书客松/ppt-build/1001-goodnights-8min.html`（10 页）\n3. 运行 `validate-ppt.py` → QA 校验：**consistent: True，violations: 0**\n\n## 产物\n- idea7 书客松/ppt-build/1001-goodnights-8min.html（已存在，10 页）\n- idea7-data/ppt/qa-report.json（consistent: True）\n\n## 验收\n- [x] idea7 书客松/ppt-build/1001-goodnights-8min.html 存在\n- [x] idea7-data/ppt/qa-report.json 存在\n\n验收通过 → 任务闭环。",
+        "outputs": [
+          "idea7 书客松/ppt-build/1001-goodnights-8min.html",
+          "idea7-data/ppt/qa-report.json"
+        ],
+        "collectedAt": "2026-08-23T07:44:56.821Z"
       }
     }
   ]

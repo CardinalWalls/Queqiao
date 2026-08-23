@@ -79,16 +79,18 @@ CSS = """
   .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:9px;padding:7px 9px;text-align:center}
   .wc-box img{width:100%;height:auto;object-fit:contain;display:block}
   .wc-cap{font-size:10px;color:#1F2A38;font-weight:700;letter-spacing:.07em;margin-top:5px}
-  /* P3 Workflow · 七步管线 + 回写闭环（依据大纲 workflow 原文） */
-  .wf-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:26px;align-items:stretch}
-  .wf-step{background:var(--panel);border-top:3px solid var(--gold);padding:14px 12px;display:flex;flex-direction:column}
-  .wf-step .n{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.08em}
-  .wf-step .d{font-size:13px;font-weight:700;color:var(--cream);line-height:1.35;margin-top:8px}
-  .wf-step .p{font-size:9.5px;color:var(--soft);margin-top:8px;font-family:ui-monospace,monospace;line-height:1.4}
-  .wf-step .doc{font-size:8.5px;color:var(--dim);margin-top:auto;padding-top:6px;font-style:italic}
-  .wf-arrow{text-align:center;color:var(--gold);font-size:18px;margin-top:6px;letter-spacing:.4em}
-  .wf-back{margin-top:18px;text-align:center;color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.06em}
-  .wf-core{margin-top:14px;font-size:18px;color:var(--cream);line-height:1.7;text-align:center}
+  /* P3 Workflow · 两行管线（上4步+下3步）+ 回写闭环；字号达标：步骤15/含义13.5/产物11 */
+  .wf-rows{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+  .wf-row{display:grid;gap:12px;align-items:stretch}
+  .wf-row.r4{grid-template-columns:repeat(4,1fr)}
+  .wf-row.r3{grid-template-columns:repeat(3,1fr)}
+  .wf-step{background:var(--panel);border-left:3px solid var(--gold);padding:16px 18px;display:flex;flex-direction:column}
+  .wf-step .n{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:.06em}
+  .wf-step .d{font-size:13.5px;font-weight:700;color:var(--cream);line-height:1.4;margin-top:10px}
+  .wf-step .p{font-size:11px;color:var(--soft);margin-top:10px;font-family:ui-monospace,monospace;line-height:1.5}
+  .wf-sep{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold);font-size:16px;font-weight:900;letter-spacing:.3em}
+  .wf-back{margin-top:16px;text-align:center;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.06em}
+  .wf-core{margin-top:12px;font-size:19px;color:var(--cream);line-height:1.7;text-align:center}
   .wf-core b{color:var(--gold)}
 """
 
@@ -167,18 +169,19 @@ def render_chat25(p, pid, total):
 def render_workflow(p, pid, total):
     d = p.get("detail", {})
     steps = d.get("steps", d.get("loop", []))
-    # 七步管线
-    cells = ""
-    for i, s in enumerate(steps, 1):
-        cells += (
+    def cell(s, i):
+        return (
             f'<div class="wf-step"><div class="n">{i:02d} · {esc(s.get("n",""))}</div>'
             f'<div class="d">{esc(s.get("d",""))}</div>'
-            f'<div class="p">{esc(s.get("p",""))}</div>'
-            f'<div class="doc">{esc(s.get("doc",""))}</div></div>'
+            f'<div class="p">{esc(s.get("p",""))}</div></div>'
         )
-    arrows = '<div class="wf-arrow">→ → → → → →</div>'
+    # 两行：上 4 步（隐私→访谈→结构化→侧写），下 3 步（EAZO→分享→Remix）
+    row1 = steps[:4]
+    row2 = steps[4:]
+    r1 = "".join(cell(s, i + 1) for i, s in enumerate(row1))
+    r2 = "".join(cell(s, i + 5) for i, s in enumerate(row2))
     return f"""
-  <!-- P3 Workflow · 七步管线 + 回写闭环 -->
+  <!-- P3 Workflow · 两行管线 + 回写闭环 -->
   <section class="slide">
     <div class="hd">
       <img class="logo" src="media/logo.png" alt="logo">
@@ -188,8 +191,11 @@ def render_workflow(p, pid, total):
     </div>
     <h2>{esc(d.get('title', p.get('title','')))}</h2>
     <div class="sub">{esc(d.get('sub',''))}</div>
-    <div class="wf-grid">{cells}</div>
-    {arrows}
+    <div class="wf-rows">
+      <div class="wf-row r4">{r1}</div>
+      <div class="wf-sep">\u2193</div>
+      <div class="wf-row r3">{r2}</div>
+    </div>
     <div class="wf-back">{esc(d.get('back',''))}</div>
     <div class="wf-core">{esc(d.get('core',''))}</div>
     <div class="ev">证据：{esc(p.get('evidence',''))}</div>

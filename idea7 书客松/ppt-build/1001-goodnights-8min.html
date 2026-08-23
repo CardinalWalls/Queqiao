@@ -61,16 +61,18 @@
   .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:9px;padding:7px 9px;text-align:center}
   .wc-box img{width:100%;height:auto;object-fit:contain;display:block}
   .wc-cap{font-size:10px;color:#1F2A38;font-weight:700;letter-spacing:.07em;margin-top:5px}
-  /* P3 Workflow · 七步管线 + 回写闭环（依据大纲 workflow 原文） */
-  .wf-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:26px;align-items:stretch}
-  .wf-step{background:var(--panel);border-top:3px solid var(--gold);padding:14px 12px;display:flex;flex-direction:column}
-  .wf-step .n{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.08em}
-  .wf-step .d{font-size:13px;font-weight:700;color:var(--cream);line-height:1.35;margin-top:8px}
-  .wf-step .p{font-size:9.5px;color:var(--soft);margin-top:8px;font-family:ui-monospace,monospace;line-height:1.4}
-  .wf-step .doc{font-size:8.5px;color:var(--dim);margin-top:auto;padding-top:6px;font-style:italic}
-  .wf-arrow{text-align:center;color:var(--gold);font-size:18px;margin-top:6px;letter-spacing:.4em}
-  .wf-back{margin-top:18px;text-align:center;color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.06em}
-  .wf-core{margin-top:14px;font-size:18px;color:var(--cream);line-height:1.7;text-align:center}
+  /* P3 Workflow · 两行管线（上4步+下3步）+ 回写闭环；字号达标：步骤15/含义13.5/产物11 */
+  .wf-rows{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+  .wf-row{display:grid;gap:12px;align-items:stretch}
+  .wf-row.r4{grid-template-columns:repeat(4,1fr)}
+  .wf-row.r3{grid-template-columns:repeat(3,1fr)}
+  .wf-step{background:var(--panel);border-left:3px solid var(--gold);padding:16px 18px;display:flex;flex-direction:column}
+  .wf-step .n{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:.06em}
+  .wf-step .d{font-size:13.5px;font-weight:700;color:var(--cream);line-height:1.4;margin-top:10px}
+  .wf-step .p{font-size:11px;color:var(--soft);margin-top:10px;font-family:ui-monospace,monospace;line-height:1.5}
+  .wf-sep{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold);font-size:16px;font-weight:900;letter-spacing:.3em}
+  .wf-back{margin-top:16px;text-align:center;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.06em}
+  .wf-core{margin-top:12px;font-size:19px;color:var(--cream);line-height:1.7;text-align:center}
   .wf-core b{color:var(--gold)}
 </style>
 </head>
@@ -117,7 +119,7 @@
     <div class="ev">证据：chat-classify.md + 25小时流转表</div>
   </section>
 
-  <!-- P3 Workflow · 七步管线 + 回写闭环 -->
+  <!-- P3 Workflow · 两行管线 + 回写闭环 -->
   <section class="slide">
     <div class="hd">
       <img class="logo" src="media/logo.png" alt="logo">
@@ -127,8 +129,11 @@
     </div>
     <h2>从隐私数据，到两个人的书</h2>
     <div class="sub">每一步都有真实产物；她 Remix 回来，书继续长</div>
-    <div class="wf-grid"><div class="wf-step"><div class="n">01 · 隐私数据</div><div class="d">原始聊天 / 访谈原话</div><div class="p">真实但不能直接给人看 → blob/</div><div class="doc">大纲 workflow 起点：隐私数据</div></div><div class="wf-step"><div class="n">02 · 访谈</div><div class="d">唯一授权入口 · 八原则采集我的印象</div><div class="p">runs/（data-case + 原话落盘）</div><div class="doc">interview-package.md</div></div><div class="wf-step"><div class="n">03 · 结构化</div><div class="d">L1 原始素材 → 结构化字段（三库）</div><div class="p">db/tabular（id/value/source/dest/level/state）</div><div class="doc">structuring-method.md L1</div></div><div class="wf-step"><div class="n">04 · 侧写</div><div class="d">L2 字段 → 读者语言（五步+评估）</div><div class="p">sidewrite/（书文字唯一合法来源）</div><div class="doc">structuring-method.md L2 / sidewrite-demo</div></div><div class="wf-step"><div class="n">05 · 放进 EAZO</div><div class="d">L3 字段 → 页面槽位（View 渲染）</div><div class="p">preview/（Eazo 不拥有数据）</div><div class="doc">eazo-fields.md / structuring-method L3</div></div><div class="wf-step"><div class="n">06 · 分享 APP</div><div class="d">书发给她</div><div class="p">published → sent_to_her</div><div class="doc">INTERACTION-MODEL 状态机</div></div><div class="wf-step"><div class="n">07 · Remix</div><div class="d">她回应 / 改元件</div><div class="p">her_remixed → 回写模型 → 书继续长</div><div class="doc">remix-success.md / INTERACTION-MODEL</div></div></div>
-    <div class="wf-arrow">→ → → → → →</div>
+    <div class="wf-rows">
+      <div class="wf-row r4"><div class="wf-step"><div class="n">01 · 隐私数据</div><div class="d">原始聊天 / 访谈原话</div><div class="p">真实但不能直接给人看 → blob/</div></div><div class="wf-step"><div class="n">02 · 访谈</div><div class="d">唯一授权入口 · 八原则采集我的印象</div><div class="p">runs/（data-case + 原话落盘）</div></div><div class="wf-step"><div class="n">03 · 结构化</div><div class="d">L1 原始素材 → 结构化字段（三库）</div><div class="p">db/tabular（id/value/source/dest/level/state）</div></div><div class="wf-step"><div class="n">04 · 侧写</div><div class="d">L2 字段 → 读者语言（五步+评估）</div><div class="p">sidewrite/（书文字唯一合法来源）</div></div></div>
+      <div class="wf-sep">↓</div>
+      <div class="wf-row r3"><div class="wf-step"><div class="n">05 · 放进 EAZO</div><div class="d">L3 字段 → 页面槽位（View 渲染）</div><div class="p">preview/（Eazo 不拥有数据）</div></div><div class="wf-step"><div class="n">06 · 分享 APP</div><div class="d">书发给她</div><div class="p">published → sent_to_her</div></div><div class="wf-step"><div class="n">07 · Remix</div><div class="d">她回应 / 改元件</div><div class="p">her_remixed → 回写模型 → 书继续长</div></div></div>
+    </div>
     <div class="wf-back">两个人的解释合流成资产 ↺ 书继续长，每晚一次，一夜一夜</div>
     <div class="wf-core">隐私数据不能直接给人看；两个人的解释合流成资产——这就是这本书。</div>
     <div class="ev">证据：06-整体计划.md + WORKFLOW.md §2</div>
