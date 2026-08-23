@@ -1,28 +1,35 @@
 {
-  "schema": "unit-v1",
+  "schema": "unit-v2",
   "unit": {
     "id": "unit-entrust",
-    "type": "承诺型",
-    "facts": [
-      "blob:interview-farewell（丽江嘱托原话）",
-      "blob:identity-and-now（我的现状清单）"
-    ],
-    "interpretations": [
-      "int-entrust-words",
-      "int-lijiang-memory",
-      "int-fulfillment"
-    ],
-    "view": [
-      "we.impressions（P2 嘱托句）",
-      "timeline.periods（丽江回忆）",
-      "tonight.interaction（我的履行+她的位）"
-    ],
-    "herSide": "tonight.interaction（她的那一面空着）"
-  },
-  "sourceInterviews": [
-    "runs/interview-v1/（丽江嘱托、分别回忆）",
-    "runs/identity-and-now/（我的现状）",
-    "runs/idea7-interview-1787408204400/（今晚行动、嘱托校正）"
-  ],
-  "note": "本单元内容全部来自访谈落盘（sourceInterviews），不是建模编的"
+    "name": "嘱托",
+    "interviewState": "confirmed",
+    "bookState": "sidewritten",
+    "flow": [
+      {
+        "step": 1,
+        "stage": "访谈落盘",
+        "artifact": "runs/interview-v1/data.json（嘱托原话 §97-98）",
+        "state": "confirmed"
+      },
+      {
+        "step": 2,
+        "stage": "结构化",
+        "artifact": "tabular/interpretations.json → int-entrust-words",
+        "state": "confirmed"
+      },
+      {
+        "step": 3,
+        "stage": "侧写",
+        "artifact": "sidewrite/p2-impressions-v1.md（嘱托句侧写）",
+        "state": "sidewritten"
+      },
+      {
+        "step": 4,
+        "stage": "书页 View",
+        "artifact": "page-slots we.impressions（P2）",
+        "state": "approved"
+      }
+    ]
+  }
 }
