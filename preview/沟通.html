@@ -3,108 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>沟通 · 当前讨论</title>
+<title>沟通 · 迭代成果与原文对应</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{--paper:#fafaf8;--ink:#0a0a0a;--grey:#737373;--line:#e0e0e0;--accent:#002FA7;--accent-bright:#5B7BFF;}
+  :root{--paper:#fafaf8;--ink:#0a0a0a;--grey:#737373;--line:#e0e0e0;--accent:#002FA7;}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--paper);color:var(--ink);font-family:"Inter","PingFang SC","Noto Sans SC",sans-serif;line-height:1.7}
-  .wrap{max-width:760px;margin:0 auto;padding:56px 32px 120px}
+  .wrap{max-width:780px;margin:0 auto;padding:56px 32px 120px}
   .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
-  h1{font-size:34px;font-weight:900;margin-bottom:10px}
-  .sub{font-size:15px;color:var(--grey);margin-bottom:40px}
-  section{margin-bottom:44px}
-  h2{font-size:17px;font-weight:800;margin-bottom:14px;padding-top:18px;border-top:1px solid var(--line)}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:14px}
-  .card .t{font-size:12px;color:var(--grey);letter-spacing:.06em;margin-bottom:8px}
-  .q{font-size:17px;font-style:italic;border-left:4px solid var(--accent);padding-left:16px;margin:12px 0}
-  .quote{background:#f2f2f0;border-radius:8px;padding:12px 16px;font-size:15px;margin:8px 0}
-  .judge{background:#eef2ff;border:1px solid #c9d4ff;border-radius:12px;padding:20px 24px;margin-top:14px}
-  .judge .t{color:var(--accent);font-weight:800}
-  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
-  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  h1{font-size:30px;font-weight:900;margin-bottom:10px}
+  .sub{font-size:15px;color:var(--grey);margin-bottom:36px}
+  h2{font-size:17px;font-weight:800;margin:32px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
   th{background:#f5f5f3}
-  .log{font-size:13px;color:#444;font-family:ui-monospace,monospace}
-  .log div{padding:6px 0;border-bottom:1px solid #f0f0ee}
-  .pending{display:inline-block;background:#fff3cd;color:#8a6d00;font-size:12px;padding:2px 10px;border-radius:999px;margin-left:8px}
+  .src{font-size:12px;color:var(--grey)}
+  .wrong{color:#b00020}
+  .right{color:#006400}
+  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="kicker">沟通 · 现在讨论什么</div>
-  <h1>讨论 #1：hook 页到底讲什么<span class="pending">讨论中</span></h1>
-  <div class="sub">今天路演 · 8 分钟 · 第一页是入口。以下内容全部来自真实聊天数据。</div>
+  <div class="kicker">沟通 · 先说清楚之前做了什么</div>
+  <h1>迭代成果 = 大纲证据的产出物（每一条对应你的原文）</h1>
+  <div class="sub">你问"之前做的那么多迭代是干嘛的"——答案是：它们都在做大纲 §3「证据」要的东西。对照如下，全部可打开验证。</div>
 
-  <section>
-    <h2>① 你现在在看什么（站在你的角度）</h2>
-    <div class="card">
-      <div class="t">你的处境</div>
-      今天要讲路演。你打开 P1，看到三个数字：149 天 / 179 次 / 101 天。
-      你的第一反应是——<b>"179 怎么比 149 天还多？这个分析是真的吗？"</b>
-      这个怀疑是对的：数字没有解释清楚，就不能让人信服，更不能进 PPT。
-    </div>
-  </section>
+  <h2>① 你的原文（00-原文大纲.md）要求了什么</h2>
+  <div class="box">
+    <b>P1 hook = 问题本身</b>：「异国恋如何说晚安？」——没有数字，没有故事，就是问题。
+    <br><b>聊天统计（§3.1）属于证据区</b>，不在第一页。
+    <div class="src">结论：我之前把聊天数字放上 P1 是错的，已改回问题本身。</div>
+  </div>
 
-  <section>
-    <h2>② 我要沟通什么（真相先于数字）</h2>
-    <div class="card">
-      <div class="t">核心</div>
-      <b>hook 不该报数字——数字是证据，不是故事。</b>真实的故事是：
-      <div class="q">异国恋的晚安，从来不是一句，是一来一回。</div>
-      她那边深夜，你这边是白天；一句"晚安"要在两个人之间来回，才落得了地。
-      179 条晚安不是"说得很多"，而是 <b>101 天里 64 天都是一来一回</b>。
-    </div>
-  </section>
+  <h2>② 每一次迭代 = 大纲证据的产出物</h2>
+  <table>
+    <tr><th>你的原文（证据要求）</th><th>迭代产出</th><th>文件</th></tr>
+    <tr><td>§3.1 聊天记录：多少天 / 多少次晚安</td><td>149 天有聊天 · 101 天说过晚安 · 179 条"晚安"（含分布表）</td><td class="src">evidence/chat-stats.md + scripts/chat-stats.py</td></tr>
+    <tr><td>证据1 导出 / 定位时间 / 三类分类</td><td>沟通顺畅 / 争吵原因 / 高质量金句，带时间戳</td><td class="src">evidence/chat-classify.md + scripts/chat-classify.py</td></tr>
+    <tr><td>§3.2 访谈：梳理数据和方法 + 截图</td><td>runs/ 6 轮 + 八原则 + 落盘机制 + 对话截图</td><td class="src">evidence/interview-package.md</td></tr>
+    <tr><td>§3.2.1 三库 + 交互模型（具体案例仍不明）</td><td>三库一致（Pydantic 校验通过）+ 看电影双版本案例</td><td class="src">evidence/interaction-case.md + idea7-data/db/</td></tr>
+    <tr><td>§3.3 侧写：能放多少取决于侧写能力</td><td>侧写五步对照 + 能力论证</td><td class="src">evidence/sidewrite-demo.md + sidewrite-capacity.md</td></tr>
+    <tr><td>§3.4 EAZO 字段</td><td>23 槽位清单（Eazo=View）</td><td class="src">evidence/eazo-fields.md</td></tr>
+    <tr><td>§3.4.1 结构化翻译 + 必填兜底</td><td>三层翻译 + 五级兜底</td><td class="src">evidence/structuring-method.md</td></tr>
+    <tr><td>§3.4.2 加游戏 / 加意大利语</td><td>集 1001 晚安 + buonanotte</td><td class="src">evidence/prompts-game-italian.md</td></tr>
+    <tr><td>§3.5 Remix：成功更改一个解释</td><td>View A→B 演示（数据不变解释被改）</td><td class="src">evidence/remix-success.md</td></tr>
+    <tr><td>证据2/3/4：基本要素 / 侧写去隐私 / 表现力</td><td>8 项要素 / 聊天素材侧写对照 / 作息→读者语言</td><td class="src">evidence/essentials.md + sidewrite-demo.md + structuring-demo.md</td></tr>
+    <tr><td>开头：ppt 8min 设计</td><td>10 页 PPT 设计稿 + HTML 稿</td><td class="src">evidence/ppt-8min-design.md + preview/1001-goodnights-pitch-8min-v1.html</td></tr>
+  </table>
 
-  <section>
-    <h2>③ 具体内容（真实素材，不是编的）</h2>
-    <div class="card">
-      <div class="t">素材一 · 你亲口说的（08-17，最接近 hook 的一句话）</div>
-      <div class="quote">"你从来都不说晚安，我也觉得刻意，躺了才爬" → 08:12 晚安🌙 → 她 08:26 "晚安！" → 12:42 她又补一句"晚安"</div>
-      <div class="t" style="margin-top:12px">素材二 · 一天 4 次的晚安（07-19）</div>
-      <div class="quote">08:33 你"晚安" → 08:36 她"晚安" → 08:45 她"晚安 我也好困好累" → 08:59 她"晚安"</div>
-      <div class="t" style="margin-top:12px">素材三 · 数字分布（为什么 179 &gt; 101）</div>
-      <table>
-        <tr><th>一天里的晚安次数</th><th>天数</th></tr>
-        <tr><td>1 次</td><td>37 天</td></tr>
-        <tr><td>2 次</td><td>52 天</td></tr>
-        <tr><td>3 次</td><td>10 天</td></tr>
-        <tr><td>4 次</td><td>2 天</td></tr>
-      </table>
-      <div style="font-size:13px;color:var(--grey)">101 天说过晚安 → 179 条消息（64 天 ≥2 次，两个人互相道）</div>
-    </div>
-  </section>
-
-  <section>
-    <h2>④ 我期待你做的判断（只一个）</h2>
-    <div class="judge">
-      <div class="t">P1 用哪个结构？</div>
-      <div style="margin-top:10px;font-size:15px">
-        <b>方案 A</b>（问题 → 一句话真相 → 数字作证）：<br>
-        异国恋如何说晚安？<br>
-        ——不是一句，是一来一回。<br>
-        <span style="color:var(--grey);font-size:13px">数字：101 天说过晚安，179 条，64 天一来一回（附分布表，可信）</span>
-        <br><br>
-        <b>方案 B</b>（把 08-17 你亲口的话当入口）：<br>
-        "你从来都不说晚安，我也觉得刻意，躺了才爬。"<br>
-        ——后来我们把它说成了一来一回。
-      </div>
-      <div style="margin-top:14px;font-size:14px;color:var(--grey)">
-        判断 A / B / 或你心里的第三版。你定了，我改 PPT P1 + 更新状态。
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>沟通记录（pitch-comm 自动留存）</h2>
-    <div class="log" id="log">读取中…</div>
-  </section>
+  <h2>③ 现在真正需要你决定的（如果有）</h2>
+  <div class="box">
+    按你的要求，P1 已改回原文的问题。如果你觉得哪条证据产物不对 / 缺了什么，直接指出来，我们只讨论你说的那一点。
+  </div>
 </div>
-<script>
-fetch('idea7-data/pitch/communication.md').then(r=>r.text()).then(t=>{
-  const lines=t.split('\n').filter(l=>l.trim());
-  document.getElementById('log').innerHTML=lines.map(l=>`<div>${l.replace(/</g,'&lt;')}</div>`).join('');
-}).catch(()=>document.getElementById('log').textContent='（无法读取 communication.md）');
-</script>
 </body>
 </html>
