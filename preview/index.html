@@ -31,48 +31,61 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const field = (name, val, gap) => '<div class="' + (gap ? 'gap' : 'field') + '">' + esc(name) + '：' + esc(val) + '</div>';
 const toShanghai = (t, zone) => {
-  // 把"当地时间 HH:MM"换算成上海时刻（0-24 浮点）。zone 含 +8/+2。
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(t||''));
   if (!m) return null;
-  const off = /\+(\d{1,2})/.exec(String(zone||'')) ? Number(/(\d{1,2})/.exec(/(\d{1,2})/.exec(String(zone||''))[1])[1]) : 8;
-  let h = Number(m[1]) + Number(m[2])/60 - off + 8; // 转上海 UTC+8
-  h = ((h % 24) + 24) % 24;
-  return h;
+  const offM = /\+(\d{1,2})/.exec(String(zone||''));
+  const off = offM ? Number(offM[1]) : 8;
+  let h = Number(m[1]) + Number(m[2])/60 - off + 8;
+  return ((h % 24) + 24) % 24;
 };
 const segs = (h0, h1) => {
-  // 清醒段可能跨午夜：返回 0-24 上的区间段列表
   if (h0 === null || h1 === null) return [];
   if (h0 <= h1) return [[h0, h1]];
   return [[h0, 24], [0, h1]];
+};
+const overlap = (a, b) => {
+  // 两个区间列表的重叠段
+  const out = [];
+  for (const s1 of a) for (const s2 of b) {
+    const lo = Math.max(s1[0], s2[0]), hi = Math.min(s1[1], s2[1]);
+    if (lo < hi) out.push([lo, hi]);
+  }
+  return out;
 };
 const renderTimeOffset = (to) => {
   if (!to || !to.me || !to.her) return '';
   const me0 = toShanghai(to.me.wake, to.me.timezone), me1 = toShanghai(to.me.sleep, to.me.timezone);
   const her0 = toShanghai(to.her.wake, to.her.timezone), her1 = toShanghai(to.her.sleep, to.her.timezone);
   const meSegs = segs(me0, me1), herSegs = segs(her0, her1);
-  const lane = (label, zone, segList, color) => '<div style="margin:5px 0"><div style="font-size:12px;color:#777;margin-bottom:2px">' + esc(label) + ' <span style="color:#aaa">' + esc(zone) + '</span></div>' +
-    '<div style="position:relative;height:22px;background:#f4f1ea;border-radius:11px">' +
-    segList.map(function(s){return '<div style="position:absolute;left:' + (s[0]/24*100) + '%;width:' + ((s[1]-s[0])/24*100) + '%;background:' + color + ';opacity:.35;top:0;bottom:0"></div>'}).join('') +
+  const ov = overlap(meSegs, herSegs);
+  const ovHours = ov.reduce(function(a, s){ return a + (s[1]-s[0]); }, 0);
+  const lane = (label, segList, color) => '<div style="margin:6px 0"><div style="font-size:12px;color:#777;margin-bottom:2px">' + esc(label) + '</div>' +
+    '<div style="position:relative;height:24px;background:#f4f1ea;border-radius:12px">' +
+    segList.map(function(s){return '<div style="position:absolute;left:' + (s[0]/24*100) + '%;width:' + ((s[1]-s[0])/24*100) + '%;background:' + color + ';opacity:.3;top:0;bottom:0"></div>'}).join('') +
     '</div></div>';
-  const tick = (h, label, top) => '<div style="position:absolute;left:' + (h/24*100) + '%;top:' + top + ';transform:translateX(-50%);font-size:10px;color:#666;text-align:center">' + label + '</div>';
+  const tick = (h) => '<div style="position:absolute;left:' + (h/24*100) + '%;top:-16px;transform:translateX(-50%);font-size:10px;color:#bbb">' + h + 'h</div>';
   return '<div style="margin-top:14px;border:1px solid #e8e4de;border-radius:10px;padding:14px">' +
-    '<div style="font-size:13px;color:#777;margin-bottom:8px">时差下的作息 · 同一根轴（上海时间），错开 ' + esc(to.offsetHours) + ' 小时</div>' +
-    '<div style="position:relative">' +
-      lane('夏纳', to.me.timezone + ' · 醒 ' + esc(to.me.wake) + ' 睡 ' + esc(to.me.sleep), meSegs, '#8b5cf6') +
-      lane('英扎', to.her.timezone + ' · 醒 ' + esc(to.her.wake) + ' 睡 ' + esc(to.her.sleep), herSegs, '#b45309') +
-      tick(0,'0h',0) + tick(6,'6h',0) + tick(12,'12h',0) + tick(18,'18h',0) + tick(24,'24h',0) +
+    '<div style="font-size:13px;color:#777;margin-bottom:4px">一天里，两个人同时醒着的时间（上海时间）</div>' +
+    '<div style="position:relative;padding-top:14px">' + tick(0) + tick(6) + tick(12) + tick(18) + tick(24) +
+      lane('夏纳（上海）', meSegs, '#8b5cf6') +
+      lane('英扎（罗马）', herSegs, '#b45309') +
+      '<div style="position:relative;height:8px;margin:6px 0 0">' +
+        ov.map(function(s){return '<div style="position:absolute;left:' + (s[0]/24*100) + '%;width:' + ((s[1]-s[0])/24*100) + '%;background:#d946ef;height:8px;border-radius:4px;opacity:.7"></div>'}).join('') +
+      '</div>' +
     '</div>' +
-    '<div style="font-size:11px;color:#999;margin-top:6px">重叠时段 = 两个人都醒着（可以聊天的时刻）</div>' +
+    '<div style="font-size:11px;color:#777;margin-top:6px">重叠（紫色）' + ovHours.toFixed(1) + ' 小时 · 早安在重叠开始前，晚安在重叠结束时</div>' +
     '</div>';
 };
 const renderWeek = (to) => {
   if (!to || !to.me || !to.her || !to.me.week || !to.her.week) return '';
-  const row = (label, week) => '<tr><td style="padding:3px 8px 3px 0;font-size:12px;color:#777;white-space:nowrap">' + esc(label) + '</td>' +
-    week.map(function(d){return '<td style="padding:3px 6px;font-size:12px;color:#444;border-bottom:1px solid #f0ece6">' + esc(d.what) + '</td>'}).join('') + '</tr>';
-  return '<div style="margin-top:14px"><div style="font-size:13px;color:#777;margin-bottom:4px">各自的一周</div>' +
-    '<table style="border-collapse:collapse;width:100%"><tr><td></td>' +
-    to.me.week.map(function(d){return '<td style="font-size:11px;color:#999;padding:2px 6px">' + esc(d.day) + '</td>'}).join('') + '</tr>' +
-    row('夏纳', to.me.week) + row('英扎', to.her.week) + '</table></div>';
+  const cell = (label, what, color) => '<td style="padding:8px 6px;border:1px solid #f0ece6;font-size:12px;vertical-align:top;width:14%"><div style="font-size:11px;color:#999">' + esc(label) + '</div><div style="margin-top:3px;font-size:12px;color:' + color + '">' + esc(what) + '</div></td>';
+  const days = to.me.week.map(function(d,i){ return d.day; });
+  return '<div style="margin-top:14px"><div style="font-size:13px;color:#777;margin-bottom:6px">各自的一周（他的晚上 = 她的下午）</div>' +
+    '<div style="font-size:11px;color:#8b5cf6;margin-bottom:2px">夏纳 · 上海</div>' +
+    '<table style="border-collapse:collapse;width:100%"><tr>' + to.me.week.map(function(d){return cell(d.day, d.what, '#8b5cf6')}).join('') + '</tr></table>' +
+    '<div style="font-size:11px;color:#b45309;margin:8px 0 2px">英扎 · 罗马</div>' +
+    '<table style="border-collapse:collapse;width:100%"><tr>' + to.her.week.map(function(d){return cell(d.day, d.what, '#b45309')}).join('') + '</tr></table>' +
+    '</div>';
 };
 const page = (goal, body) => '<section class="page"><div class="goal">' + esc(goal) + '</div>' + body + '</section>';
 fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
