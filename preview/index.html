@@ -54,16 +54,14 @@ const overlap = (a, b) => {
 };
 const renderTimeOffset = (to) => {
   if (!to || !to.me || !to.her) return '';
-  const ov = to.overlap || {};
-  const gm = ov.goodMorning || {}, gn = ov.goodNight || {};
-  const herTz = (to.her.timezone || '').split(' ')[0];
-  return '<div style="margin-top:14px;border:1px solid #e8e4de;border-radius:10px;padding:14px;font-size:14px;line-height:1.9;color:#444">' +
+  const gm = (to.overlap && to.overlap.goodMorning) || {};
+  const gn = (to.overlap && to.overlap.goodNight) || {};
+  // 只写四个时刻：两人各自的早安/晚安
+  const line = (label, gmTime, gnTime) => '<div style="margin:4px 0">' + esc(label) + ' · 早安 ' + esc(gmTime || '') + ' · 晚安 ' + esc(gnTime || '') + '</div>';
+  return '<div style="margin-top:14px;font-size:14px;line-height:1.8;color:#444">' +
     '<div style="font-size:13px;color:#777;margin-bottom:6px">时差下的作息</div>' +
-    esc(to.me.timezone) + '：' + esc(to.me.wake) + ' 醒，' + esc(to.me.sleep) + ' 睡。' +
-    '<br>' + esc(to.her.timezone) + '：' + esc(to.her.wake) + ' 醒，' + esc(to.her.sleep) + ' 睡（' + esc(to.offsetHours) + ' 小时时差）。' +
-    '<br><br>同时醒着：' + esc(ov.shanghai || '') + '，约 ' + esc(ov.hours || '') + ' 小时。' +
-    '<br>早安' + esc(gm.me || '') + ' 上海 = ' + esc(herTz) + ' ' + esc(gm.her || '') + '（' + esc(gm.note || '') + '）。' +
-    '<br>晚安' + esc(gn.me || '') + ' 上海 = ' + esc(herTz) + ' ' + esc(gn.her || '') + '（' + esc(gn.note || '') + '）。' +
+    line('夏纳', gm.me, gn.me) +
+    line('英扎', gm.her, gn.her) +
     '</div>';
 };
 const renderWeek = (to) => {

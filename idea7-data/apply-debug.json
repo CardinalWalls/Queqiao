@@ -1,5 +1,5 @@
 {
-  "at": "2026-08-23T01:38:59.111Z",
+  "at": "2026-08-23T01:39:50.447Z",
   "violations": [
     "cover.gameplay（有值但无 source）",
     "tonight.timezone（占位符文字当正文，已净化）"
