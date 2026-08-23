@@ -56,12 +56,11 @@ const renderTimeOffset = (to) => {
   if (!to || !to.me || !to.her) return '';
   const gm = (to.overlap && to.overlap.goodMorning) || {};
   const gn = (to.overlap && to.overlap.goodNight) || {};
-  // 只写四个时刻：两人各自的早安/晚安
-  const line = (label, gmTime, gnTime) => '<div style="margin:4px 0">' + esc(label) + ' · 早安 ' + esc(gmTime || '') + ' · 晚安 ' + esc(gnTime || '') + '</div>';
-  return '<div style="margin-top:14px;font-size:14px;line-height:1.8;color:#444">' +
-    '<div style="font-size:13px;color:#777;margin-bottom:6px">时差下的作息</div>' +
-    line('夏纳', gm.me, gn.me) +
-    line('英扎', gm.her, gn.her) +
+  // 画面式：各自的一天起点/终点，错开可见（不是数据清单）
+  return '<div style="margin:14px 0;font-size:14px;line-height:1.9;color:#555">' +
+    '<div style="font-size:13px;color:#999;margin-bottom:4px">一天从早安开始，到晚安结束</div>' +
+    esc((to.me.timezone||'').split(' ')[0]) + '：' + esc(gm.me || '') + ' 早安，' + esc(gn.me || '') + ' 晚安。' +
+    '<br>' + esc((to.her.timezone||'').split(' ')[0]) + '：' + esc(gm.her || '') + ' 早安，' + esc(gn.her || '') + ' 晚安。' +
     '</div>';
 };
 const renderWeek = (to) => {
@@ -81,21 +80,23 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
     '<div class="story"><p>' + esc(c.situation) + '</p></div>' + field('cover.situation', c.situation) + '<div class="story" style="margin-top:12px"><ul>' + (Array.isArray(c.gameplay) ? c.gameplay.map(function(g){return '<li>' + esc((g && typeof g === 'object' && 'text' in g) ? g.text : g) + '</li>'}).join('') : '<li>' + esc((c.gameplay && typeof c.gameplay === 'object' && 'text' in c.gameplay) ? c.gameplay.text : c.gameplay) + '</li>') + '</ul></div>' + field('cover.gameplay', JSON.stringify(c.gameplay))
   );
   html += page('目标 · 让我们具体',
-    '<div style="display:flex;gap:10px;margin-bottom:18px">' +
-      w.people.map(p => {
-        var prof = (p.profile && typeof p.profile === 'object') ? p.profile : {};
-        return '<div style="flex:1;border:1px solid #e8e4de;border-radius:10px;padding:14px">' +
-          '<div style="font-size:22px;font-weight:600">' + esc(p.alias) + '</div>' +
-          '<div style="font-size:14px;color:#555;margin-top:2px">' + esc(prof.identityLine || '') + '</div>' +
-          '<div style="font-size:13px;color:#777;margin-top:6px">' + esc(p.city) + '</div>' +
-          (prof.weekRythm ? '<div style="font-size:12px;color:#999;margin-top:4px">' + esc(prof.weekRythm) + '</div>' : '') +
-          (prof.hobbies ? '<div style="font-size:12px;color:#999">爱好：' + esc(prof.hobbies) + '</div>' : '') +
-          '</div>'
-      }).join('') + '</div>' +
-    '<div style="font-size:13px;color:#777;margin:2px 0 10px">' + esc(w.period || '') + '</div>' +
-    renderTimeOffset(w.timeOffset) +
-    renderWeek(w.timeOffset) +
-    (w.impressions && w.impressions.length ? '<div style="margin-top:20px;border-top:1px solid #e8e4de;padding-top:14px"><div style="font-size:18px;line-height:1.9">' + w.impressions.map(function(i){ var txt = (i && typeof i === 'object' && 'text' in i) ? i.text : i; var sc = (i && typeof i === 'object' && i.scene) ? i.scene : null; return '<div style="margin:10px 0">' + esc(txt) + (sc ? '<div style="font-size:12px;color:#999">' + esc(sc) + '</div>' : '') + '</div>'; }).join('') + '</div></div>' : '')
+    '<div style="font-size:16px;line-height:2.2;color:#333;max-width:32em">' +
+      '<p style="margin:0 0 20px">' +
+        esc(w.people[0].alias) + ' 在上海，' + esc((w.people[0].profile||{}).identityLine || '') + '。' +
+        esc(w.people[1].alias) + ' 在罗马，' + esc((w.people[1].profile||{}).identityLine || '') + '。' +
+        '隔着 ' + esc((w.timeOffset||{}).offsetHours || '') + ' 小时。' + esc(w.period || '') + '。' +
+      '</p>' +
+      renderTimeOffset(w.timeOffset) +
+      renderWeek(w.timeOffset) +
+      (w.impressions && w.impressions.length ? '<div style="margin-top:26px">' + w.impressions.map(function(i, idx){
+        var txt = (i && typeof i === 'object' && 'text' in i) ? i.text : i;
+        var sc = (i && typeof i === 'object' && i.scene) ? i.scene : null;
+        return '<p style="margin:' + (idx === 0 ? '0 0 18px' : '18px 0 0') + ';font-size:19px;line-height:1.8">' +
+          esc(txt) +
+          (sc ? '<span style="display:block;font-size:13px;color:#999;margin-top:6px">' + esc(sc) + '</span>' : '') +
+          '</p>';
+      }).join('') + '</div>' : '')
+    + '</div>'
   );
   html += page('目标 · ' + t.goal,
     '<div class="tonight">' +
