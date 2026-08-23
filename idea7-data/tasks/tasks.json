@@ -1,0 +1,33 @@
+{
+  "schema": "task-loop-v1",
+  "updatedAt": "2026-08-23T07:30:00.000Z",
+  "tasks": [
+    {
+      "id": "T-20260823-001",
+      "title": "渲染 PPT HTML 并跑 QA 校验（闭环演示·真实任务）",
+      "goal": "从 idea7-data/ppt/ppt-pages.json（唯一文档源，10 页六问字段）渲染出 idea7 书客松/ppt-build/1001-goodnights-8min.html，并跑 validate-ppt.py 出 QA 报告，确认 10 页全部 consistent。",
+      "sourceCard": "P1-hook",
+      "state": "submitted",
+      "executor": "main",
+      "analysis": {
+        "inputs": [
+          "idea7-data/ppt/ppt-pages.json",
+          "idea7 书客松/ppt-scripts/render-ppt.py",
+          "idea7 书客松/ppt-scripts/validate-ppt.py"
+        ],
+        "method": "python3 运行 render-ppt.py（HTML 只从文档渲染）→ python3 运行 validate-ppt.py（QA 校验）",
+        "outputs": [
+          "idea7 书客松/ppt-build/1001-goodnights-8min.html",
+          "idea7-data/ppt/qa-report.json"
+        ],
+        "acceptance": [
+          "idea7 书客松/ppt-build/1001-goodnights-8min.html",
+          "idea7-data/ppt/qa-report.json"
+        ]
+      },
+      "timestamps": {
+        "submittedAt": "2026-08-23T07:30:00.000Z"
+      }
+    }
+  ]
+}
