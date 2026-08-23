@@ -1,6 +1,6 @@
 {
   "schema": "pitch-progress-v1",
-  "updatedAt": "2026-08-23T03:30:28.966Z",
+  "updatedAt": "2026-08-23T04:15:42.968Z",
   "anchor": "idea7 书客松/evidence/00-原文大纲.md",
   "note": "大纲与进度的机器可读存储，由沟通插件 pitch-comm 维护，跨 session 持久。原始数据与侧写数据分开存；只有侧写后数据可被使用。",
   "layers": {
@@ -208,6 +208,138 @@
       "at": "2026-08-23T04:20:00+08:00",
       "phase": "update",
       "message": "E3.4.2 游戏+意大利语产出。大纲全部 18 项均已有关联产物（17 pending_review + 1 in_progress）——证据提取完成，等待负责人逐项审定"
+    },
+    {
+      "at": "2026-08-23T03:40:17.772Z",
+      "phase": "goal",
+      "message": "目标状态变更——本轮推进以 progress.json 为准，下一轮沟通需重新对齐大纲"
+    },
+    {
+      "at": "2026-08-23T03:57:36.820Z",
+      "phase": "activate",
+      "message": "pitch-comm v6：已挂到对话事件——你每发一条消息、每一轮讨论结束，都会记录"
+    },
+    {
+      "at": "2026-08-23T03:58:19.545Z",
+      "phase": "evaluate",
+      "message": "本轮讨论结束（turn 17）——更新工作成果到进度存储 → 对照大纲评估 → 生成下一轮沟通"
+    },
+    {
+      "at": "2026-08-23T03:58:54.696Z",
+      "phase": "align",
+      "message": "讨论消息进入：「那不对，真正跑这个对齐回应更新评估沟通的应该是这个插件。你只是去通知他，触发他，然后得到结果来跟我说话就行。」——对齐：先定位这段讨论对应大纲哪一节，再回应"
+    },
+    {
+      "at": "2026-08-23T04:00:22.676Z",
+      "phase": "align",
+      "message": "讨论消息进入：「那我不明白，我现在不是很明白了。插件只是记录器，这个事情我也不是不能接受，就是它得是一个明确在你这个生命周期里发挥作用的」——对齐：先定位这段讨论对应大纲哪一节，再回应"
+    },
+    {
+      "at": "2026-08-23T04:01:03.072Z",
+      "phase": "align",
+      "message": "讨论消息进入：「我文件通道也很奇怪，为什么不能直接加入到你的这个上下文里呢？」——对齐：先定位这段讨论对应大纲哪一节，再回应"
+    },
+    {
+      "at": "2026-08-23T04:02:02.559Z",
+      "trigger": "activate",
+      "align": "（等待讨论）",
+      "next": "待你审定 15 项：e1, e2, e3, e4, e5, e6"
+    },
+    {
+      "at": "2026-08-23T04:02:39.411Z",
+      "trigger": "本轮讨论结束 turn 20",
+      "align": "（等待讨论）",
+      "next": "待你审定 15 项：e1, e2, e3, e4, e5, e6"
+    },
+    {
+      "at": "2026-08-23T04:03:08.370Z",
+      "trigger": "讨论消息进入",
+      "align": "（未匹配，需人工定位）",
+      "next": "待你审定 15 项：e1, e2, e3, e4, e5, e6"
+    },
+    {
+      "at": "2026-08-23T04:03:25.473Z",
+      "trigger": "讨论消息进入",
+      "align": "（未匹配，需人工定位）",
+      "next": "待你审定 15 项：e1, e2, e3, e4, e5, e6"
+    },
+    {
+      "at": "2026-08-23T04:04:30.725Z",
+      "trigger": "activate",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:04:49.717Z",
+      "trigger": "讨论消息进入",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:05:13.728Z",
+      "trigger": "本轮讨论结束 turn 21",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:05:31.779Z",
+      "trigger": "本轮讨论结束 turn 22",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:06:03.445Z",
+      "trigger": "讨论消息进入",
+      "align": "P PPT 设计",
+      "next": "这项待你审定：10 页 PPT 设计稿 v1，每页锚定证据文件"
+    },
+    {
+      "at": "2026-08-23T04:06:29.086Z",
+      "trigger": "本轮讨论结束 turn 23",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:08:26.335Z",
+      "trigger": "讨论消息进入",
+      "align": "三个 insights",
+      "next": "这项已定"
+    },
+    {
+      "at": "2026-08-23T04:08:45.063Z",
+      "trigger": "本轮讨论结束 turn 24",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:10:21.047Z",
+      "trigger": "讨论消息进入",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:10:47.038Z",
+      "trigger": "本轮讨论结束 turn 25",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:13:52.719Z",
+      "trigger": "讨论消息进入",
+      "align": "3.1 聊天记录处理",
+      "next": "这项待你审定：149天/179次晚安/101天；待审定口径"
+    },
+    {
+      "at": "2026-08-23T04:14:19.817Z",
+      "trigger": "本轮讨论结束 turn 26",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
+    },
+    {
+      "at": "2026-08-23T04:15:42.968Z",
+      "trigger": "讨论消息进入",
+      "align": "整体",
+      "next": "整体：done 2 / pending_review 15 / todo 0；evidence 校验 通过"
     }
   ]
 }
