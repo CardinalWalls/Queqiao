@@ -40,6 +40,9 @@
   .core-body{margin-top:18px;font-size:16.5px;color:var(--soft);line-height:1.7;max-width:44em}
   .vis-line{margin-top:14px;font-size:12.5px;color:var(--dim)}
   .vis-line b{color:var(--gold)}
+  .page-img{margin-top:18px;width:100%;max-height:44vh;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
+  .page-img-wrap{display:flex;flex-direction:column}
+  .page-img-cap{font-size:10.5px;color:var(--quiet);margin-top:6px}
   /* 封面 */
   .cover{background:var(--bg)}
   .cover .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px}
@@ -160,6 +163,7 @@
     </div>
     <h2>数据序章：我要对齐的真实信息</h2>
     <div class="sub">盘点这段关系里真实存在、可以用来对齐的信息——3 个问题（P2）在这里解决</div>
+    <div class="page-img-wrap"><img class="page-img" src="media/data-alignment-timeline.png" alt=""><div class="page-img-cap">数据对齐图：两个小人，拖动时间轴看两个人生活的变化</div></div>
     <div class="core-body">聊天记录（149 天有沟通）是猜状态的原料；访谈落盘是解释的原料；日记/内耗是想清楚但没说出口的；我的状态/行动是体验沉淀的原料。诚实边界：视频/语音/沉默/日记提取不了——数据真实但不完整，剩下的靠访谈和留白。</div>
     <div class="vis-line"><b>主视觉</b>：数据对齐图（media/data-alignment-timeline.png）：两个小人 + 拖动时间轴看生活变化</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">聊天记录：猜状态的原料（149 天有沟通）</div></div><div class="pt"><div class="pn">02</div><div class="pd">访谈落盘：解释的原料（原话可追溯）</div></div><div class="pt"><div class="pn">03</div><div class="pd">日记/内耗：想清楚但没说出口的</div></div></div>
@@ -176,6 +180,7 @@
     </div>
     <h2>访谈：唯一授权入口</h2>
     <div class="sub">所有内容只从访谈进来——一次只问一个具体问题，顺着对话推进</div>
+    <div class="page-img-wrap"><img class="page-img" src="media/interview-skill-illustration.png" alt=""><div class="page-img-cap">访谈 Skill：找到一个人对这段关系最想表达的东西</div></div>
     <div class="core-body">封闭子 Agent 按八原则访谈我→我答→我校正→原话三层落盘（turn-N/data-case/method-case）。真实例：turn-1「你觉得这算是对我们那三个计划的回应吗？」+ 我的校正。</div>
     <div class="vis-line"><b>主视觉</b>：访谈对话截图（turn-1 一问+校正+方法层记录三段并排）</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">所有内容只从访谈进来</div></div><div class="pt"><div class="pn">02</div><div class="pd">一次一问、顺着推进、记忆切口、留原话</div></div><div class="pt"><div class="pn">03</div><div class="pd">原话三层落盘，每个元件有出处</div></div></div>
@@ -192,6 +197,7 @@
     </div>
     <h2>关系模型与元件：书是 1001 页一夜一页</h2>
     <div class="sub">对齐点 = 元件 = 关系模型实体；每页 2-3 个元件，可单独更新</div>
+    
     <div class="core-body">把访谈素材切成元件=关系模型实体（人/处境/事件/解释）；书页=元件容器每页 2-3 个；多对多（三句话印象=1 元件引用 3 实体：怪胎/嘱托/第三句，注册表 component-entity.json）；可单独更新。</div>
     <div class="vis-line"><b>主视觉</b>：元件-实体多对多图：三句话印象(1元件) → 怪胎/嘱托/第三句(3实体)</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">对齐点=元件=关系模型实体</div></div><div class="pt"><div class="pn">02</div><div class="pd">每页 2-3 个元件</div></div><div class="pt"><div class="pn">03</div><div class="pd">多对多注册，可单独更新</div></div></div>
@@ -208,6 +214,7 @@
     </div>
     <h2>侧写：把隐私的话换一种说法</h2>
     <div class="sub">隐私不删掉，是换一种说法——原话→转译→真相(truth)，书只用 truth</div>
+    
     <div class="core-body">原话「你只会说和你没关系」→转译→「深夜的情绪，找不到一个人来接」——外人懂、认不出是谁。转译三规则：情感不能丢/身份不能留/不编造。侧写=已执行规则（Bible）：化名（夏纳/英扎）、地点（罗马）。书要用哪句那一刻才转译。</div>
     <div class="vis-line"><b>主视觉</b>：侧写对照图：左栏原话(不可上书) → 中间三规则 → 右栏truth(可上书)</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">隐私不删掉，是换一种说法</div></div><div class="pt"><div class="pn">02</div><div class="pd">情感不能丢/身份不能留/不编造</div></div><div class="pt"><div class="pn">03</div><div class="pd">书只用 truth，用的时候再转译</div></div></div>
@@ -224,6 +231,7 @@
     </div>
     <h2>闭环与 EAZO：访谈→模型→侧写→书页→她</h2>
     <div class="sub">Eazo 只负责渲染（View），不拥有数据</div>
+    
     <div class="core-body">闭环：访谈（唯一入口）→模型（元件=关系模型）→侧写（Bible→truth）→书页（只用 truth）→她（打开/看到/回应/Remix）→回写模型→书继续长到 1001 夜。Eazo=View：书页从元件渲染，改一个元件=改一个实体，所有引用它的元件自动反映。</div>
     <div class="vis-line"><b>主视觉</b>：闭环图：访谈→模型→侧写→书页→她→回模型→书继续长（每箭头标真实产物）</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">Eazo 只负责渲染（View）</div></div><div class="pt"><div class="pn">02</div><div class="pd">改一个元件=改一个实体，自动反映</div></div><div class="pt"><div class="pn">03</div><div class="pd">原始数据永远不离开 raw 层</div></div></div>
@@ -240,6 +248,7 @@
     </div>
     <h2>Remix：她改一个元件，书就更新</h2>
     <div class="sub">书是一个个元件，她改其中一个，书就变——数据不变，解释被成功更改</div>
+    
     <div class="core-body">她打开看到一个元件（我的解释+资料）→她写下她怎么看→解释被优化、资料被补充→状态流转→书长新版本。人话：书是一堆零件拼的，她换其中一个，书就变。</div>
     <div class="vis-line"><b>主视觉</b>：多对多图（元件↔实体）+ Remix 状态机（我先解释→对齐资料→她看到→她回应→优化→记录→书长）</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">书是一个个元件</div></div><div class="pt"><div class="pn">02</div><div class="pd">她改其中一个，书就变</div></div><div class="pt"><div class="pn">03</div><div class="pd">数据不变，解释被成功更改</div></div></div>
@@ -256,6 +265,7 @@
     </div>
     <h2>收尾：这本书是一个努力</h2>
     <div class="sub">投入一段真实、特别、值得的关系；让同样处境的人看到真实的爱情</div>
+    
     <div class="core-body">书=1001 个晚安=1001 页，一夜一页；把晚安从说不出口的不平安变成动作点（写信/她的那一面/一来一回）。对齐后：说不出口→被看见被接住；话悬着→放在书里慢慢说；对齐过的体验沉淀成资产。</div>
     <div class="vis-line"><b>主视觉</b>：书结构图（1001 页一夜一页骨架）+ 对齐动线图</div>
     <div class="pts"><div class="pt"><div class="pn">01</div><div class="pd">投入一段真实、特别、值得的关系</div></div><div class="pt"><div class="pn">02</div><div class="pd">让同样处境的人看到真实的爱情</div></div><div class="pt"><div class="pn">03</div><div class="pd">书是活的，可以继续长</div></div></div>

@@ -58,6 +58,9 @@ CSS = """
   .core-body{margin-top:18px;font-size:16.5px;color:var(--soft);line-height:1.7;max-width:44em}
   .vis-line{margin-top:14px;font-size:12.5px;color:var(--dim)}
   .vis-line b{color:var(--gold)}
+  .page-img{margin-top:18px;width:100%;max-height:44vh;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
+  .page-img-wrap{display:flex;flex-direction:column}
+  .page-img-cap{font-size:10.5px;color:var(--quiet);margin-top:6px}
   /* 封面 */
   .cover{background:var(--bg)}
   .cover .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px}
@@ -223,6 +226,11 @@ def render_generic(p, pid, total, idx):
         pts_html = ""
     vis = d.get("visual", "")
     vis_html = f'<div class="vis-line"><b>主视觉</b>：{esc(vis)}</div>' if vis else ""
+    # 插图：detail.img 存在则渲染（P4 数据对齐图 / P5 访谈插图）
+    img = d.get("img", "")
+    img_html = ""
+    if img:
+        img_html = f'<div class="page-img-wrap"><img class="page-img" src="{esc(img)}" alt=""><div class="page-img-cap">{esc(d.get("img_cap", ""))}</div></div>'
     return f"""
   <!-- {esc(pid.upper())} {esc(p.get('title',''))} -->
   <section class="slide">
@@ -234,6 +242,7 @@ def render_generic(p, pid, total, idx):
     </div>
     <h2>{esc(p.get('title',''))}</h2>
     <div class="sub">{esc(p.get('core',''))}</div>
+    {img_html}
     <div class="core-body">{esc(p.get('content',''))}</div>
     {vis_html}
     {pts_html}
