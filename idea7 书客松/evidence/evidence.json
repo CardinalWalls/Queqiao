@@ -1,0 +1,173 @@
+{
+  "schema": "evidence-v1",
+  "updatedAt": "2026-08-23T03:30:28.966Z",
+  "anchor": "idea7 书客松/evidence/00-原文大纲.md",
+  "note": "机器可读证据清单：Plugin 校验 + Tasks 状态机都读它。状态与 progress.json 同步；状态值 todo/doing/pending_review/done/blocked。",
+  "items": [
+    {
+      "id": "hook",
+      "label": "1 hook（异国恋如何说晚安）",
+      "status": "done",
+      "artifact": "idea7 书客松/evidence/chat-stats.md",
+      "acceptance": []
+    },
+    {
+      "id": "insights",
+      "label": "三个 insights（对齐/体验/解释）",
+      "status": "done",
+      "artifact": "idea7 书客松/evidence/chat-classify.md",
+      "acceptance": []
+    },
+    {
+      "id": "workflow",
+      "label": "2 workflow（隐私数据-访谈-侧写-结构化-EAZO-分享-Remix）",
+      "status": "in_progress",
+      "artifact": "",
+      "acceptance": []
+    },
+    {
+      "id": "e1",
+      "label": "证据1 微信导出/定位时间/三类分类",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/chat-classify.md",
+      "acceptance": [
+        "每类≥3条实例",
+        "带时间戳",
+        "脱敏后经审定"
+      ]
+    },
+    {
+      "id": "e2",
+      "label": "证据2 值得分享/记忆的基本要素",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/essentials.md",
+      "acceptance": [
+        "要素可追溯素材",
+        "每项标注来源"
+      ]
+    },
+    {
+      "id": "e3",
+      "label": "证据3 侧写去除隐私",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/sidewrite-demo.md",
+      "acceptance": [
+        "对照中原始含隐私、侧写后不可识别",
+        "经审定"
+      ]
+    },
+    {
+      "id": "e4",
+      "label": "证据4 结构化+表现力解读（作息→读者描述）",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/structuring-demo.md",
+      "acceptance": [
+        "展示字段→表现力解读完整示例"
+      ]
+    },
+    {
+      "id": "e5",
+      "label": "证据5 app 制作/游戏化",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/prompts-game-italian.md",
+      "acceptance": [
+        "游戏化机制设计",
+        "可指向Eazo字段/槽位"
+      ]
+    },
+    {
+      "id": "e6",
+      "label": "证据6 修改数据→再解释→新 app",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/remix-success.md",
+      "acceptance": [
+        "一个单元完成修改→再解释→新版本"
+      ]
+    },
+    {
+      "id": "s31",
+      "label": "3.1 聊天记录：天数+晚安次数",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/chat-stats.md",
+      "acceptance": [
+        "计数规则写明",
+        "脚本可重跑",
+        "含按发送者分解"
+      ]
+    },
+    {
+      "id": "s32",
+      "label": "3.2 访谈：数据+方法+截图",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/interview-package.md",
+      "acceptance": [
+        "数据(data-case引用)+方法(八原则/落盘)+截图(对话视图)齐备"
+      ]
+    },
+    {
+      "id": "s321",
+      "label": "3.2.1 关系模型：三库+Pydantic+交互案例",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/interaction-case.md",
+      "acceptance": [
+        "一个事件给出两种可改动解读版本",
+        "说明View灵活性"
+      ]
+    },
+    {
+      "id": "s33",
+      "label": "3.3 侧写 skill：可入书数据量取决于侧写能力",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/sidewrite-capacity.md",
+      "acceptance": [
+        "论证+实例：侧写强→可入书，弱→不可入"
+      ]
+    },
+    {
+      "id": "s34",
+      "label": "3.4 EAZO 字段清单",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/eazo-fields.md",
+      "acceptance": [
+        "字段清单(必填/来源/读者意义)整理成文"
+      ]
+    },
+    {
+      "id": "s341",
+      "label": "3.4.1 结构化翻译方法+必填兜底",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/structuring-method.md",
+      "acceptance": [
+        "给出翻译方法与兜底策略"
+      ]
+    },
+    {
+      "id": "s342",
+      "label": "3.4.2 提示词：游戏+意大利语学习",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/prompts-game-italian.md",
+      "acceptance": [
+        "两组提示词/机制设计可进Eazo"
+      ]
+    },
+    {
+      "id": "s35",
+      "label": "3.5 Remix：成功更改一个解释",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/remix-success.md",
+      "acceptance": [
+        "记录一次真实完成的解释更改(前后对照)"
+      ]
+    },
+    {
+      "id": "ppt",
+      "label": "P PPT 8min 设计（hook→insights→workflow→证据）",
+      "status": "pending_review",
+      "artifact": "idea7 书客松/evidence/ppt-8min-design.md",
+      "acceptance": [
+        "按大纲结构设计",
+        "每页锚定证据文件"
+      ]
+    }
+  ]
+}

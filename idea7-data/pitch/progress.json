@@ -21,7 +21,7 @@
       "label": "三个 insights（对齐/体验/解释）",
       "status": "done",
       "note": "来自聊天数据分析；本轮 E1 提供素材",
-      "artifact": "evidence/chat-classify.md"
+      "artifact": "idea7 书客松/evidence/chat-classify.md"
     },
     {
       "id": "workflow",
@@ -35,105 +35,105 @@
       "label": "证据1 微信导出/定位时间/三类分类",
       "status": "pending_review",
       "note": "已产出 chat-classify.md，待审定",
-      "artifact": "evidence/chat-classify.md"
+      "artifact": "idea7 书客松/evidence/chat-classify.md"
     },
     {
       "id": "e2",
       "label": "证据2 值得分享/记忆的基本要素",
       "status": "pending_review",
       "note": "8 项值得分享/记忆的要素，均带来源",
-      "artifact": "evidence/essentials.md"
+      "artifact": "idea7 书客松/evidence/essentials.md"
     },
     {
       "id": "e3",
       "label": "证据3 侧写去除隐私",
       "status": "pending_review",
       "note": "聊天素材侧写对照：烂账句/流泪句 原始 vs 侧写后",
-      "artifact": "evidence/sidewrite-demo.md"
+      "artifact": "idea7 书客松/evidence/sidewrite-demo.md"
     },
     {
       "id": "e4",
       "label": "证据4 结构化+表现力解读（作息→读者描述）",
       "status": "pending_review",
       "note": "作息→侧写\"她睡了我醒，我睡了她醒，隔着六小时\"",
-      "artifact": "evidence/structuring-demo.md"
+      "artifact": "idea7 书客松/evidence/structuring-demo.md"
     },
     {
       "id": "e5",
       "label": "证据5 app 制作/游戏化",
       "status": "pending_review",
       "note": "app 游戏化 = 集晚安信机制（封面 gameplay 衔接）",
-      "artifact": "evidence/prompts-game-italian.md"
+      "artifact": "idea7 书客松/evidence/prompts-game-italian.md"
     },
     {
       "id": "e6",
       "label": "证据6 修改数据→再解释→新 app",
       "status": "pending_review",
       "note": "与 3.5 同源：修改解释→再解释→新 View",
-      "artifact": "evidence/remix-success.md"
+      "artifact": "idea7 书客松/evidence/remix-success.md"
     },
     {
       "id": "s31",
       "label": "3.1 聊天记录：天数+晚安次数",
       "status": "pending_review",
       "note": "149天/179次晚安/101天；待审定口径",
-      "artifact": "evidence/chat-stats.md"
+      "artifact": "idea7 书客松/evidence/chat-stats.md"
     },
     {
       "id": "s32",
       "label": "3.2 访谈：数据+方法+截图",
       "status": "pending_review",
       "note": "访谈证据包已产出：数据(runs/6轮)+方法(八原则+封闭子Agent+自动落盘)+截图(问题+原话)",
-      "artifact": "evidence/interview-package.md"
+      "artifact": "idea7 书客松/evidence/interview-package.md"
     },
     {
       "id": "s321",
       "label": "3.2.1 关系模型：三库+Pydantic+交互案例",
       "status": "pending_review",
       "note": "具体交互案例已建：04-03 看电影单元，两种可改动解读版本（任务未达成 vs 陪伴意愿）",
-      "artifact": "evidence/interaction-case.md"
+      "artifact": "idea7 书客松/evidence/interaction-case.md"
     },
     {
       "id": "s33",
       "label": "3.3 侧写 skill：可入书数据量取决于侧写能力",
       "status": "pending_review",
       "note": "侧写能力决定可入书数据量论证 + 强/弱侧写对照",
-      "artifact": "evidence/sidewrite-capacity.md"
+      "artifact": "idea7 书客松/evidence/sidewrite-capacity.md"
     },
     {
       "id": "s34",
       "label": "3.4 EAZO 字段清单",
       "status": "pending_review",
       "note": "23 槽位字段清单（按页/必填/来源/状态），Eazo=View 边界",
-      "artifact": "evidence/eazo-fields.md"
+      "artifact": "idea7 书客松/evidence/eazo-fields.md"
     },
     {
       "id": "s341",
       "label": "3.4.1 结构化翻译方法+必填兜底",
       "status": "pending_review",
       "note": "三层翻译方法（结构化→表现力→投影）+ 必填字段兜底策略五级",
-      "artifact": "evidence/structuring-method.md"
+      "artifact": "idea7 书客松/evidence/structuring-method.md"
     },
     {
       "id": "s342",
       "label": "3.4.2 提示词：游戏+意大利语学习",
       "status": "pending_review",
       "note": "游戏（集1001个晚安信）+ 意大利语学习（buonanotte，她在罗马学意语）设计稿 v1",
-      "artifact": "evidence/prompts-game-italian.md"
+      "artifact": "idea7 书客松/evidence/prompts-game-italian.md"
     },
     {
       "id": "s35",
       "label": "3.5 Remix：成功更改一个解释",
       "status": "pending_review",
       "note": "Remix 演示：看电影单元 View A→B，数据不变解释被成功更改",
-      "artifact": "evidence/remix-success.md"
+      "artifact": "idea7 书客松/evidence/remix-success.md"
     },
     {
       "id": "ppt",
       "label": "P PPT 8min 设计（hook→insights→workflow→证据）",
       "status": "pending_review",
       "note": "10 页 PPT 设计稿 v1，每页锚定证据文件",
-      "artifact": "evidence/ppt-8min-design.md"
+      "artifact": "idea7 书客松/evidence/ppt-8min-design.md"
     }
   ],
   "bookPages": [

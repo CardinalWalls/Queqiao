@@ -1,0 +1,100 @@
+{
+  "schema": "evidence-report-v1",
+  "at": "2026-08-23",
+  "consistent": true,
+  "total": 18,
+  "violations": [],
+  "perItem": [
+    {
+      "id": "hook",
+      "status": "done",
+      "issues": []
+    },
+    {
+      "id": "insights",
+      "status": "done",
+      "issues": []
+    },
+    {
+      "id": "workflow",
+      "status": "in_progress",
+      "issues": []
+    },
+    {
+      "id": "e1",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "e2",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "e3",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "e4",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "e5",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "e6",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "s31",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "s32",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "s321",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "s33",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "s34",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "s341",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "s342",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "s35",
+      "status": "pending_review",
+      "issues": []
+    },
+    {
+      "id": "ppt",
+      "status": "pending_review",
+      "issues": []
+    }
+  ],
+  "note": "由 validate-evidence.py 生成（与 dsc-1 报告同模式）：产物存在/原文锚点/方法脚本/状态合法"
+}
