@@ -44,7 +44,7 @@
           "timezone": "东八区",
           "profile": {
             "identityLine": "数字游民",
-            "weekRythm": "5 天上班，2 天休息",
+            "weekRythm": "按项目灵活安排，常远程工作",
             "hobbies": "做饭、看综艺"
           }
         },
@@ -55,7 +55,7 @@
           "timezone": "欧洲中部时间",
           "profile": {
             "identityLine": "留学生",
-            "weekRythm": "上课 / 自习，按学期走",
+            "weekRythm": "按学期上课",
             "hobbies": "桌游"
           }
         }
@@ -66,95 +66,34 @@
         "offsetHours": 6,
         "me": {
           "timezone": "上海 UTC+8",
-          "wake": "7:00",
-          "sleep": "23:00",
-          "goodMorning": "7:30",
-          "goodNight": "23:00",
-          "week": [
-            {
-              "day": "周一",
-              "what": "工作 / 求职投递"
-            },
-            {
-              "day": "周二",
-              "what": "晚上：鹊桥 + 晚安黑客松"
-            },
-            {
-              "day": "周三",
-              "what": "工作 + 学 DSH"
-            },
-            {
-              "day": "周四",
-              "what": "晚上：个人网站 + 西班牙申请"
-            },
-            {
-              "day": "周五",
-              "what": "工作"
-            },
-            {
-              "day": "周六",
-              "what": "白天：鹊桥 + 礼物计划"
-            },
-            {
-              "day": "周日",
-              "what": "休息"
-            }
-          ]
+          "wake": "8:00",
+          "sleep": "24:00",
+          "goodMorning": "8:30",
+          "goodNight": "24:00"
         },
         "her": {
           "timezone": "罗马 UTC+2",
           "wake": "8:00",
           "sleep": "23:00",
           "goodMorning": "8:30",
-          "goodNight": "23:00",
-          "week": [
-            {
-              "day": "周一",
-              "what": "上课"
-            },
-            {
-              "day": "周二",
-              "what": "上课 + 自习"
-            },
-            {
-              "day": "周三",
-              "what": "上课"
-            },
-            {
-              "day": "周四",
-              "what": "自习 / 小组"
-            },
-            {
-              "day": "周五",
-              "what": "上课"
-            },
-            {
-              "day": "周六",
-              "what": "桌游 / 休息"
-            },
-            {
-              "day": "周日",
-              "what": "休息 / 自习"
-            }
-          ]
+          "goodNight": "23:00"
         },
         "overlap": {
-          "shanghai": "14:00–23:00",
-          "hours": 9,
-          "note": "夏纳的下午到晚上，英扎的下午到傍晚",
+          "shanghai": "14:00–24:00",
+          "hours": 10,
           "goodMorning": {
-            "me": "7:30",
-            "her": "1:30",
-            "note": "我的早晨，她的深夜（她还在睡）"
+            "me": "8:30",
+            "her": "2:30",
+            "note": "我的早晨，她的深夜"
           },
           "goodNight": {
-            "me": "23:00",
-            "her": "17:00",
-            "note": "我的深夜，她的下午（她醒着）"
+            "me": "24:00",
+            "her": "18:00",
+            "note": "我的深夜，她的傍晚"
           }
         }
       },
-      "timeOffsetSource": "推算：合理作息（上班族7-23 / 留学生8-23，罗马+6h=上海），重叠9h，2026-08-22",
+      "timeOffsetSource": "合理推算（数字游民/留学生正常作息，重叠10h），2026-08-22 优化",
       "impressions": [
         {
           "text": "我们是不是怪胎，这样也能谈下去",
