@@ -249,6 +249,49 @@ def render_generic(p, pid, total, idx):
     <div class="ev">证据：{esc(p.get('evidence',''))}</div>
   </section>"""
 
+def render_split_img(p, pid, total, img_left=True):
+    """左图右文（或右图左文）分栏——P4/P5 插图页专用，消除全宽留白。
+    图按自身比例显示（max-height 约束），文字（核心/正文/三点）在另一侧。
+    """
+    d = p.get("detail", {})
+    img = d.get("img", "")
+    cap = d.get("img_cap", "")
+    pts = d.get("points", [])
+    pts_html = ""
+    if pts:
+        pts_html = '<div style="margin-top:20px">' + "".join(
+            f'<div style="display:flex;gap:12px;margin-top:12px;align-items:baseline">'
+            f'<span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);font-weight:600">{i+1:02d}</span>'
+            f'<span style="font-size:15px;color:var(--ink);font-weight:600;line-height:1.5">{esc(x)}</span></div>'
+            for i, x in enumerate(pts[:3])
+        ) + '</div>'
+    img_html = f'''
+        <div style="flex:0 0 46%;display:flex;flex-direction:column;justify-content:center">
+          <img src="{esc(img)}" alt="" style="width:100%;height:auto;max-height:62vh;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff">
+          <div style="font-size:11px;color:var(--grey);margin-top:8px;font-family:ui-monospace,monospace">{esc(cap)}</div>
+        </div>'''
+    text_html = f'''
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <h2 style="font-size:30px;font-weight:800;color:var(--ink)">{esc(p.get('title',''))}</h2>
+          <div style="font-size:15px;color:var(--grey);margin-top:8px;line-height:1.6">{esc(p.get('core',''))}</div>
+          <div style="font-size:16px;color:#333;line-height:1.75;margin-top:18px">{esc(p.get('content',''))}</div>
+          {pts_html}
+        </div>'''
+    # 左右次序：img_left=True 左图右文；否则右图左文
+    first, second = (img_html, text_html) if img_left else (text_html, img_html)
+    return f"""
+  <!-- {esc(pid.upper())} {esc(p.get('title',''))}（图文分栏） -->
+  <section class="slide">
+    <div class="hd">
+      <img class="logo" src="media/logo.png" alt="logo">
+      <span class="brand">鹊桥</span>
+      <span class="eyebrow">{esc(pid.upper())}</span>
+      <div class="data-block"><div class="d1">1001 GOODNIGHTS</div><div class="d2">{esc(pid.upper())} / {total:02d}</div></div>
+    </div>
+    <div style="display:flex;gap:40px;align-items:stretch;margin-top:20px;flex:1">{first}{second}</div>
+    <div class="ev" style="margin-top:16px;font-size:11px;color:var(--grey)">证据：{esc(p.get('evidence',''))}</div>
+  </section>"""
+
 def main():
     data = json.load(open(PAGES, encoding="utf-8"))
     pages = data["pages"]
@@ -264,6 +307,9 @@ def main():
             parts.append(render_chat25(p, pid, total))
         elif dtype == "workflow" or pid == "p3":
             parts.append(render_workflow(p, pid, total))
+        elif pid in ("p4", "p5") and d.get("img"):
+            # P4/P5 插图页：图文分栏（左图右文），消除全宽留白
+            parts.append(render_split_img(p, pid, total, img_left=True))
         else:
             parts.append(render_generic(p, pid, total, idx))
     slides = "\n".join(parts)
