@@ -43,25 +43,30 @@
   .cover .speaker{margin-top:30px;padding-top:16px;border-top:1px solid rgba(221,186,103,.3);color:rgba(255,255,255,.9);font-size:15px}
   .cover .meta{margin-top:6px;font-size:12px;color:rgba(255,255,255,.55)}
 
-  /* ---------- P2：聊天表格 + 三个 insight + 双词云 ---------- */
-  .table-frame{width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px;background:#fff}
-  .table-frame img{width:100%;display:block}
-  .cap{font-size:11px;color:var(--dim);margin-top:6px}
-  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
-  .card.c-blue::before{background:var(--blue)} .card.c-teal::before{background:var(--teal)} .card.c-coral::before{background:var(--coral)}
-  .card .num{font-size:14px;font-weight:800;color:var(--cream);letter-spacing:.1em}
-  .card .num b{color:var(--gold);font-size:18px;margin-right:6px}
-  .card .fric{font-size:14px;font-weight:700;color:var(--cream);line-height:1.45;margin-top:12px}
-  .card .root{font-size:11.5px;color:var(--soft);line-height:1.5;margin-top:10px}
-  .card .insight{font-size:14px;font-weight:700;color:var(--gold);line-height:1.45;margin-top:12px}
-
+  /* ---------- P2：25 小时表格 + FRICTION/ROOT/INSIGHT 三列 + 双词云 ---------- */
+  .p2-title{font-size:30px;font-weight:800;color:var(--cream)}
+  .p2-sub{font-size:15px;color:var(--soft);margin-top:8px}
+  .tbl-wrap{margin-top:16px}
+  .tbl25{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl25 thead th{background:var(--panel);color:var(--cream);font-weight:700;font-size:12.5px;padding:10px 12px;text-align:left;border-bottom:2px solid var(--gold)}
+  .tbl25 tbody td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top;line-height:1.45}
+  .tbl25 tbody tr:hover td{background:var(--panel-2)}
+  .tbl25 tbody tr.f1 td{background:rgba(211,95,85,.12)}
+  .tbl25 tbody tr.f2 td{background:rgba(243,181,106,.10)}
+  .tbl25 td:first-child{color:var(--cream);font-weight:600;white-space:nowrap}
+  .cap{font-size:10.5px;color:var(--quiet);margin-top:6px}
+  /* 三列 FRICTION / ROOT CAUSE / INSIGHT（还原原版式：三列共享基线，无框） */
+  .fris{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px}
+  .fri-col{border-left:1px solid var(--line);padding-left:18px}
+  .fri-col .fri-h{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.12em}
+  .fri-col .fri-q{font-size:15px;font-weight:700;color:var(--cream);line-height:1.45;margin-top:10px}
+  .fri-col .fri-root{font-size:12px;color:var(--soft);line-height:1.5;margin-top:10px}
+  .fri-col .fri-insight{font-size:16px;font-weight:800;color:var(--gold);line-height:1.4;margin-top:12px}
   /* 底部：双词云对比（还原原 PPT） */
-  .wc-label{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.06em;margin-top:20px}
+  .wc-label{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.06em;margin-top:18px}
   .wc-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
   .wc-box{background:var(--fog);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center}
-  .wc-box img{width:100%;height:84px;object-fit:contain}
+  .wc-box img{width:100%;height:76px;object-fit:contain}
   .wc-cap{font-size:11px;color:#1F2A38;font-weight:700;letter-spacing:.1em;margin-top:6px}
   .src{margin-top:auto;padding-top:20px;font-size:11px;color:var(--dim)}
   .p2-title{font-size:30px;font-weight:800;color:var(--cream)}
@@ -126,32 +131,58 @@
         <div class="d3">真实导出的微信聊天，不是伪装词云</div>
       </div>
     </div>
-    <div class="p2-title">分析我们的聊天，得到三个发现</div>
-    <div class="p2-sub">从「文字对齐状态」到「体验反复对齐」再到「解释需要单人各自工作」</div>
-    <div class="table-frame">
-      <img src="media/table-final.png" alt="聊天记录表格">
+    <div class="p2-title">25 小时：时差与误解的真实一天</div>
+    <div class="p2-sub">同一段真实聊天，两个人的时间、状态与解释始终错位</div>
+
+    <!-- 表 1：25 小时关系流转（五列表格，还原原版式） -->
+    <div class="tbl-wrap">
+      <table class="tbl25">
+        <thead>
+          <tr>
+            <th>北京时间 · 上海</th>
+            <th>我 · 现实状态</th>
+            <th>实际交换</th>
+            <th>她 · 现实状态</th>
+            <th>她的当地时间 · 地点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>08/13 06:52–10:30<br>早晨</td><td>前一晚工作到很晚，仍在睡眠 / 恢复</td><td>约 2 组文字 · 1 次拍一拍</td><td>很困；从重庆出发、登机，前往北京</td><td>06:52–10:30 · 重庆 → 北京</td></tr>
+          <tr><td>10:30–12:32<br>上午</td><td>起床后继续做 PPT、工作；此前已解释过最近在赶项目</td><td>5 组文字 · 4 条语音 · 2 张照片 · 2 次拍一拍 · 1 个链接</td><td>北京机场候机、吃饭；13:15 长途飞行；询问为什么还没起床、要求汇报</td><td>10:30–12:32 · 北京机场</td></tr>
+          <tr class="f1"><td>13:15–08/14 01:00<br>下午 → 凌晨</td><td>工作、吃饭、继续准备项目；随后花约 1 小时录歌</td><td>长途飞行期间基本中断实时交换</td><td>北京起飞，约 11 小时跨洲飞行</td><td>13:15 北京起飞 → 19:00 罗马落地（当地）</td></tr>
+          <tr class="f2"><td>08/14 01:00–02:00<br>凌晨</td><td>熬夜；把录好的歌发给她，继续等她听完</td><td>约 5 组文字 · 1 首歌 · 1 次拍一拍</td><td>刚到罗马，找位置、处理落地事务；随后听歌，说"好听""在循环播放"</td><td>19:00–20:00 · 罗马</td></tr>
+          <tr><td>02:00–06:31<br>深夜 → 清晨</td><td>终于准备休息</td><td>约 3 组文字 · 1 条语音 · 1 张照片</td><td>继续转运；充电器遗失又找回；前往博洛尼亚、取行李、到家</td><td>20:00–00:31 · 罗马 → 博洛尼亚 → 家</td></tr>
+          <tr><td>12:37–13:48<br>中午</td><td>已起床、外出吃饭 / 准备继续工作</td><td>2 组文字 · 5 条语音 · 2 张照片 · 1 次拍一拍</td><td>再次主动联系；分享独居、孤独、生活、现实压力；视频仍不能替代真实拥抱</td><td>06:37–07:48 · 博洛尼亚</td></tr>
+          <tr><td>13:48–15:24<br>下午</td><td>工作；接收大量生活分享，部分通话能接，部分被工作打断</td><td>约 1 组文字 · 2 条语音 · 1 张照片 · 通话 / 呼叫</td><td>继续分享旅途和生活；明显想念、需要陪伴，主动发起联系</td><td>07:48–09:24 · 博洛尼亚</td></tr>
+          <tr><td>15:24–17:48+<br>下午</td><td>继续工作，不能持续响应</td><td>≥6 条语音 · 2+ 张照片 · 3 次有时长通话 · 1 次取消/未接</td><td>做饭、收拾房间、调整作息、分享照片，反复问"在干嘛"</td><td>09:24–11:48+ · 博洛尼亚</td></tr>
+        </tbody>
+      </table>
+      <div class="cap">表 1　25 小时关系流转（真实导出 08/13–08/14，chat-stats 统计口径）</div>
     </div>
-    <div class="cap">表 1　聊天记录（149 天 / 12,227 条真实消息）</div>
-    <div class="cards3">
-      <div class="card c-blue">
-        <div class="num"><b>01</b> · 对齐状态</div>
-        <div class="fric">「亲爱的，你会回应我，好珍贵」</div>
-        <div class="root">2026-04-01 · 被回应本身就是珍贵——"对齐"的价值直接说出来（chat-classify 沟通顺畅实例）</div>
-        <div class="insight">对齐状态后，沟通才有意义。</div>
+
+    <!-- 三列：FRICTION / ROOT CAUSE / INSIGHT -->
+    <div class="fris">
+      <div class="fri-col">
+        <div class="fri-h">FRICTION · 01</div>
+        <div class="fri-q">「我明明一直在汇报，你为什么还是觉得我没回应？」</div>
+        <div class="fri-root">状态被维护在一处，真正需要状态的互动却发生在另一处。</div>
+        <div class="fri-insight">对齐状态后，沟通才有意义。</div>
       </div>
-      <div class="card c-teal">
-        <div class="num"><b>02</b> · 体验</div>
-        <div class="fric">「想象唯一的未来，而不是给自己律法条目」</div>
-        <div class="root">2026-04-03 · 关系观的浓缩（少用"应该"，多用"想象"）——体验需要反复对齐才成资产（chat-classify 金句实例）</div>
-        <div class="insight">体验需要反复对齐，形成资产。</div>
+      <div class="fri-col">
+        <div class="fri-h">FRICTION · 02</div>
+        <div class="fri-q">「我花一小时录了一首歌，为什么还是觉得没有被回应？」</div>
+        <div class="fri-root">信息交换完成，不意味着关系意义完成。</div>
+        <div class="fri-insight">体验需要反复对齐，形成资产。</div>
       </div>
-      <div class="card c-coral">
-        <div class="num"><b>03</b> · 解释</div>
-        <div class="fric">「没有谁对对错，只有愿不愿意」</div>
-        <div class="root">2026-07-17 · 关系冲突的哲学收束——同一件事，双方的解释是两个版本（chat-classify 金句实例）</div>
-        <div class="insight">解释需要单人各自工作。</div>
+      <div class="fri-col">
+        <div class="fri-h">FRICTION · 03</div>
+        <div class="fri-q">「视频结束后，我觉得她自我中心、不断否定我。」</div>
+        <div class="fri-root">最重要的判断，往往不是形成后立刻发送。</div>
+        <div class="fri-insight">解释需要单人各自工作。</div>
       </div>
     </div>
+
+    <!-- 图 1：双词云对比 -->
     <div class="wc-label">同一个人的两个空间：说出口的 vs 想清楚的</div>
     <div class="wc-pair">
       <div class="wc-box">
@@ -163,7 +194,8 @@
         <div class="wc-cap">想清楚的 · WHAT WE WORK THROUGH</div>
       </div>
     </div>
-    <div class="src">证据：evidence/chat-stats.md（149 天 / 179 次 / 101 天）+ evidence/chat-classify.md（沟通顺畅 / 争吵原因 / 金句真实实例）</div>
+    <div class="cap">图 1　聊天记录与个人日记的词云对照</div>
+    <div class="src">证据：evidence/chat-stats.md（149 天 / 179 次 / 101 天）+ evidence/chat-classify.md（沟通顺畅 / 争吵原因 / 金句真实实例）｜表格数据：真实导出 08/13–08/14</div>
   </section>
 
 <!-- P3 Workflow：Entry to Entry 闭环 -->
