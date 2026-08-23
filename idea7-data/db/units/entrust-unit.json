@@ -18,5 +18,11 @@
       "tonight.interaction（我的履行+她的位）"
     ],
     "herSide": "tonight.interaction（她的那一面空着）"
-  }
+  },
+  "sourceInterviews": [
+    "runs/interview-v1/（丽江嘱托、分别回忆）",
+    "runs/identity-and-now/（我的现状）",
+    "runs/idea7-interview-1787408204400/（今晚行动、嘱托校正）"
+  ],
+  "note": "本单元内容全部来自访谈落盘（sourceInterviews），不是建模编的"
 }

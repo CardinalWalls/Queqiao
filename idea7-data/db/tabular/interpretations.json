@@ -1,25 +1,25 @@
 {
   "schema": "interpretations-v1",
-  "note": "中间的解释是 Tabular：每行 = 解释内容 + source(blob原话) + destination(view槽位) + state",
+  "note": "中间的解释是 Tabular：每行 = 解释内容 + source(blob原话) + destination(view槽位) + state 每个解释追溯访谈落盘（哪轮访谈/哪个data-case）——模型从访谈出来",
   "rows": [
     {
       "id": "int-entrust-words",
       "value": "这是她对我的嘱托、对我的期待",
-      "source": "blob:interview-farewell",
+      "source": "interview:runs/interview-v1/data.json（丽江嘱托素材 §97-98）+ p2-impressions 侧写",
       "destination": "we.impressions",
       "state": "confirmed"
     },
     {
       "id": "int-lijiang-memory",
       "value": "丽江分别=告别时刻的嘱托与期待",
-      "source": "blob:interview-farewell",
+      "source": "interview:runs/interview-v1/data.json（丽江/贵州分别单元）",
       "destination": "timeline.periods",
       "state": "confirmed"
     },
     {
       "id": "int-fulfillment",
       "value": "我通过书向她展示我在履行约定，请她看、问她怎么看",
-      "source": "blob:identity-and-now",
+      "source": "interview:runs/identity-and-now/data-case.json（现状清单）+ runs/idea7-interview-1787408204400/data-case.json（今晚行动）",
       "destination": "tonight.interaction",
       "state": "confirmed"
     }
