@@ -1,5 +1,5 @@
 {
-  "schema": "pages-schema-v16",
+  "schema": "pages-schema-v17",
   "source": "projected-from:pages-content.json (apply-run, render-ready)",
   "consistent": false,
   "violations": [
@@ -156,10 +156,16 @@
       },
       "timeOffsetSource": "推算：合理作息（上班族7-23 / 留学生8-23，罗马+6h=上海），重叠9h，2026-08-22",
       "impressions": [
-        "两个觉得自己是怪胎的人，在没人看得见的地方，把一段关系认真谈了下去。",
-        "分别的时候，她对我说：可以输给命运、输给任务，但不要输给自己。"
+        {
+          "text": "我们是不是怪胎，这样也能谈下去",
+          "scene": "线上聊天时"
+        },
+        {
+          "text": "分别的时候，她对我说：可以输给命运、输给任务，但不要输给自己。",
+          "scene": null
+        }
       ],
-      "impressionsSource": "侧写（SIDEWRITE-PLAN 五步 + 评估闭环，approved 2026-08-22）— 素材 blob interview-v1 §58/§97-98"
+      "impressionsSource": "侧写 v2（2026-08-22）：素材1 保留原话+加场景(线上聊天)；素材2 加场景(分别时她嘱托)"
     },
     "tonight": {
       "goal": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",

@@ -92,7 +92,7 @@ fetch('../idea7-data/book-preview.json').then(r => r.json()).then(d => {
           '<div style="font-size:13px;color:#777;margin-top:6px">' + esc(p.city) + '</div>' +
           '</div>'
       }).join('') + '</div>' +
-    (w.impressions && w.impressions.length ? '<div style="font-size:22px;line-height:1.7;margin:10px 0 16px">' + w.impressions.map(function(i){return '<div style="margin:8px 0">' + esc(i) + '</div>'}).join('') + '</div>' : '') +
+    (w.impressions && w.impressions.length ? '<div style="font-size:22px;line-height:1.7;margin:10px 0 16px">' + w.impressions.map(function(i){ var txt = (i && typeof i === 'object' && 'text' in i) ? i.text : i; var sc = (i && typeof i === 'object' && i.scene) ? i.scene : null; return '<div style="margin:8px 0">' + esc(txt) + (sc ? '<div style="font-size:12px;color:#999;margin-top:2px">' + esc(sc) + '</div>' : '') + '</div>'; }).join('') + '</div>' : '') +
     '<div style="font-size:12px;color:#777">' + esc(w.period || '') + '</div>' +
     '<details style="margin-top:8px"><summary style="font-size:12px;color:#8b5cf6;cursor:pointer">展开作息与一周</summary>' + renderTimeOffset(w.timeOffset) + renderWeek(w.timeOffset) + '</details>'
   );
