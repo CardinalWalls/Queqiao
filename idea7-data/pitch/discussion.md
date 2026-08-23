@@ -7,7 +7,7 @@
 
 | 卡 | 状态 | 大纲锚点 | 下一问 |
 |---|---|---|---|
-| **▶ P1-hook** | 讨论中 | ### 1 hook | 审 §1.7 元件测试模式 + §1.6 状态页元件：①测试规则 C1– |
+| **▶ P1-hook** | 讨论中 | ### 1 hook | P1 卡全部未决已出一份完整方案（design.content：A–H  |
 | P2-insights | 讨论中 | ### 三个 insights | P2：聊天表格用旧 PPT 哪张图（第二页_25小时表格与双词云 静态底 |
 | P3-solution | 讨论中 | ### 2 workflow | P3 Workflow 闭环图结构确认：解释→资产→书→她体验→Remi |
 | P4-done | 待开始 | ### 3 证据 | 证据页图清单：7 项证据各配什么图，逐项定义审查——从哪个开始？ |
@@ -1259,6 +1259,53 @@ These instructions apply to work under `idea7 书客松`. Use them as guidance w
 - [confirmation] 2026-08-23T09:2x:01.000Z：（对 §1.5 待确认1/2 的答复）模型目录 M1–M12 完整，就是这些；M4 生物周期显然是有隐私数据，要经过侧写的规则过滤，不显示具体的周期，只显示最终的结果，而且是用一种比较体面的方式显示出来。
 - [confirmation] 2026-08-23T09:26:46.596Z：毕竟内容真的很烂，比如说最后这个收尾，就没有看到这个价值，根本就不应该说什么爱情。这个价值就是第一，Personal data agent 它的数据得到了积累。第二，它最后可以变成一本实际的书。第三，它可以分享，可以让这个关系实际进行下去。
 - [note] 2026-08-23T09:28:25.693Z：对这些整个计划下一页的下问的所有东西提出一个方案。
+- [note] 2026-08-23T11:34:56.737Z：现在结合我们的这个书籍的这个想法，和我们之前关于那个鹊桥 Python Agent 的想法，综合给出一个项目介绍。
+- [correction] 2026-08-23T11:35:06.633Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T11:35:12.809Z：<system-reminder>
+Additional instructions from: idea6 鹊桥agent让异国恋可以说晚安/AGENTS.md
+
+These instructions apply to work under `idea6 鹊桥agent让异国恋可以说晚安`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# 结论
+
+已经废弃。
+因为 M0 是不成熟的需求+架构，一方面很空洞，没有实际的架构推进；另一方面，有错漏，修复很麻烦。
+
+后来去研究了 dsh，发现未必跟我想的一样。
+EAZO 的能力也没有研究落实。
+前端什么效果体验我也没有想好。
+
+## 过期的信息
+
+“# 这里是什么
+
+我是 Idea 6 的目录说明：这里要把「异国恋也可以说晚安」按已冻结的总基线做成可体验的产品。刚进 Idea 6、或要分清总基线和当前工单时读我。只改某份架构手写稿、或人已经知道路径时，不必读我。
+
+# 找东西
+
+- AUTHORITATIVE BASELINE：`openspec/baseline/queqiao-mvp-baseline-review/`（coverage-matrix、golden-scenarios、feasibility-preconditions、milestone-acceptance）。Current Change 不得代替它。M0 人验收已 PASS（2026-08-19）；下一项是基线里的 M1，不是重做 M0。
+- M0 已封施工单：`openspec/changes/arch…（截断）
 
 ### 设计内容（design）
 - 内容：【P1 封面 · 任务注册（负责人 2026-08-23 指令）】
@@ -1291,22 +1338,34 @@ These instructions apply to work under `idea7 书客松`. Use them as guidance w
 
 【元件测试模式注册 · 2026-08-23 09:19 原话】"从测试的角度做一个这种测试的模式出来：我输入是什么，经过校验之后会反映出一个什么样的结果，每个元件应该是一个什么样状态，应该有这么一个严谨的测试的背后。"
 → 已注册：RELATIONSHIP-MODEL.md §1.7 元件测试模式——输入（元件引用模型数据）→ 校验（C1 完备性/C2 侧写/C3 审定/C4 隐私/C5 状态机/C6 引用不悬空）→ 断言（元件状态+显示）；状态页元件测试矩阵 T1 单边缺/T2 双边齐/T3 未侧写/T4 未审定/T5 已审定/T6 隐私越界。落地：测试是元件属性，插件可执行回归，防瞎改。
+
+【P1 卡全部未决 · 完整方案（2026-08-23，负责人要"整个计划下一页下问的所有东西提出一个方案"）】
+A. 副标题裁决：统一为「让时差变成一种呼吸」——书封面（book-model-pages 定案）与 PPT 封面同一副标题（standard 第1条"与书封面一致"）。脚本 v2 现写「让异国恋呼吸起来」保留为演讲口播句（口头表达 ≠ 页面副标题），页面副标题统一。
+B. 书介绍/项目介绍权威版本：PITCH.md（P1–P3 已确认）+ proposal.md（愿景起源）为权威；04-book.md 是 Eazo 归档输入素材，只作对照不作权威（AGENTS.md 纪律）。
+C. 城市/时差：按侧写合规改为「罗马 / 东八区 vs 欧洲中部时间」（6h 夏令/7h 冬令）——standard 第5条已锁定；PITCH P1「西班牙/七小时」同步改，脚本 v2 已按侧写版写。
+D. 状态页四区块（身份卡/作息时间轴/状态报告/感受对齐）：确认保留（§1.6 注册）。
+E. 作息时间轴形态：双形态同数据——交互版（拖动 24h 双时区轴小游戏，Eazo 已有）为主 + 静态差距图（降级/无交互回退）；数据层一套（M1+M2+M3），渲染两个 View（Eazo=View 原则）。
+F. "今天经历了什么"数据来源：每晚对齐时的状态输入（我/她各自填今天）经访谈结构化 → 侧写 → 进状态页为主；聊天记录作素材交叉验证（访谈唯一入口约束不破）。
+G. 测试规则：C1–C6 确认；新增 C7 层间隔离校验（书籍层改动可追溯、不反向污染源数据，对应 §0b 约束⑦"会不会瞎改"）。其余不加。
+H. 07:02:15「你把我的内容都删除了」：已核查无删除，statements 只增不减、上次提交仅新增；comm-output 截断是插件展示行为。关闭，不再列为未决。
+
+【综合项目介绍 · 2026-08-23 负责人指令 11:34:56 原话】"现在结合我们的这个书籍的这个想法，和我们之前关于那个鹊桥 Python Agent 的想法，综合给出一个项目介绍。"
+→ 已产出：`idea7 书客松/PROJECT-INTRO.md`（draft v1）——综合两条思想线：
+  · 鹊桥 Agent 线（Idea 6，继承）：两个独立 Personal Agent + 每晚 relationship heartbeat + Realtime/Event/Stack 三 scope + Night Entry settled（"晚安不是一句话，是关系状态"）+ 真人批准边界；
+  · 书线（Idea 7，主线）：三个洞察（媒介/对齐/解释）→ 每晚 Night Unit → 5 页书（封面/我们状态页/今晚/时间轴/话题）从 M1–M12 投影 → 侧写转译 → Eazo 成书 → 她 Remix → 书继续长；
+  · 综合一句话："两个隔着时差的人，各自有一个属于自己的 Personal Agent（鹊桥），每晚完成一次真正的晚安；一晚一晚沉淀下来，长成一本可以打开、进入、回应的书。《一千零一个晚安》——让时差变成一种呼吸。"
+  · 侧写合规：罗马 / 东八区 vs 欧洲中部时间、化名夏纳/英扎、无真实姓名与日程细节。
+  · 待审定：负责人过目后定稿 → 供 P1 封面 hook 与 PITCH 引用。
 - 主视觉：（空）
-- 证据：idea7 书客松/evidence/chat-stats.md、idea7 书客松/COVER-DESIGN.md、idea7 书客松/evidence/book-model-pages.md
+- 证据：idea7 书客松/evidence/chat-stats.md、idea7 书客松/COVER-DESIGN.md、idea7 书客松/evidence/book-model-pages.md、**idea7 书客松/PROJECT-INTRO.md（新增）**
 - 讲稿要点：（无）
 
 ### 未决问题
-- 状态页元件的四区块（身份卡/作息时间轴/状态报告/感受对齐）对吗？
-- 作息时间轴：保留小游戏形态，还是退化为静态差距图？两者都要设计吗？
-- 状态报告的"今天经历了什么"数据从哪来（聊天记录经访谈 vs 每日打卡）？
-- 元件测试模式（§1.7）的校验规则 C1–C6 与测试矩阵，对吗？要不要加别的校验？
-- 书介绍/项目介绍权威版本用哪个？（04-book.md 愿景 vs proposal.md vs PITCH P1）
-- PITCH P1「她在西班牙/七小时时差」是否按侧写版改为「罗马 / 东八区 vs 欧洲中部时间」？（脚本草稿已按侧写版写，待确认）
-- 副标题两版冲突：COVER-DESIGN 版「让人们在变化中也可以相爱」vs pages-content/book-model 版「让时差变成一种呼吸」——用哪个？
-- 07:02:15「你把我的内容都删除了」——已核查：无删除，statements 只增不减、上次提交仅新增；comm-output 显示截断是插件展示行为。若指别处，请指出具体位置
+- 【方案裁决】A 副标题统一「让时差变成一种呼吸」？B 权威版本=PITCH+proposal？C 城市时差改侧写版？D 四区块确认？E 双形态？F 数据来源方案？G C1–C6+C7？——逐项或整体拍板
+- 【综合项目介绍】PROJECT-INTRO.md（draft v1）是否定稿？通过 → 供 P1 封面 hook 与 PITCH 引用
 
 ### 下一问
-审 §1.7 元件测试模式 + §1.6 状态页元件：①测试规则 C1–C6 对吗 ②四区块对吗 ③作息时间轴小游戏还是静态图 ④"今天经历了什么"数据从哪来——四项确认后定案，回 P1 脚本草稿 v2 审。
+负责人指令 11:34:56 已响应：综合书籍+鹊桥 Agent 的项目介绍已产出（idea7 书客松/PROJECT-INTRO.md，draft v1）。请审定：①项目介绍整体通过/要改哪节？②A–H 方案裁决是否一并拍板（全过 → P1 standard 逐行 confirmed + 脚本 v2 副标题统一 + 进 HTML）？
 
 ---
 
