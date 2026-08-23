@@ -1,7 +1,7 @@
 {
   "schema": "ppt-pages-v2",
   "note": "PPT 文档系统：每页结构化（六问字段），由插件维护；HTML 只从这份文档渲染，不手改 HTML。 v2：每页加 diagram(图) 与 full(全量内容) 字段——讨论内容全量入页，图是必须的。",
-  "updatedAt": "2026-08-23T08:40:00+08:00",
+  "updatedAt": "2026-08-23T08:50:00+08:00",
   "pages": [
     {
       "id": "p1",
@@ -138,35 +138,61 @@
     },
     {
       "id": "p3",
-      "title": "Workflow：从一个人的解释，到两个人的书",
-      "core": "隐私数据 → 访谈 → 侧写 → 结构化 → 书 → 她体验 → 她 Remix → 两个人的资产 = 这本书",
-      "content": "一个人真实的解释是起点（隐私数据，说不出口）；经访谈采集、侧写转译、结构化建模，变成一本她能打开、能回应的书；她体验、修改、Remix，两个人的解释合流成资产——这就是《1001 个晚安》，每晚一次，书继续长。",
+      "title": "Workflow：从隐私数据到两个人的书",
+      "core": "七步管线：隐私数据→访谈→结构化→侧写→放进 EAZO→分享→Remix；回写闭环，书继续长",
+      "content": "隐私数据不能直接给人看；必须经访谈采集、结构化字段化、侧写转译，才能变成她能打开、能回应的书；她 Remix 回来，两个人的解释合流成资产，书继续长。",
       "evidence": "06-整体计划.md + WORKFLOW.md §2",
       "state": "draft",
       "detail": {
         "type": "workflow",
-        "title": "从一个人的解释，到两个人的书",
-        "sub": "一个人真实的解释是起点；两个人的解释合流，才是一本书",
-        "loop": [
+        "title": "从隐私数据，到两个人的书",
+        "sub": "每一步都有真实产物；她 Remix 回来，书继续长",
+        "steps": [
           {
-            "d": "我的解释 · 隐私数据",
-            "p": "真实但说不出口 → 访谈（唯一授权入口）"
+            "n": "隐私数据",
+            "d": "原始聊天 / 访谈原话",
+            "p": "真实但不能直接给人看 → blob/",
+            "doc": "大纲 workflow 起点：隐私数据"
           },
           {
-            "d": "侧写 · 结构化",
-            "p": "转译隐私 → 书文字唯一合法来源 → 资产（三库）"
+            "n": "访谈",
+            "d": "唯一授权入口 · 八原则采集我的印象",
+            "p": "runs/（data-case + 原话落盘）",
+            "doc": "interview-package.md"
           },
           {
-            "d": "放进 EAZO → 书",
-            "p": "View 渲染 → 分享给她"
+            "n": "结构化",
+            "d": "L1 原始素材 → 结构化字段（三库）",
+            "p": "db/tabular（id/value/source/dest/level/state）",
+            "doc": "structuring-method.md L1"
           },
           {
-            "d": "她体验 · 她 Remix",
-            "p": "看现状 → 改解释 → 她的理解写进来"
+            "n": "侧写",
+            "d": "L2 字段 → 读者语言（五步+评估）",
+            "p": "sidewrite/（书文字唯一合法来源）",
+            "doc": "structuring-method.md L2 / sidewrite-demo"
+          },
+          {
+            "n": "放进 EAZO",
+            "d": "L3 字段 → 页面槽位（View 渲染）",
+            "p": "preview/（Eazo 不拥有数据）",
+            "doc": "eazo-fields.md / structuring-method L3"
+          },
+          {
+            "n": "分享 APP",
+            "d": "书发给她",
+            "p": "published → sent_to_her",
+            "doc": "INTERACTION-MODEL 状态机"
+          },
+          {
+            "n": "Remix",
+            "d": "她回应 / 改元件",
+            "p": "her_remixed → 回写模型 → 书继续长",
+            "doc": "remix-success.md / INTERACTION-MODEL"
           }
         ],
-        "back": "两个人的资产 = 这本书 ↺ 每晚一次，一夜一夜",
-        "core": "一个人的解释是起点；两个人的解释合流成资产——这就是这本书。"
+        "back": "两个人的解释合流成资产 ↺ 书继续长，每晚一次，一夜一夜",
+        "core": "隐私数据不能直接给人看；两个人的解释合流成资产——这就是这本书。"
       },
       "full": "核心 Workflow 七步：1隐私数据→2访谈→3结构化→4侧写→5放进EAZO→6分享→7Remix；每步都有真实产物（runs/db/preview/her_remixed）；回写闭环：我的解释→资产→书→她体验→她Remix→回模型→书继续长。",
       "diagram": "七步管线图（横向+回写闭环）",
