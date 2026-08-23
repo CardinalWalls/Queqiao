@@ -1,0 +1,22 @@
+{
+  "schema": "unit-v1",
+  "unit": {
+    "id": "unit-entrust",
+    "type": "承诺型",
+    "facts": [
+      "blob:interview-farewell（丽江嘱托原话）",
+      "blob:identity-and-now（我的现状清单）"
+    ],
+    "interpretations": [
+      "int-entrust-words",
+      "int-lijiang-memory",
+      "int-fulfillment"
+    ],
+    "view": [
+      "we.impressions（P2 嘱托句）",
+      "timeline.periods（丽江回忆）",
+      "tonight.interaction（我的履行+她的位）"
+    ],
+    "herSide": "tonight.interaction（她的那一面空着）"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "unit-v1",
+  "note": "单元 Schema：把 原始数据(blob) + 解释(tabular) + 书页位置(view槽位) 聚合绑定",
+  "unit": {
+    "id": "string",
+    "type": "承诺型 | 连接请求型 | ...",
+    "facts": [
+      "blob 引用"
+    ],
+    "interpretations": [
+      "tabular 行 id"
+    ],
+    "view": [
+      "page-slots 槽位 id"
+    ],
+    "herSide": "view 槽位 id | null"
+  }
+}

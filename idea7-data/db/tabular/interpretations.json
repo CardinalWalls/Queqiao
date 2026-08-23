@@ -1,0 +1,27 @@
+{
+  "schema": "interpretations-v1",
+  "note": "中间的解释是 Tabular：每行 = 解释内容 + source(blob原话) + destination(view槽位) + state",
+  "rows": [
+    {
+      "id": "int-entrust-words",
+      "value": "这是她对我的嘱托、对我的期待",
+      "source": "blob:interview-farewell",
+      "destination": "we.impressions",
+      "state": "confirmed"
+    },
+    {
+      "id": "int-lijiang-memory",
+      "value": "丽江分别=告别时刻的嘱托与期待",
+      "source": "blob:interview-farewell",
+      "destination": "timeline.periods",
+      "state": "confirmed"
+    },
+    {
+      "id": "int-fulfillment",
+      "value": "我通过书向她展示我在履行约定，请她看、问她怎么看",
+      "source": "blob:identity-and-now",
+      "destination": "tonight.interaction",
+      "state": "confirmed"
+    }
+  ]
+}
