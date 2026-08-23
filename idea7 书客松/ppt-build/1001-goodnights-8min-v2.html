@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《1001 个晚安》8 分钟路演</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fafaf8; --ink:#0a0a0a; --grey:#737373; --line:#e0e0e0;
+    --accent:#002FA7; --accent-on:#ffffff; --accent-bright:#5B7BFF;
+    --gold:#C9A227; --sans:"Inter","PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+  .deck{height:100vh;overflow:hidden;position:relative}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:64px 80px;overflow:hidden}
+  .slide.active{display:flex}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:20px}
+  h1{font-size:52px;line-height:1.15;font-weight:900;letter-spacing:-.01em;max-width:16em}
+  h2{font-size:34px;line-height:1.25;font-weight:800;max-width:20em}
+  .sub{font-size:18px;color:var(--grey);margin-top:14px;font-weight:400}
+  .core{margin-top:26px;font-size:21px;line-height:1.6;color:#333;max-width:28em;font-weight:400}
+  .core b{color:var(--accent);font-weight:800}
+  .grid{display:grid;gap:16px;margin-top:32px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .card .t{font-size:13px;color:var(--grey);letter-spacing:.05em;margin-bottom:8px}
+  .card .v{font-size:18px;line-height:1.5;font-weight:600}
+  .card .s{font-size:13px;color:var(--grey);margin-top:10px}
+  .flow{display:flex;align-items:center;gap:10px;margin-top:32px;flex-wrap:wrap}
+  .flow .step{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600}
+  .flow .sep{color:var(--accent);font-weight:800}
+  .q{font-size:22px;line-height:1.55;font-style:italic;color:#222;margin-top:26px;border-left:4px solid var(--accent);padding-left:20px;max-width:30em}
+  .src{margin-top:auto;padding-top:26px;font-size:12px;color:#a3a3a3}
+  .arrow{position:absolute;bottom:28px;right:80px;font-size:15px;color:var(--grey);letter-spacing:.05em}
+  .counter{position:absolute;top:28px;right:80px;font-size:13px;color:var(--grey)}
+  .speaker{font-size:15px;color:var(--grey);margin-top:18px}
+  /* P1 封面：鹊桥图背景 */
+  .slide.cover{padding:0}
+  .cover .cover-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:64px 80px;
+    background:linear-gradient(to bottom, rgba(10,10,20,.10) 0%, rgba(10,10,20,.55) 78%, rgba(10,10,20,.82) 100%), url('media/cover.png') center/cover no-repeat;
+    color:#fff}
+  .cover .logo{position:absolute;top:36px;left:80px;width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+  .cover h1{font-size:64px;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .cover .sub{color:rgba(255,255,255,.92);font-size:22px;margin-top:16px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .cover .core{color:rgba(255,255,255,.96);font-size:20px;margin-top:18px;max-width:30em;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .cover .speaker{margin-top:30px;border-top:1px solid rgba(255,255,255,.28);padding-top:18px;color:rgba(255,255,255,.85)}
+  .cover .kicker{color:var(--gold);letter-spacing:.22em}
+  .cover .meta{margin-top:6px;font-size:13px;color:rgba(255,255,255,.65)}
+  /* P3 Workflow 闭环图 */
+  .loop{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:26px;flex-wrap:wrap}
+  .loop .node{border:1.5px solid var(--accent);background:#fff;border-radius:14px;padding:16px 20px;text-align:center;min-width:128px}
+  .loop .node .n{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.05em}
+  .loop .node .d{font-size:14px;font-weight:600;margin-top:4px}
+  .loop .node .p{font-size:11px;color:var(--grey);margin-top:6px;font-family:ui-monospace,monospace}
+  .loop .sep{color:var(--accent);font-weight:900;font-size:20px}
+  .loop .back{flex-basis:100%;text-align:center;color:var(--accent);font-size:13px;margin-top:8px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- P1 封面 -->
+  <section class="slide cover active">
+    <img class="logo" src="media/logo.png" alt="logo">
+    <div class="cover-inner">
+      <div class="kicker">QUEQIAO · BOOK</div>
+      <h1>《1001 个晚安》</h1>
+      <div class="sub">让时差变成一种呼吸</div>
+      <div class="core">一对异国恋人，隔着时差。<br>连一句晚安，都很难说出口。</div>
+      <div class="speaker">主讲 · 项目负责人</div>
+      <div class="meta">2026 年 8 月 23 日 · 书客松路演</div>
+    </div>
+  </section>
+
+  <!-- P2 聊天数据：三个 insight -->
+  <section class="slide">
+    <div class="kicker">P2 · 三个 Insight</div>
+    <h2>分析我们的聊天，得到三个发现</h2>
+    <div class="sub">149 天 · 179 次晚安 · 12,227 条消息（真实导出）</div>
+    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-top:26px;align-items:start">
+      <div>
+        <img src="media/chat-table-25h.png" alt="聊天记录表格" style="width:100%;border:1px solid var(--line);border-radius:10px">
+        <div style="font-size:12px;color:var(--grey);margin-top:8px">表 1　聊天记录片段（149 天 / 12,227 条真实消息）</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card"><div class="t">① 对齐状态</div><div class="v">对齐状态后，沟通才有意义</div></div>
+        <div class="card"><div class="t">② 体验</div><div class="v">体验需要反复对齐，形成资产</div></div>
+        <div class="card"><div class="t">③ 解释</div><div class="v">解释需要单人各自工作</div></div>
+        <img src="media/wordcloud-chat.png" alt="词云" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#0a0a12">
+        <div style="font-size:12px;color:var(--grey)">图 1　聊天词云（亲亲 / 拥抱 / 晚安 / 亲爱的 / 爱你）</div>
+      </div>
+    </div>
+    <div class="src">证据：evidence/chat-stats.md（149/179/101）+ evidence/chat-classify.md（三类实例）｜脚本：ppt-scripts/P2-聊天数据.md</div>
+  </section>
+
+  <!-- P3 Workflow：Entry to Entry 闭环 -->
+  <section class="slide">
+    <div class="kicker">P3 · Workflow</div>
+    <h2>Entry Regenerates Entry</h2>
+    <div class="sub">一次解释，长成两个人的资产</div>
+    <div class="loop">
+      <div class="node"><div class="n">01 我的解释</div><div class="d">访谈 + 聊天</div><div class="p">runs/</div></div>
+      <div class="sep">→</div>
+      <div class="node"><div class="n">02 资产</div><div class="d">三库：BLOB / Tabular / Graph</div><div class="p">db/</div></div>
+      <div class="sep">→</div>
+      <div class="node"><div class="n">03 书</div><div class="d">EAZO = View</div><div class="p">preview/</div></div>
+      <div class="sep">→</div>
+      <div class="node"><div class="n">04 她体验</div><div class="d">打开 → 看现状</div><div class="p">published → sent_to_her</div></div>
+      <div class="sep">→</div>
+      <div class="node"><div class="n">05 她 Remix</div><div class="d">改解释 · 补她的那一面</div><div class="p">her_remixed</div></div>
+      <div class="back">↺ 回写模型 → 书继续长 → 每晚一次，一夜一夜</div>
+    </div>
+    <div class="core">一个人的解释，变成<b>两个人的资产</b>——这就是这本书。</div>
+    <div class="src">证据：WORKFLOW.md（10 步）+ INTERACTION-MODEL.md（状态机）+ idea7-data/db/（三库）｜脚本：ppt-scripts/P3-Workflow.md</div>
+  </section>
+
+  <div class="counter" id="counter">1 / 3</div>
+  <div class="arrow">← → 翻页</div>
+</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  function go(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('active',k===i));counter.textContent=(i+1)+' / '+slides.length}
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+  let x0=null;document.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null},{passive:true});
+  go(0);
+</script>
+</body>
+</html>

@@ -7,10 +7,10 @@
 
 | 卡 | 状态 | 大纲锚点 | 下一问 |
 |---|---|---|---|
-| **▶ P1-hook** | 讨论中 | ### 1 hook | 我们现在是什么？——先对齐书介绍（04-book.md：让两个人在不断变 |
-| P2-insights | 待开始 | ### 三个 insights | 逐行过三个 insight：每个 insight 的措辞与实例对吗？ |
-| P3-solution | 待开始 | ### 2 workflow | 这条线的每一站对应哪个真实产物？逐站确认。 |
-| P4-done | 待开始 | ### 3 证据 | 三条线各自的真实产物路径，逐条列出确认。 |
+| **▶ P1-hook** | 讨论中 | ### 1 hook | P1 封面脚本：标题《1001 个晚安》+ 副标题「让人们在变化中也可以 |
+| P2-insights | 讨论中 | ### 三个 insights | P2：聊天表格用旧 PPT 哪张图（第二页_25小时表格与双词云 静态底 |
+| P3-solution | 讨论中 | ### 2 workflow | P3 Workflow 闭环图结构确认：解释→资产→书→她体验→Remi |
+| P4-done | 待开始 | ### 3 证据 | 证据页图清单：7 项证据各配什么图，逐项定义审查——从哪个开始？ |
 | P5-model | 待开始 | #### 3.2.1 访谈背后的关系模型 | 这页展示哪几块最有力？逐块定。 |
 | P6-sidewrite | 待开始 | ### 3.3 侧写 skill 介绍 | 对照例选哪一个？ |
 | P7-interaction | 待开始 | ### 3.5 Remix | 两条路径的示例各选哪个真实案例？ |
@@ -22,11 +22,11 @@
 ## ▶️ P1 · hook：异国恋如何说晚安？（讨论中） ｜ 大纲锚点：### 1 hook
 
 ### 完成标准（逐行讨论）
-- ☐ 对齐书介绍与项目介绍（我们是什么）
-- ☐ 有真实内容，不空洞（不是只有一句问题）
-- ☐ 锚定真实证据（chat-stats.md：149天/179次晚安/101天）
-- ☐ 侧写合规（只用侧写后数据；西班牙7h作废）
-- ☐ 主视觉 + 讲稿要点可讲
+- ☐ 标题《1001 个晚安》+ 副标题与书封面一致（让人们在变化中也可以相爱）
+- ☐ 用鹊桥图（素材/封面.png）+ logo
+- ☐ 含演讲人 + 页面传达目标
+- ☐ 有演讲脚本（每页结构化）
+- ☐ 侧写合规（只用侧写后数据；罗马/东八区 vs 欧洲中部）
 
 ### 负责人原话（statements，逐条 verbatim）
 - [requirement] seed：第一个 hook 不够强烈，需要完整的设计。hook 完全没有内容，应该跟书的介绍对齐、跟项目介绍对齐。现在我们是什么，说就完全不清楚。
@@ -37,9 +37,133 @@
 - [question] 2026-08-23T06:34:20.552Z：所以说现在从访谈层、从数据层，我能不能看到这个模型？如果我从，比如说从书籍层，我改了，我要进行它优化，那它会不会瞎改？它能不能从我们这个模型诞生出正确的结果？
 - [note] 2026-08-23T06:34:36.084Z：以上这些都是对模型层模型建立的这么一个约束，好好写。
 - [note] 2026-08-23T06:36:52.160Z：完成模型构建的所有工作
+- [note] 2026-08-23T06:40:19.871Z：<goal_round>
+Objective: "把路演核心大纲原文原封不动地转换为可执行机制（原文存档+证据清单+执行规则+状态追踪），并按机制逐项产出全部证据（聊天统计/访谈/关系模型交互案例/侧写/EAZO结构化与提示词/Remix），最终支撑今天的 8 分钟路演 PPT 证据包。"
+Round: 7/15
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+- [correction] 2026-08-23T06:40:49.063Z：那我们开始排练这个 8 分钟的 PPT，那么 PPT 的第一页我就照着大纲来读了。我排练好之后，你应该去用我们已经安装好的思路去把这个 PPT 做出来。第一页的封面已经，第一页它是一个封面。那么这个封面之前的 Ideas 已经有过了，就是鹊桥的那张图，你需要找到它。然后这一页我们的标题就是 1001》，而《这个内容和书籍的封面保持一致，就是说法保持一致，就标题、副标题。然后包括我们的演讲人，还有这个页面的要传达的目标。你要首先写一个脚本，就是演讲的脚本。PPT 每张 PPT 都有这么一个结构化的东西。现在把这个东西建立起来，然后根据这个东西去生成 HTML 的 PPT，它是一个 Workflow。
+
+第二页就是一个，仍然沿用上一次的 PPT。之前的那个 PPT 里是一个聊天记录表格，那个 PPT 已经做得很紧凑很好了，你直接把它借鉴过来就可以了。那个聊天记录表格，右下角是个词云，上面写的 3 个痛点，那 3 个痛点文案需要改一下，我们现在有更好的版本，就 3 个 insight，就用我们这个大纲里面的 3 个 insight 是更好的。
+
+前面提到第一页和第二页这些任务你都要完成，你要把它详细的注册，然后依次的完成，不完成就不要停止。这个东西你需要一个任务，一个明确的机制来保证。先把这个结果就注册出来，然后这个插件通过这个注册的入口去检查这个结果。
+
+然后是这个 Workflow，这个 Workflow 的话基本上就是这个结构，它需要一个很好的信息层级才能把这个 Workflow 讲清楚。首先它需要一个一个位置来记录它的信息，就是说这个大概 Workflow 想法就是和之前的 Entry to Entry 是一样的，它是要能够从一个人的解释生成一个资产，然后让另外一个人体验体验的同时，进行修改，进行 Remix，然后两个人的加在一起形成的一个资产，这就是我们一本书。
+地方主…（截断）
+- [note] 2026-08-23T06:41:17.192Z：继续我们没有完成的沟通任务。
+- [correction] 2026-08-23T06:44:33.994Z：<system-reminder>
+Additional instructions from: idea4 personal agent/复赛版本 2/AGENTS.md
+
+These instructions apply to work under `idea4 personal agent/复赛版本 2`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# 这里是什么
+
+这是复赛版本 2 的常驻入口。进入本目录处理鹊桥 Pitch 时读我；只处理其他项目时不要读我。
+
+# 找东西
+
+- `鹊桥_Pitch_复赛版本2_六页.pptx`：当前唯一 PPT 工作源；首页已优化，第二页 PROBLEM 已完成，第 3–6 页是统一空模板。
+- `鹊桥_Pitch_统一主题空模板_六页.pptx`：未填内容的六页母版，只在需要重置页面时使用。
+- `封面可编辑源_v12.pptx`：首页优化前的来源文件，只作回查，不再作为工作源。
+- `设计系统.md`：六页统一主题、首页、第二页分区和空模板约束。
+- `素材清单.md` 与 `素材/`：图片来源；第二页静态底图和 QA 预览也在 `素材/`。
+- `2 PROBLEM 重构.md`：第二页内容来源；`deck/` 是已废弃的旧 PPTD 生产线，不要运行。
+- `../../.omp/skills/ppt-pitch-build/SKILL.md`：PPT 的直接可见编辑规则。
+
+# 能跑的东西
+
+实际改稿时，用 Keynote 或 PowerPoint 直接打开 `鹊桥_P…（截断）
+- [note] 2026-08-23T06:44:58.593Z：'/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/cexie-sidewrite-skill.zip' 这个是侧写 Skill 直接用上，然后放在我们闭环里。
+- [correction] 2026-08-23T06:47:10.082Z：你是 PPT 页面设计师。读取脚本文件 "idea7 书客松/ppt-scripts/P1-封面.md"（工作区根：/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent）。
+     提取该页的：标题、副标题、演讲人、页面目标、唯一核心判断、主视觉描述、内容预算各点、演讲脚本全文。
+     返回 JSON 对象：{"id":"P1","title":"...","subtitle":"...","speaker":"...","goal":"...","core":"...","visual":"...","points":["..."],"script":"..."}
+     只返回 JSON，不要多余文字。
+- [correction] 2026-08-23T06:47:10.110Z：你是 PPT 页面设计师。读取脚本文件 "idea7 书客松/ppt-scripts/P2-聊天数据.md"（工作区根：/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent）。
+     提取该页的：标题、副标题、演讲人、页面目标、唯一核心判断、主视觉描述、内容预算各点、演讲脚本全文。
+     返回 JSON 对象：{"id":"P2","title":"...","subtitle":"...","speaker":"...","goal":"...","core":"...","visual":"...","points":["..."],"script":"..."}
+     只返回 JSON，不要多余文字。
+- [correction] 2026-08-23T06:47:10.138Z：你是 PPT 页面设计师。读取脚本文件 "idea7 书客松/ppt-scripts/P3-Workflow.md"（工作区根：/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent）。
+     提取该页的：标题、副标题、演讲人、页面目标、唯一核心判断、主视觉描述、内容预算各点、演讲脚本全文。
+     返回 JSON 对象：{"id":"P3","title":"...","subtitle":"...","speaker":"...","goal":"...","core":"...","visual":"...","points":["..."],"script":"..."}
+     只返回 JSON，不要多余文字。
+- [correction] 2026-08-23T06:47:11.585Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T06:47:11.740Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [correction] 2026-08-23T06:47:11.962Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [question] 2026-08-23T06:47:47.364Z：侧写的问题，它是它需要作为一个明确的工具被其他人调用。现在侧写有什么用吗？在我们整个闭环里，是是这个问题。然后你在 PPT 里又怎么讲这个闭环，也是个问题。
 
 ### 设计内容（design）
-- 内容：（空）
+- 内容：【P1 封面 · 任务注册（负责人 2026-08-23 指令）】
+标题：《1001 个晚安》（与书籍封面一致）
+副标题：让人们在变化中也可以相爱（COVER-DESIGN 已定，与书封面一致）
+演讲人：项目负责人
+页面目标：hook 读者 + 立住书（项目描述，非侧写）
+主视觉：鹊桥图（idea4 复赛版本2 素材/封面.png：星空+飞鸟+金色弧形光带）+ logo（双鸟心形）
+演讲脚本：待写（每张 PPT 都有结构化脚本：标题/副标题/演讲人/目标/脚本）
+来源：负责人 2026-08-23「PPT 第一页是封面…标题就是《1001 个晚安》…与书籍封面保持一致…鹊桥的那张图…先写演讲脚本，再生成 HTML」
 - 主视觉：（空）
 - 证据：idea7 书客松/evidence/chat-stats.md
 - 讲稿要点：（无）
@@ -47,24 +171,31 @@
 ### 未决问题
 - 书介绍/项目介绍权威版本用哪个？（04-book.md 愿景 vs proposal.md vs PITCH P1）
 - PITCH P1「她在西班牙/七小时时差」是否按侧写版改为「罗马 / 东八区 vs 欧洲中部时间」？
+- 「没有其他单元，这是唯一我认同的」——指的是哪个单元？
+- 丽江为什么没有注册到模型里？（缺口在哪一层？）
+- 模型生命周期：怎么才算建立好？书籍和访谈怎么继续？
 
 ### 下一问
-我们现在是什么？——先对齐书介绍（04-book.md：让两个人在不断变化的处境下仍然可以相爱）与项目介绍（proposal.md：让人们能够在变化的条件下相爱），提出候选表述逐行对齐，再定 hook 标准。
+P1 封面脚本：标题《1001 个晚安》+ 副标题「让人们在变化中也可以相爱」+ 鹊桥图 + 演讲人 + 目标——先逐行确认这 5 项标准，还是直接写脚本草稿给你审？
 
 ---
 
-## ▶️ P2 · 三个 insight（递进）（待开始） ｜ 大纲锚点：### 三个 insights
+## ▶️ P2 · 三个 insight（递进）（讨论中） ｜ 大纲锚点：### 三个 insights
 
 ### 完成标准（逐行讨论）
-- ☐ 三个 insight 递进成立（媒介→对齐易误解→解释才是核心）
-- ☐ 每个 insight 有真实聊天实例支撑（chat-classify.md）
-- ☐ 结构结论：数据分已解释 vs 未解释
+- ☐ 聊天记录表格沿用旧 PPT（紧凑、可借鉴）
+- ☐ 3 个痛点文案改为大纲 3 insight（对齐/体验/解释）
+- ☐ 词云保留（右下角）
+- ☐ 每页结构化脚本
 
 ### 负责人原话（statements，逐条 verbatim）
-- （暂无）
+- [requirement] 2026-08-23T06:45:00.000Z：第二页沿用上一次 PPT 的聊天记录表格（已做得很紧凑很好，直接借鉴）；右下角词云，上面写 3 个痛点，痛点文案改为大纲的 3 个 insight。
 
 ### 设计内容（design）
-- 内容：（空）
+- 内容：【P2 · 聊天记录表格 + 词云 + 3 insight · 任务注册（负责人 2026-08-23 指令）】
+沿用旧 PPT：聊天记录表格（第二页_25小时表格与双词云 静态底图）——已经很紧凑很好，直接借鉴
+右下角词云 + 上面写 3 个痛点 → 痛点文案改为大纲的 3 个 insight（更好的版本）
+大纲 3 insight：① 对齐状态后沟通才有意义 ② 体验需要反复对齐，形成资产 ③ 解释需要单人各自工作
 - 主视觉：（空）
 - 证据：idea7 书客松/evidence/chat-classify.md
 - 讲稿要点：（无）
@@ -73,22 +204,27 @@
 - （无）
 
 ### 下一问
-逐行过三个 insight：每个 insight 的措辞与实例对吗？
+P2：聊天表格用旧 PPT 哪张图（第二页_25小时表格与双词云 静态底图）？3 个 insight 文案逐行确认？
 
 ---
 
-## ▶️ P3 · Solution：一本书让解释可互动（待开始） ｜ 大纲锚点：### 2 workflow
+## ▶️ P3 · Solution：一本书让解释可互动（讨论中） ｜ 大纲锚点：### 2 workflow
 
 ### 完成标准（逐行讨论）
-- ☐ 一本书如何让解释可互动/可交互/可Remix，一条线讲清
-- ☐ 与 workflow 管线对应（隐私→访谈→侧写→结构化→EAZO→分享→Remix）
-- ☐ 《1001 个晚安》继续长下去（一来一回）
+- ☐ 闭环图（Entry to Entry）：解释→资产→她体验+Remix→两人资产=书
+- ☐ 每站标真实产物路径
+- ☐ 信息层级讲清（不是一个流程清单）
+- ☐ 演讲脚本
 
 ### 负责人原话（statements，逐条 verbatim）
 - （暂无）
 
 ### 设计内容（design）
-- 内容：（空）
+- 内容：【P3 · Workflow（Entry to Entry）· 任务注册（负责人 2026-08-23 指令）】
+闭环图：我的解释 → 资产（三库）→ EAZO 书 → 她体验 → 她 Remix → 回写 → 书继续长
+每站标真实产物（runs/ → db/ → preview/ → 她）
+一句话：两个人的资产 = 一本书
+脚本：idea7 书客松/ppt-scripts/P3-Workflow.md
 - 主视觉：（空）
 - 证据：（无）
 - 讲稿要点：（无）
@@ -97,22 +233,30 @@
 - （无）
 
 ### 下一问
-这条线的每一站对应哪个真实产物？逐站确认。
+P3 Workflow 闭环图结构确认：解释→资产→书→她体验→Remix→回写，每站标产物——对吗？
 
 ---
 
 ## ▶️ P4 · 我们做了什么（访谈/侧写/模型）（待开始） ｜ 大纲锚点：### 3 证据
 
 ### 完成标准（逐行讨论）
-- ☐ 访谈：interview Agent 采集解释+期待回应，有落盘
-- ☐ 侧写：去隐私转可读
-- ☐ 关系模型+交互数据模型：每条指到真实产物
+- ☐ 每个证据至少一个图
+- ☐ 图的形态逐个定义并审查
+- ☐ 每图可指到真实产物
 
 ### 负责人原话（statements，逐条 verbatim）
 - （暂无）
 
 ### 设计内容（design）
-- 内容：（空）
+- 内容：【P4+ 证据页 · 任务注册（负责人 2026-08-23 指令）】
+每个证据至少一个图。图具体怎么做待定义（挂 todo 挨个审查）：
+E1 聊天导出/分类 → 图：聊天表格 + 词云（P2 已承接）
+E3.1 天数/晚安次数 → 图：日历热力图（preview/晚安日历与词云-真实.html 已有）
+E3.2 访谈 → 图：访谈截图 + 落盘结构
+E3.2.1 关系模型 → 图：三库图 + 看电影案例（View A→B）
+E3.3 侧写 → 图：原始 vs 侧写两栏对照
+E3.4 EAZO → 图：字段清单缩略
+E3.5 Remix → 图：Remix 前后对照
 - 主视觉：（空）
 - 证据：idea7 书客松/evidence/interview-package.md
 - 讲稿要点：（无）
@@ -121,7 +265,7 @@
 - （无）
 
 ### 下一问
-三条线各自的真实产物路径，逐条列出确认。
+证据页图清单：7 项证据各配什么图，逐项定义审查——从哪个开始？
 
 ---
 
