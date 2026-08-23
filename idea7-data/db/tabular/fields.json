@@ -8,7 +8,8 @@
       "source": "creator-stated",
       "destination": "we.people[0].alias",
       "level": "fact",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "truth"
     },
     {
       "id": "people.her.alias",
@@ -16,7 +17,8 @@
       "source": "creator-stated",
       "destination": "we.people[1].alias",
       "level": "fact",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "truth"
     },
     {
       "id": "people.me.city",
@@ -24,7 +26,8 @@
       "source": "creator-stated",
       "destination": "we.people[0].city",
       "level": "fact",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "truth"
     },
     {
       "id": "people.her.city",
@@ -32,7 +35,8 @@
       "source": "creator-stated",
       "destination": "we.people[1].city",
       "level": "fact",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "truth"
     },
     {
       "id": "timezone.offset",
@@ -40,7 +44,8 @@
       "source": "creator-stated",
       "destination": "we / tonight（第四级细节）",
       "level": "time",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "truth"
     },
     {
       "id": "current-actions",
@@ -48,7 +53,8 @@
       "source": "creator-stated（runs/identity-and-now）",
       "destination": "we.relationship.status（当前在做的事）",
       "level": "status",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "raw"
     },
     {
       "id": "three-plans.representation",
@@ -57,7 +63,8 @@
       "destination": "tonight.interpretation",
       "level": "event",
       "state": "confirmed",
-      "note": "过去的告别"
+      "note": "过去的告别",
+      "dataKind": "raw"
     },
     {
       "id": "tonight.responds-to-plans",
@@ -66,7 +73,8 @@
       "destination": "tonight.question / tonight.interpretation",
       "level": "status",
       "state": "confirmed",
-      "note": "当前行为对计划的回应"
+      "note": "当前行为对计划的回应",
+      "dataKind": "raw"
     },
     {
       "id": "period.chongqing",
@@ -74,7 +82,8 @@
       "source": "eazo-archived（blob/interview-v1.original.md §1）",
       "destination": "timeline",
       "level": "event",
-      "state": "reference"
+      "state": "reference",
+      "dataKind": "raw"
     },
     {
       "id": "period.study-application",
@@ -82,7 +91,8 @@
       "source": "eazo-archived（blob §1）",
       "destination": "timeline",
       "level": "event",
-      "state": "reference"
+      "state": "reference",
+      "dataKind": "raw"
     },
     {
       "id": "period.long-distance-1",
@@ -90,7 +100,8 @@
       "source": "eazo-archived（blob §1）",
       "destination": "timeline",
       "level": "event",
-      "state": "reference"
+      "state": "reference",
+      "dataKind": "raw"
     },
     {
       "id": "period.lijiang",
@@ -98,7 +109,8 @@
       "source": "eazo-archived（blob §1）",
       "destination": "timeline",
       "level": "event",
-      "state": "reference"
+      "state": "reference",
+      "dataKind": "raw"
     },
     {
       "id": "period.long-distance-2",
@@ -106,7 +118,8 @@
       "source": "eazo-archived（blob §1）",
       "destination": "timeline",
       "level": "event",
-      "state": "reference"
+      "state": "reference",
+      "dataKind": "raw"
     },
     {
       "id": "candidate-theme",
@@ -114,7 +127,8 @@
       "source": "eazo-archived（blob §2，标注『可能，仅记录，不作定论』）",
       "destination": "（候选，未定）",
       "level": "candidate",
-      "state": "candidate-only"
+      "state": "candidate-only",
+      "dataKind": "raw"
     },
     {
       "id": "plans.spain",
@@ -122,7 +136,8 @@
       "source": "creator-stated（current-actions 内）",
       "destination": "we（作为 plan，标注计划）",
       "level": "plan",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "raw"
     }
   ],
   "removed-invented": [

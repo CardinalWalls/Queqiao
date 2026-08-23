@@ -86,6 +86,11 @@
       "at": "2026-08-23T06:30:00+08:00",
       "trigger": "真相数据原则定案",
       "message": "侧写=已执行规则(Bible)（化名/罗马属侧写模型）；侧写后数据=确定性解释=真相，同Tabular需标注(raw/truth)，所有内容对齐它；数据层不物理分开，使用规则彻底分开——书/PPT绝不使用原始数据；侧写skill需按本书写作目标整理并加入工作流(优化书内容时必须侧写)"
+    },
+    {
+      "at": "2026-08-23T06:40:00+08:00",
+      "trigger": "全量落地（负责人：快一点，所有都做）",
+      "message": "①skill按本书整理(references/project-adaptation.md：侧写=Bible/产物=truth/触发=优化书内容必经)；②工作流加入(用某句原话→发起侧写→标注truth→进书页)；③tabular标注落地(interpretations全truth，fields化名城市=truth其余raw)"
     }
   ]
 }

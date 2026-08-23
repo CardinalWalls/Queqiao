@@ -7,21 +7,24 @@
       "value": "这是她对我的嘱托、对我的期待",
       "source": "interview:runs/interview-v1/data.json（丽江嘱托素材 §97-98）+ p2-impressions 侧写",
       "destination": "we.impressions",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "truth"
     },
     {
       "id": "int-lijiang-memory",
       "value": "丽江分别=告别时刻的嘱托与期待",
       "source": "interview:runs/interview-v1/data.json（丽江/贵州分别单元）",
       "destination": "timeline.periods",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "truth"
     },
     {
       "id": "int-fulfillment",
       "value": "我通过书向她展示我在履行约定，请她看、问她怎么看",
       "source": "interview:runs/identity-and-now/data-case.json（现状清单）+ runs/idea7-interview-1787408204400/data-case.json（今晚行动）",
       "destination": "tonight.interaction",
-      "state": "confirmed"
+      "state": "confirmed",
+      "dataKind": "truth"
     }
   ]
 }
