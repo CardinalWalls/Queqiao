@@ -17,19 +17,19 @@
     "gameplay": {
       "value": [
         {
-          "text": "你写一封信进来——每次晚安，都是一封信",
-          "source": "proposal（读者通过写一封信进入；每次晚安变成一封信或一本书）"
+          "text": "翻开这本书，你可以读，也可以写。",
+          "source": "proposal（读者通过写一封信进入）"
         },
         {
-          "text": "信里的细节，由她补上她那一面",
-          "source": "04-book（留给她补上她那一面；她接过去补上她的理解与回应）"
+          "text": "她的那一面，还空着。",
+          "source": "04-book（留给她补上她那一面）"
         },
         {
-          "text": "一来一回，这本书继续长下去",
-          "source": "INTERACTION-MODEL（她回应→状态更新→回写模型→书继续长）"
+          "text": "写下去，书就不会结束。",
+          "source": "INTERACTION-MODEL（一来一回，书继续长）"
         }
       ],
-      "note": "玩法三条均来自设计文档（proposal/04-book/INTERACTION-MODEL），非创作"
+      "note": "重写（反馈#16）：不说流程术语，像书对读者说话"
     }
   },
   "we": {
