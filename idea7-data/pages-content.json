@@ -141,12 +141,12 @@
       "source": "creator-stated 2026-08-22（第三页定义）"
     },
     "timezone": {
-      "value": "（投影自 blob:identity-and-now）",
-      "source": "blob:identity-and-now"
+      "value": "时差 6 小时（夏令）/ 7 小时（冬令）：我在上海（东八区），她在罗马（欧洲中部）。",
+      "source": "creator-stated（identity-and-now：上海/杭州·东八区；罗马·欧洲中部，时差 6h 夏令/7h 冬令）"
     },
     "calendar": {
-      "value": "（投影自 blob:identity-and-now）",
-      "source": "blob:identity-and-now"
+      "value": "我：今晚在做鹊桥、一千零一晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站、三个月存三千元给英扎买礼物。她：留学生，按学期上课（罗马）。",
+      "source": "creator-stated（identity-and-now 行动清单；we.people[1].profile：留学生·按学期上课）"
     },
     "state": {
       "value": null,

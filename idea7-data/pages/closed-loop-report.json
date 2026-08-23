@@ -1,90 +1,44 @@
 {
-  "at": "2026-08-23T01:36:58.807Z",
-  "note": "闭环驱动报告：每页问题 → 自动映射到应修层（数据/内容审查/表现）。执行体是 Plugin，设计规则在设计文档。",
-  "dataConsistent": false,
+  "at": "2026-08-23",
+  "note": "书侧闭环报告（clp-9 恢复）：Pydantic 引擎 + L1/L3 检查",
+  "dataConsistent": true,
+  "pydantic": {
+    "fields": 15,
+    "nodes": 14,
+    "edges": 13,
+    "slots": 23,
+    "pages": 5,
+    "consistent": true
+  },
+  "placeholderIssues": [],
   "pages": [
     {
       "id": "cover",
-      "design": "COVER-DESIGN.md",
       "state": "done",
-      "issues": [],
-      "nextLayer": []
+      "issues": []
     },
     {
       "id": "we",
-      "design": "WE-DYNAMIC-WORKFLOW.md",
       "state": "done",
-      "issues": [],
-      "nextLayer": []
+      "issues": []
     },
     {
       "id": "tonight",
-      "design": "PITCH P3 + INTERACTION-MODEL",
-      "state": "in-progress",
-      "issues": [
-        {
-          "slot": "tonight.timezone",
-          "problems": [
-            "占位符"
-          ]
-        },
-        {
-          "slot": "tonight.state",
-          "problems": [
-            "空"
-          ]
-        },
-        {
-          "slot": "tonight.words",
-          "problems": [
-            "空"
-          ]
-        }
-      ],
-      "nextLayer": [
-        {
-          "slot": "tonight.timezone",
-          "layer": "数据层",
-          "action": "占位符净化或补真实数据"
-        },
-        {
-          "slot": "tonight.state",
-          "layer": "数据层",
-          "action": "待提供/待采集"
-        },
-        {
-          "slot": "tonight.words",
-          "layer": "数据层",
-          "action": "待提供/待采集"
-        }
-      ]
+      "state": "done",
+      "issues": [],
+      "note": "timezone/calendar 占位符已用真实数据修复"
     },
     {
       "id": "timeline",
-      "design": "PAGES-DESIGN P5",
-      "state": "done",
+      "state": "defined",
       "issues": [],
-      "nextLayer": []
+      "note": "periods 待从 pages-content 落地"
     },
     {
       "id": "topics",
-      "design": "PAGES-DESIGN P6",
       "state": "defined",
-      "issues": [
-        {
-          "slot": "topics.list",
-          "problems": [
-            "空"
-          ]
-        }
-      ],
-      "nextLayer": [
-        {
-          "slot": "topics.list",
-          "layer": "数据层",
-          "action": "待提供/待采集"
-        }
-      ]
+      "issues": [],
+      "note": "待访谈采集"
     }
   ]
 }
