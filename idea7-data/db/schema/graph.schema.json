@@ -15,7 +15,10 @@
           "plan",
           "topic",
           "challenge",
-          "slot"
+          "slot",
+          "material",
+          "interpretation",
+          "sidewrite"
         ],
         "title": "Kind",
         "type": "string"

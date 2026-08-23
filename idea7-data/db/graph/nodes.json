@@ -1,35 +1,227 @@
 {
   "schema": "graph-v1",
-  "note": "识别主体：节点 = 主体（person/event/period/plan/topic），边 = 关系。来源只来自 blob 原话或 creator 确认。",
+  "note": "识别主体：节点 = 主体（person/event/period/plan/topic），边 = 关系。来源只来自 blob 原话或 creator 确认。 2026-08-23 派生链扩展：material→interpretation→sidewrite（derives-from 边，语义化ID）",
   "nodes": [
-    { "id": "me", "kind": "person", "label": "夏纳" },
-    { "id": "her", "kind": "person", "label": "英扎" },
-    { "id": "period-chongqing", "kind": "period", "label": "重庆·相恋" },
-    { "id": "period-study", "kind": "period", "label": "陪申请留学→差点分手却更好→她出发" },
-    { "id": "period-ld1", "kind": "period", "label": "异地第一年" },
-    { "id": "period-lijiang", "kind": "period", "label": "丽江一个月" },
-    { "id": "period-ld2", "kind": "period", "label": "异地第二年·现在" },
-    { "id": "plan-spain", "kind": "plan", "label": "申请西班牙（学校/工作）" },
-    { "id": "plan-job", "kind": "plan", "label": "找工作" },
-    { "id": "plan-site", "kind": "plan", "label": "做个人网站" },
-    { "id": "plan-gift", "kind": "plan", "label": "三个月存 3000 给英扎买礼物" },
-    { "id": "event-farewell", "kind": "event", "label": "丽江/贵州分别时的嘱托" },
-    { "id": "event-three-plans", "kind": "event", "label": "她定下三个计划" },
-    { "id": "action-tonight", "kind": "event", "label": "今晚做的事（current-actions）" }
+    {
+      "id": "me",
+      "kind": "person",
+      "label": "夏纳"
+    },
+    {
+      "id": "her",
+      "kind": "person",
+      "label": "英扎"
+    },
+    {
+      "id": "period-chongqing",
+      "kind": "period",
+      "label": "重庆·相恋"
+    },
+    {
+      "id": "period-study",
+      "kind": "period",
+      "label": "陪申请留学→差点分手却更好→她出发"
+    },
+    {
+      "id": "period-ld1",
+      "kind": "period",
+      "label": "异地第一年"
+    },
+    {
+      "id": "period-lijiang",
+      "kind": "period",
+      "label": "丽江一个月"
+    },
+    {
+      "id": "period-ld2",
+      "kind": "period",
+      "label": "异地第二年·现在"
+    },
+    {
+      "id": "plan-spain",
+      "kind": "plan",
+      "label": "申请西班牙（学校/工作）"
+    },
+    {
+      "id": "plan-job",
+      "kind": "plan",
+      "label": "找工作"
+    },
+    {
+      "id": "plan-site",
+      "kind": "plan",
+      "label": "做个人网站"
+    },
+    {
+      "id": "plan-gift",
+      "kind": "plan",
+      "label": "三个月存 3000 给英扎买礼物"
+    },
+    {
+      "id": "event-farewell",
+      "kind": "event",
+      "label": "丽江/贵州分别时的嘱托"
+    },
+    {
+      "id": "event-three-plans",
+      "kind": "event",
+      "label": "她定下三个计划"
+    },
+    {
+      "id": "action-tonight",
+      "kind": "event",
+      "label": "今晚做的事（current-actions）"
+    },
+    {
+      "id": "mat-three-plans-raw",
+      "kind": "material",
+      "label": "原话：三个计划不是事实清单，是告别记忆+一种解释；今晚做的事是对三个计划的回应（creator 2026-08-22）"
+    },
+    {
+      "id": "int-three-plans",
+      "kind": "interpretation",
+      "label": "解释：三个计划=告别记忆+对关系的解释；今晚=对计划的回应（我的角度）"
+    },
+    {
+      "id": "side-tonight-question",
+      "kind": "sidewrite",
+      "label": "侧写：今晚页问「你觉得这是不是对那三个计划的回应？」"
+    },
+    {
+      "id": "mat-movie-0403",
+      "kind": "material",
+      "label": "原话：04-03 约片来回（想看穴小鸮→看过了→你选的电影可也不认真看→你讲出你的感受我很欣慰）"
+    },
+    {
+      "id": "int-movie-A",
+      "kind": "interpretation",
+      "label": "解释 View A：任务未达成，被忽视（我的解读）"
+    },
+    {
+      "id": "int-movie-B",
+      "kind": "interpretation",
+      "label": "解释 View B：陪伴意愿在场，感受被接住（她的解读）"
+    },
+    {
+      "id": "side-movie-waiting",
+      "kind": "sidewrite",
+      "label": "侧写（待做）：看电影单元的读者表达（等待侧写）"
+    }
   ],
   "edges": [
-    { "from": "her", "to": "event-farewell", "relation": "嘱托于", "source": "creator-stated" },
-    { "from": "her", "to": "event-three-plans", "relation": "定下", "source": "creator-stated" },
-    { "from": "me", "to": "event-three-plans", "relation": "接受嘱托", "source": "creator-stated" },
-    { "from": "event-three-plans", "to": "plan-spain", "relation": "包含", "source": "creator-stated" },
-    { "from": "event-three-plans", "to": "plan-job", "relation": "包含", "source": "creator-stated" },
-    { "from": "event-three-plans", "to": "plan-site", "relation": "包含", "source": "creator-stated" },
-    { "from": "event-three-plans", "to": "plan-gift", "relation": "包含", "source": "creator-stated" },
-    { "from": "action-tonight", "to": "plan-spain", "relation": "回应", "source": "creator-stated（今晚做的事=对计划的回应）" },
-    { "from": "action-tonight", "to": "plan-job", "relation": "回应", "source": "creator-stated" },
-    { "from": "action-tonight", "to": "plan-site", "relation": "回应", "source": "creator-stated" },
-    { "from": "action-tonight", "to": "plan-gift", "relation": "回应", "source": "creator-stated" },
-    { "from": "event-farewell", "to": "period-lijiang", "relation": "发生于", "source": "eazo-archived" },
-    { "from": "me", "to": "her", "relation": "异国恋关系", "source": "creator-stated" }
+    {
+      "from": "her",
+      "to": "event-farewell",
+      "relation": "嘱托于",
+      "source": "creator-stated"
+    },
+    {
+      "from": "her",
+      "to": "event-three-plans",
+      "relation": "定下",
+      "source": "creator-stated"
+    },
+    {
+      "from": "me",
+      "to": "event-three-plans",
+      "relation": "接受嘱托",
+      "source": "creator-stated"
+    },
+    {
+      "from": "event-three-plans",
+      "to": "plan-spain",
+      "relation": "包含",
+      "source": "creator-stated"
+    },
+    {
+      "from": "event-three-plans",
+      "to": "plan-job",
+      "relation": "包含",
+      "source": "creator-stated"
+    },
+    {
+      "from": "event-three-plans",
+      "to": "plan-site",
+      "relation": "包含",
+      "source": "creator-stated"
+    },
+    {
+      "from": "event-three-plans",
+      "to": "plan-gift",
+      "relation": "包含",
+      "source": "creator-stated"
+    },
+    {
+      "from": "action-tonight",
+      "to": "plan-spain",
+      "relation": "回应",
+      "source": "creator-stated（今晚做的事=对计划的回应）"
+    },
+    {
+      "from": "action-tonight",
+      "to": "plan-job",
+      "relation": "回应",
+      "source": "creator-stated"
+    },
+    {
+      "from": "action-tonight",
+      "to": "plan-site",
+      "relation": "回应",
+      "source": "creator-stated"
+    },
+    {
+      "from": "action-tonight",
+      "to": "plan-gift",
+      "relation": "回应",
+      "source": "creator-stated"
+    },
+    {
+      "from": "event-farewell",
+      "to": "period-lijiang",
+      "relation": "发生于",
+      "source": "eazo-archived"
+    },
+    {
+      "from": "me",
+      "to": "her",
+      "relation": "异国恋关系",
+      "source": "creator-stated"
+    },
+    {
+      "from": "int-three-plans",
+      "to": "mat-three-plans-raw",
+      "relation": "derives-from",
+      "source": "creator-stated"
+    },
+    {
+      "from": "side-tonight-question",
+      "to": "int-three-plans",
+      "relation": "derives-from",
+      "source": "creator-stated"
+    },
+    {
+      "from": "int-movie-A",
+      "to": "mat-movie-0403",
+      "relation": "derives-from",
+      "source": "chat-2026-04-03"
+    },
+    {
+      "from": "int-movie-B",
+      "to": "mat-movie-0403",
+      "relation": "derives-from",
+      "source": "chat-2026-04-03"
+    },
+    {
+      "from": "side-movie-waiting",
+      "to": "int-movie-A",
+      "relation": "derives-from",
+      "source": "pending"
+    },
+    {
+      "from": "side-movie-waiting",
+      "to": "int-movie-B",
+      "relation": "derives-from",
+      "source": "pending"
+    }
   ]
 }

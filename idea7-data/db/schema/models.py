@@ -33,7 +33,7 @@ DB = BASE / "db"
 
 Level = Literal["status", "plan", "event", "fact", "time", "candidate"]
 State = Literal["confirmed", "candidate", "pending", "reference", "candidate-only"]
-NodeKind = Literal["person", "event", "period", "plan", "topic", "challenge", "slot"]
+NodeKind = Literal["person", "event", "period", "plan", "topic", "challenge", "slot", "material", "interpretation", "sidewrite"]
 
 ID_PATTERN = r"^[a-zA-Z][a-zA-Z0-9.\-\[\]:]*$"
 
