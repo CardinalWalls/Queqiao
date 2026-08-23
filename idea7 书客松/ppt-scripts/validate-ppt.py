@@ -25,6 +25,19 @@ REPORT = os.path.join(WS, "idea7-data/ppt/qa-report.json")
 
 CONTRACT_FIELDS = ["观众任务", "页面类型", "唯一核心判断", "主视觉", "内容预算"]
 FORBIDDEN = ["西班牙", "七小时时差", "西班牙7h", "七小时"]
+# L7 每页信息黑名单（信息层级严格把关：该页禁止出现的信息）
+PAGE_BLACKLIST = {
+    "P1": ["夏纳", "英扎", "黎小呱", "苏叶", "罗马", "上海", "重庆", "博洛尼亚", "149", "179", "101", "12,227", "EAZO", "Remix", "三库", "访谈", "侧写"],
+    "P2": ["我明明一直在汇报", "录了一首歌", "视频结束后，我觉得她自我中心"],
+    "P3": ["149", "179", "12,227", "夏纳", "英扎"],
+    "P4": [],
+    "P5": [],
+    "P6": [],
+    "P7": [],
+    "P8": [],
+    "P9": [],
+    "P10": [],
+}
 # 旧 PPT（idea4 时代）的 friction 文案，禁止冒充
 LEGACY_FRICTION = ["我明明一直在汇报", "录了一首歌", "视频结束后，我觉得她自我中心"]
 DESIGN_TOKENS = ["#07152B", "#0B1D36", "#1B3552", "#E4D8C0", "#F3B56A", "#8796AA", "#AEB9C7"]
@@ -86,6 +99,11 @@ def main():
         fb = check_forbidden(text)
         if fb:
             issues.append(f"侧写违规(作废表述): {','.join(fb)}")
+        # L7 信息层级：每页黑名单
+        bl = PAGE_BLACKLIST.get(pid, [])
+        hit = [k for k in bl if k in text]
+        if hit:
+            issues.append(f"信息层级违规(该页禁止出现): {','.join(hit)}")
         lg = check_legacy(text)
         if lg:
             issues.append(f"含旧 PPT friction 文案: {','.join(lg)}")
@@ -103,7 +121,7 @@ def main():
         pages.append({"id": pid, "script": sf, "issues": issues})
 
     report = {
-        "schema": "ppt-qa-report-v1",
+        "schema": "ppt-qa-report-v3",
         "at": "2026-08-23",
         "consistent": len(violations) == 0,
         "total": len(pages),
