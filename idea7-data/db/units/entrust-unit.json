@@ -30,6 +30,25 @@
         "artifact": "page-slots we.impressions（P2）",
         "state": "approved"
       }
+    ],
+    "contents": [
+      {
+        "name": "嘱托句",
+        "source": "interview:runs/interview-v1/data.json §97-98",
+        "flow": [
+          "访谈落盘→结构化→侧写→P2 View"
+        ],
+        "bookState": "approved"
+      },
+      {
+        "name": "丽江回忆",
+        "source": "interview:runs/interview-v1/data.json（丽江/贵州分别单元）",
+        "flow": [
+          "访谈落盘→结构化→时间轴 View"
+        ],
+        "bookState": "confirmed"
+      }
     ]
-  }
+  },
+  "entry": "interview（唯一授权入口：内容只能通过访谈进入模型，不直接取聊天）"
 }
