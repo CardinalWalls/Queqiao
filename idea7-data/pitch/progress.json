@@ -40,9 +40,9 @@
     {
       "id": "e2",
       "label": "证据2 值得分享/记忆的基本要素",
-      "status": "todo",
-      "note": "",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "8 项值得分享/记忆的要素，均带来源",
+      "artifact": "evidence/essentials.md"
     },
     {
       "id": "e3",
@@ -54,9 +54,9 @@
     {
       "id": "e4",
       "label": "证据4 结构化+表现力解读（作息→读者描述）",
-      "status": "todo",
-      "note": "",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "作息→侧写\"她睡了我醒，我睡了她醒，隔着六小时\"",
+      "artifact": "evidence/structuring-demo.md"
     },
     {
       "id": "e5",
@@ -68,9 +68,9 @@
     {
       "id": "e6",
       "label": "证据6 修改数据→再解释→新 app",
-      "status": "todo",
-      "note": "与 3.5 Remix 同源",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "与 3.5 同源：修改解释→再解释→新 View",
+      "artifact": "evidence/remix-success.md"
     },
     {
       "id": "s31",
@@ -110,9 +110,9 @@
     {
       "id": "s341",
       "label": "3.4.1 结构化翻译方法+必填兜底",
-      "status": "todo",
-      "note": "",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "三层翻译方法（结构化→表现力→投影）+ 必填字段兜底策略五级",
+      "artifact": "evidence/structuring-method.md"
     },
     {
       "id": "s342",
@@ -124,16 +124,16 @@
     {
       "id": "s35",
       "label": "3.5 Remix：成功更改一个解释",
-      "status": "todo",
-      "note": "",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "Remix 演示：看电影单元 View A→B，数据不变解释被成功更改",
+      "artifact": "evidence/remix-success.md"
     },
     {
       "id": "ppt",
       "label": "P PPT 8min 设计（hook→insights→workflow→证据）",
-      "status": "todo",
-      "note": "PITCH.md 前三页已确认；结构按大纲重设计",
-      "artifact": "idea7 书客松/PITCH.md"
+      "status": "pending_review",
+      "note": "10 页 PPT 设计稿 v1，每页锚定证据文件",
+      "artifact": "evidence/ppt-8min-design.md"
     }
   ],
   "bookPages": [
@@ -198,6 +198,11 @@
       "at": "2026-08-23T03:55:00+08:00",
       "phase": "update",
       "message": "本轮产出 4 项 pending_review：E3.2.1 交互案例 / E3.3 侧写能力论证 / E3 侧写对照 / E3.4 字段清单"
+    },
+    {
+      "at": "2026-08-23T04:10:00+08:00",
+      "phase": "update",
+      "message": "本轮再产出 6 项 pending_review：E3.4.1 结构化方法 / E3.5+E6 Remix / E4 表现力 / E2 基本要素 / P PPT 设计v1。剩余 todo：E3.4.2 游戏+意大利语"
     }
   ]
 }
