@@ -48,7 +48,7 @@ PAGE_BLACKLIST = {
 }
 # 旧 PPT（idea4 时代）的 friction 文案，禁止冒充
 LEGACY_FRICTION = ["我明明一直在汇报", "录了一首歌", "视频结束后，我觉得她自我中心"]
-DESIGN_TOKENS = ["#002FA7", "#fafaf8", "#0a0a0a", "#002FA7", "#5B7BFF", "#E4D8C0"]
+DESIGN_TOKENS = ["#07152B", "#0B1D36", "#1B3552", "#E4D8C0", "#F3B56A", "#8796AA", "#AEB9C7"]
 MIN_BODY_PT = 14
 
 
@@ -81,11 +81,8 @@ def check_visual(html):
 
 def check_design_system(html):
     issues = []
-    # skill 设计系统允许特定 subtle shadow；只禁"堆叠式"大阴影（如多重 box-shadow 或 8px+ 偏移）
-    shadow_matches = re.findall(r'box-shadow:[^;]+', html)
-    bad_shadows = [s for s in shadow_matches if s.count("shadow") > 1 or re.search(r'\d{2,}px', s)]
-    if bad_shadows:
-        issues.append("含堆叠式阴影（skill 禁止）")
+    if "box-shadow" in html or "text-shadow" in html:
+        issues.append("含阴影（设计系统禁止）")
     if not any(t in html for t in DESIGN_TOKENS):
         issues.append("未使用设计系统色板 token")
     return issues
