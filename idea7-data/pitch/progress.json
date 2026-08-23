@@ -47,9 +47,9 @@
     {
       "id": "e3",
       "label": "证据3 侧写去除隐私",
-      "status": "todo",
-      "note": "有 p2-impressions 样本；缺聊天素材版对照",
-      "artifact": "idea7-data/sidewrite/p2-impressions-v1.md"
+      "status": "pending_review",
+      "note": "聊天素材侧写对照：烂账句/流泪句 原始 vs 侧写后",
+      "artifact": "evidence/sidewrite-demo.md"
     },
     {
       "id": "e4",
@@ -89,23 +89,23 @@
     {
       "id": "s321",
       "label": "3.2.1 关系模型：三库+Pydantic+交互案例",
-      "status": "in_progress",
-      "note": "三库已建；具体交互案例缺失",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "具体交互案例已建：04-03 看电影单元，两种可改动解读版本（任务未达成 vs 陪伴意愿）",
+      "artifact": "evidence/interaction-case.md"
     },
     {
       "id": "s33",
       "label": "3.3 侧写 skill：可入书数据量取决于侧写能力",
-      "status": "todo",
-      "note": "",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "侧写能力决定可入书数据量论证 + 强/弱侧写对照",
+      "artifact": "evidence/sidewrite-capacity.md"
     },
     {
       "id": "s34",
       "label": "3.4 EAZO 字段清单",
-      "status": "todo",
-      "note": "page-slots/fields 已建；整理成文未做；Eazo=View 只渲染",
-      "artifact": ""
+      "status": "pending_review",
+      "note": "23 槽位字段清单（按页/必填/来源/状态），Eazo=View 边界",
+      "artifact": "evidence/eazo-fields.md"
     },
     {
       "id": "s341",
@@ -193,6 +193,11 @@
       "at": "2026-08-23T03:40:00+08:00",
       "phase": "update",
       "message": "E3.2 访谈证据包已产出（pending_review）——数据/方法/截图三部分齐备，待负责人审定"
+    },
+    {
+      "at": "2026-08-23T03:55:00+08:00",
+      "phase": "update",
+      "message": "本轮产出 4 项 pending_review：E3.2.1 交互案例 / E3.3 侧写能力论证 / E3 侧写对照 / E3.4 字段清单"
     }
   ]
 }
