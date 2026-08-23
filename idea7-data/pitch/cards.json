@@ -1,6 +1,6 @@
 {
   "schema": "pitch-cards-v1",
-  "updatedAt": "2026-08-23T09:25:35.994731+00:00",
+  "updatedAt": "2026-08-23T09:25:40.907Z",
   "currentFocus": "P1-hook",
   "queue": [
     "P1-hook",
@@ -916,6 +916,16 @@
           "at": "2026-08-23T09:2x:01.000Z",
           "type": "confirmation",
           "quote": "（对 §1.5 待确认1/2 的答复）模型目录 M1–M12 完整，就是这些；M4 生物周期显然是有隐私数据，要经过侧写的规则过滤，不显示具体的周期，只显示最终的结果，而且是用一种比较体面的方式显示出来。"
+        },
+        {
+          "at": "2026-08-23T09:26:46.596Z",
+          "type": "confirmation",
+          "quote": "毕竟内容真的很烂，比如说最后这个收尾，就没有看到这个价值，根本就不应该说什么爱情。这个价值就是第一，Personal data agent 它的数据得到了积累。第二，它最后可以变成一本实际的书。第三，它可以分享，可以让这个关系实际进行下去。"
+        },
+        {
+          "at": "2026-08-23T09:28:25.693Z",
+          "type": "note",
+          "quote": "对这些整个计划下一页的下问的所有东西提出一个方案。"
         }
       ],
       "design": {
@@ -1173,26 +1183,32 @@
       "state": "todo",
       "standard": [
         {
-          "line": "书=每晚睡前对齐陪伴一夜夜沉淀的样子",
+          "line": "收尾=三价值：①数据积累 ②变成实际的书 ③分享并让关系继续",
           "confirmed": false
         },
         {
-          "line": "活的：可续写、可派生（Remix）",
+          "line": "不说爱情/空泛价值",
           "confirmed": false
         },
         {
-          "line": "与 P1 呼应（我们是什么已立住）",
+          "line": "演讲脚本（照负责人原话）",
           "confirmed": false
         }
       ],
-      "statements": [],
+      "statements": [
+        {
+          "at": "2026-08-23T10:00:00.000Z",
+          "type": "correction",
+          "quote": "收尾不要说什么爱情。价值是第一：Personal data agent 它的数据得到了积累；第二：它最后可以变成一本实际的书；第三：它可以分享，可以让这个关系实际进行下去。"
+        }
+      ],
       "design": {
         "content": "",
         "evidence": [],
         "talkPoints": []
       },
       "openQuestions": [],
-      "nextQuestion": "收尾最后一句说什么？",
+      "nextQuestion": "收尾三价值：①数据积累 ②变成实际的书 ③分享并让关系继续——逐条确认？",
       "ownerConfirmed": false
     }
   ]
