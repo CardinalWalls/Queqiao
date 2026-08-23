@@ -1,96 +1,40 @@
 {
-  "schema": "discussions-v1",
-  "note": "沟通插件的中心化维护文档：所有讨论都在这里，结构化、可按 id/状态查找。插件只维护这一份。",
-  "updatedAt": "2026-08-23T05:00:00+08:00",
+  "schema": "discussions-v3",
+  "note": "沟通插件的唯一维护文档（唯一的点）：讨论 / 任务 / 模型 / 证据 / 日志 全部在这里。散落 md 已归档。",
+  "updatedAt": "2026-08-23T07:00:00+08:00",
   "discussions": [
     {
       "id": "d1",
-      "topic": "晚安数字怎么用（149/101/179）",
-      "section": "§3.1 / hook",
+      "topic": "晚安数字怎么用",
       "state": "shelved",
-      "recordedAt": "2026-08-23T04:40:00+08:00",
-      "summary": "真实感受：晚安不平安（看不到对方/得不到即时回应/话没说完）；数据支持'晚安发生了但不平安'；before/after 假设雏形：BEFORE=说出来却不平安 → AFTER=书把晚安变成动作点（写信/她的那一面/一来一回慢慢对齐）。",
+      "summary": "晚安不平安（看不到/等不到/没说完）；before/after假设：晚安发生≠平安→书把晚安变成动作点",
       "openQuestion": "（搁置）"
     },
     {
       "id": "d2",
       "topic": "数据架构定案",
-      "section": "关系模型",
       "state": "done",
-      "recordedAt": "2026-08-23T04:50:00+08:00",
-      "summary": "素材实体间结构关系由表格维护（tabular/relations.json）；图只管实体节点+实体关系；BLOB 存原始原话。",
+      "summary": "结构关系由表格维护；图管实体；BLOB原始",
       "openQuestion": "无"
     },
     {
       "id": "d3",
-      "topic": "事实/解释建模与筛选机制（书的核心内容）",
-      "section": "§3.2.1",
-      "state": "done",
-      "recordedAt": "2026-08-23T05:00:00+08:00",
-      "summary": "嘱咐单元模型=三点（嘱托句→P2 / 丽江回忆→时间轴 / 我的计划交互→今晚页），都是我的解释背后有事实；数据落点三库+书页",
-      "openQuestion": "这个三库+书页落点对不对？"
+      "topic": "模型层约束与整本书理解",
+      "state": "active",
+      "summary": "书=1001页一夜一页；对齐动线（开口→写→展示→她回应→对齐→沉淀→继续）；访谈唯一入口；侧写=Bible→truth；书只用truth",
+      "openQuestion": "五层对齐（状态/感受/承诺履行/记忆/未完成）对吗？动线顺序对吗？"
     }
   ],
-  "tasks": [
-    {
-      "id": "t1",
-      "title": "事实/解释建模（结合数据+访谈）",
-      "state": "done",
-      "hungReason": "已解除：建模定案（event-model.md），backlog 解锁（交互案例/侧写/字段/Remix/PPT）",
-      "hungAt": "2026-08-23T05:00:00+08:00",
-      "backlog": "§3.2.1 交互案例（依赖 t1）/ §3.3 侧写 / §3.4 字段 / §3.5 Remix / PPT"
-    }
-  ],
-  "communication": [
-    {
-      "at": "2026-08-23T05:10:00+08:00",
-      "trigger": "建模完成",
-      "message": "单元模型定案：类型A 承诺→履行→见证（嘱咐单元实例）；类型B 事件→多解释（看电影待补强）；事实BLOB/解释访谈/关系表格/实体图"
-    },
-    {
-      "at": "2026-08-23T05:20:00+08:00",
-      "trigger": "模型完善完成",
-      "message": "单元模型完善版落定：类型A双向承诺（投资模型/依恋理论）、类型B加bids/turning（Gottman）、解释来源铁律（访谈生成/生命故事法）、见证=交互叙事续写点；嘱咐/看电影实例重写（\"三个计划\"字样移除）"
-    },
-    {
-      "at": "2026-08-23T05:30:00+08:00",
-      "trigger": "单元类型扩展",
-      "message": "单元类型从2类扩为7类（成熟理论支撑）：承诺型/连接请求型(bid)/冲突修复型/仪式型/转折点型/未来愿景型/未完成型；实例映射完成"
-    },
-    {
-      "at": "2026-08-23T05:40:00+08:00",
-      "trigger": "设计原则定案",
-      "message": "解释=只放正向值得解释的；提问=引发更多正向解释（非审问）；访谈=引发想表达/必须表达的（非死模型）——写进模型原则与PPT"
-    },
-    {
-      "at": "2026-08-23T05:50:00+08:00",
-      "trigger": "模型校正（负责人纠错）",
-      "message": "模型内容=负责人提出的三点（嘱托句/P2、丽江回忆/时间轴、我的计划交互/今晚页），都是我的解释、背后有事实；三库+书页落点明确；铁律废弃（非负责人要的）"
-    },
-    {
-      "at": "2026-08-23T06:00:00+08:00",
-      "trigger": "模型层约束定案",
-      "message": "模型层约束已写入 model-constraints.md：定义(名字+双状态+流转链)/建立四条全绿/可看性(模型卡)/改动安全(书层回流审定+原始只读+留痕)/正确性(链路校验)/隐私/数据分层；嘱咐单元为验收实例"
-    },
-    {
-      "at": "2026-08-23T06:10:00+08:00",
-      "trigger": "cexie-sidewrite 采纳入闭环",
-      "message": "侧写工序改用 cexie-sidewrite skill（五条硬规则+九步workflow+质量门）；丽江回忆侧写按skill重做（packet清单+守恒检查+质量门11项）；嘱咐单元侧写链=该skill"
-    },
-    {
-      "at": "2026-08-23T06:20:00+08:00",
-      "trigger": "侧写位置修正（负责人纠错）",
-      "message": "侧写不挂 interview preset（完全不同步骤）；侧写=用任何实际数据时都要做的步骤，由书的闭环发起——书页要用某句原话时，用的时候再转写（lazy on-use transcoding）"
-    },
-    {
-      "at": "2026-08-23T06:30:00+08:00",
-      "trigger": "真相数据原则定案",
-      "message": "侧写=已执行规则(Bible)（化名/罗马属侧写模型）；侧写后数据=确定性解释=真相，同Tabular需标注(raw/truth)，所有内容对齐它；数据层不物理分开，使用规则彻底分开——书/PPT绝不使用原始数据；侧写skill需按本书写作目标整理并加入工作流(优化书内容时必须侧写)"
-    },
-    {
-      "at": "2026-08-23T06:40:00+08:00",
-      "trigger": "全量落地（负责人：快一点，所有都做）",
-      "message": "①skill按本书整理(references/project-adaptation.md：侧写=Bible/产物=truth/触发=优化书内容必经)；②工作流加入(用某句原话→发起侧写→标注truth→进书页)；③tabular标注落地(interpretations全truth，fields化名城市=truth其余raw)"
-    }
-  ]
+  "tasks": [],
+  "model": {
+    "unit": "entrust",
+    "name": "嘱托",
+    "interviewState": "confirmed",
+    "bookState": "sidewritten",
+    "note": "模型卡完整版在 idea7-data/db/units/entrust-unit.json；约束在 db/schema/model-constraints.md"
+  },
+  "evidence": {
+    "note": "证据产物在 idea7 书客松/evidence/；校验脚本 validate-evidence.py / validate-model.py"
+  },
+  "log": []
 }
