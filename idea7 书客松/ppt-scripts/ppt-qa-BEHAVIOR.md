@@ -1,7 +1,8 @@
-# ppt-qa 插件 · 行为描述（BEHAVIOR）· v1
+# ppt-qa 插件 · 行为描述（BEHAVIOR）· v3（对接 ppt-pages 文档系统）
 
 > PPT 质量把关插件。**每一页必须先过设计合同与设计系统检查，否则不许进路演。**
 > 配套设计系统：`idea7 书客松/ppt-scripts/PPT-DESIGN-SYSTEM.md`（每页信息/信息层级/色板/组件纪律的唯一权威）。
+> **文档系统（并行会话已建）**：`idea7-data/ppt/ppt-pages.json`（10 页六问字段 title/core/content/evidence/state）——**HTML 只从它渲染（render-ppt.py），不手改 HTML**。
 > 机器校验：`idea7 书客松/ppt-scripts/validate-ppt.py`（可手动跑）；插件执行同逻辑。
 > 输出：`idea7-data/ppt/qa-report.json` + 注入块【PPT 质量把关 · ppt-qa】。
 

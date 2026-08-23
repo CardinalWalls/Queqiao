@@ -1,6 +1,6 @@
 {
   "schema": "pitch-cards-v1",
-  "updatedAt": "2026-08-23T07:20:58.250Z",
+  "updatedAt": "2026-08-23T07:23:46.710Z",
   "currentFocus": "P1-hook",
   "queue": [
     "P1-hook",
@@ -341,6 +341,16 @@
           "at": "2026-08-23T07:21:55.944Z",
           "type": "question",
           "quote": "写内容了没有？你在这叨叨叨叨叨叨叨叨叨。"
+        },
+        {
+          "at": "2026-08-23T07:22:38.623Z",
+          "type": "question",
+          "quote": "让你起来吃 HTML 了？你 PPT 没有一个严谨的一个文档系统吗？你没有一个插件来维护这个事情吗？"
+        },
+        {
+          "at": "2026-08-23T07:22:54.556Z",
+          "type": "question",
+          "quote": "PPT 的系统在哪？插件在哪？别人在更新了。怎么办？别人在瞎写你的 HTML 了。"
         }
       ],
       "design": {
