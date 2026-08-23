@@ -1,0 +1,66 @@
+{
+  "schema": "relations-v1",
+  "note": "素材实体之间的结构关系由表格维护（用户裁定）：派生链 material→interpretation→sidewrite，一行一条，语义化ID，带 state/source。",
+  "relations": [
+    {
+      "id": "rel-3plans-int",
+      "from": "mat-three-plans-raw",
+      "from_kind": "material",
+      "relation": "derives-from",
+      "to": "int-three-plans",
+      "to_kind": "interpretation",
+      "state": "confirmed",
+      "source": "creator-stated 2026-08-22"
+    },
+    {
+      "id": "rel-3plans-side",
+      "from": "int-three-plans",
+      "from_kind": "interpretation",
+      "relation": "derives-from",
+      "to": "side-tonight-question",
+      "to_kind": "sidewrite",
+      "state": "confirmed",
+      "source": "creator-stated"
+    },
+    {
+      "id": "rel-movie-A",
+      "from": "mat-movie-0403",
+      "from_kind": "material",
+      "relation": "derives-from",
+      "to": "int-movie-A",
+      "to_kind": "interpretation",
+      "state": "candidate",
+      "source": "chat-2026-04-03"
+    },
+    {
+      "id": "rel-movie-B",
+      "from": "mat-movie-0403",
+      "from_kind": "material",
+      "relation": "derives-from",
+      "to": "int-movie-B",
+      "to_kind": "interpretation",
+      "state": "candidate",
+      "source": "chat-2026-04-03"
+    },
+    {
+      "id": "rel-movie-side",
+      "from": "int-movie-A",
+      "from_kind": "interpretation",
+      "relation": "derives-from",
+      "to": "side-movie-waiting",
+      "to_kind": "sidewrite",
+      "state": "pending",
+      "source": "待做"
+    },
+    {
+      "id": "rel-movie-side2",
+      "from": "int-movie-B",
+      "from_kind": "interpretation",
+      "relation": "derives-from",
+      "to": "side-movie-waiting",
+      "to_kind": "sidewrite",
+      "state": "pending",
+      "source": "待做"
+    }
+  ]
+}

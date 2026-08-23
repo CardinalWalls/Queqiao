@@ -1,6 +1,6 @@
 {
   "schema": "graph-v1",
-  "note": "识别主体：节点 = 主体（person/event/period/plan/topic），边 = 关系。来源只来自 blob 原话或 creator 确认。 2026-08-23 派生链扩展：material→interpretation→sidewrite（derives-from 边，语义化ID）",
+  "note": "识别主体：节点 = 主体（person/event/period/plan/topic），边 = 关系。来源只来自 blob 原话或 creator 确认。 2026-08-23 派生链扩展：material→interpretation→sidewrite（derives-from 边，语义化ID） 边关系已收敛为结构词汇(involves/contains/occurs-in/responds-to/derives-from)；内容动词不再当边 derives-from 已移至 tabular/relations.json（表格维护结构关系）；图只留实体关系",
   "nodes": [
     {
       "id": "me",
@@ -112,43 +112,43 @@
     {
       "from": "her",
       "to": "event-farewell",
-      "relation": "嘱托于",
+      "relation": "involves",
       "source": "creator-stated"
     },
     {
       "from": "her",
       "to": "event-three-plans",
-      "relation": "定下",
+      "relation": "involves",
       "source": "creator-stated"
     },
     {
       "from": "me",
       "to": "event-three-plans",
-      "relation": "接受嘱托",
+      "relation": "involves",
       "source": "creator-stated"
     },
     {
       "from": "event-three-plans",
       "to": "plan-spain",
-      "relation": "包含",
+      "relation": "contains",
       "source": "creator-stated"
     },
     {
       "from": "event-three-plans",
       "to": "plan-job",
-      "relation": "包含",
+      "relation": "contains",
       "source": "creator-stated"
     },
     {
       "from": "event-three-plans",
       "to": "plan-site",
-      "relation": "包含",
+      "relation": "contains",
       "source": "creator-stated"
     },
     {
       "from": "event-three-plans",
       "to": "plan-gift",
-      "relation": "包含",
+      "relation": "contains",
       "source": "creator-stated"
     },
     {
@@ -186,42 +186,6 @@
       "to": "her",
       "relation": "异国恋关系",
       "source": "creator-stated"
-    },
-    {
-      "from": "int-three-plans",
-      "to": "mat-three-plans-raw",
-      "relation": "derives-from",
-      "source": "creator-stated"
-    },
-    {
-      "from": "side-tonight-question",
-      "to": "int-three-plans",
-      "relation": "derives-from",
-      "source": "creator-stated"
-    },
-    {
-      "from": "int-movie-A",
-      "to": "mat-movie-0403",
-      "relation": "derives-from",
-      "source": "chat-2026-04-03"
-    },
-    {
-      "from": "int-movie-B",
-      "to": "mat-movie-0403",
-      "relation": "derives-from",
-      "source": "chat-2026-04-03"
-    },
-    {
-      "from": "side-movie-waiting",
-      "to": "int-movie-A",
-      "relation": "derives-from",
-      "source": "pending"
-    },
-    {
-      "from": "side-movie-waiting",
-      "to": "int-movie-B",
-      "relation": "derives-from",
-      "source": "pending"
     }
   ]
 }
