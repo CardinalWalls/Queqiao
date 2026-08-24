@@ -7,7 +7,7 @@
 
 | 卡 | 状态 | 大纲锚点 | 下一问 |
 |---|---|---|---|
-| **▶ P1-hook** | 讨论中 | ### 1 hook | P1 卡全部未决已出一份完整方案（design.content：A–H  |
+| **▶ P1-hook** | 讨论中 | ### 1 hook | 负责人批评已落卡（12:23:07）：v1 说不清楚最基本的东西。已重写 |
 | P2-insights | 讨论中 | ### 三个 insights | P2：聊天表格用旧 PPT 哪张图（第二页_25小时表格与双词云 静态底 |
 | P3-solution | 讨论中 | ### 2 workflow | P3 Workflow 闭环图结构确认：解释→资产→书→她体验→Remi |
 | P4-done | 待开始 | ### 3 证据 | 证据页图清单：7 项证据各配什么图，逐项定义审查——从哪个开始？ |
@@ -1306,6 +1306,20 @@ EAZO 的能力也没有研究落实。
 
 - AUTHORITATIVE BASELINE：`openspec/baseline/queqiao-mvp-baseline-review/`（coverage-matrix、golden-scenarios、feasibility-preconditions、milestone-acceptance）。Current Change 不得代替它。M0 人验收已 PASS（2026-08-19）；下一项是基线里的 M1，不是重做 M0。
 - M0 已封施工单：`openspec/changes/arch…（截断）
+- [note] 2026-08-23T12:02:39.244Z：质量很低
+- [correction] 2026-08-23T12:21:29.467Z：全都不行。它说不清楚最基本的东西。我们首先是鹊桥 agent 邮箱。现在已经跳出两个具体的 idea 了
+- [note] 2026-08-23T12:22:37.287Z：<system-reminder>
+Additional instructions from: idea4 personal agent/复赛版本 1（文档/AGENTS.md
+
+These instructions apply to work under `idea4 personal agent/复赛版本 1（文档`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+目前正在做 idea4 personal agent/1. 复赛准备.md
+
+</system-reminder>
+- [correction] 2026-08-23T12:23:07.000Z：质量很低 全都不行。它说不清楚最基本的东西。我们首先是鹊桥 agent 邮箱。现在已经跳出两个具体的 idea 了。
+- [correction] 2026-08-23T12:24:21.964Z：什么都不要同步。就给我一个统一两个项目的新项目介绍
+- [correction] 2026-08-23T12:24:58.696Z：综合一起，不要分开。
+- [correction] 2026-08-23T12:26:40.859Z：不要提到“这本书” 现在是项目的介绍
 
 ### 设计内容（design）
 - 内容：【P1 封面 · 任务注册（负责人 2026-08-23 指令）】
@@ -1349,23 +1363,26 @@ F. "今天经历了什么"数据来源：每晚对齐时的状态输入（我/�
 G. 测试规则：C1–C6 确认；新增 C7 层间隔离校验（书籍层改动可追溯、不反向污染源数据，对应 §0b 约束⑦"会不会瞎改"）。其余不加。
 H. 07:02:15「你把我的内容都删除了」：已核查无删除，statements 只增不减、上次提交仅新增；comm-output 截断是插件展示行为。关闭，不再列为未决。
 
-【综合项目介绍 · 2026-08-23 负责人指令 11:34:56 原话】"现在结合我们的这个书籍的这个想法，和我们之前关于那个鹊桥 Python Agent 的想法，综合给出一个项目介绍。"
+【综合项目介绍 · 2026-08-23 负责人指令 11:34:56 原话】“现在结合我们的这个书籍的这个想法，和我们之前关于那个鹊桥 Python Agent 的想法，综合给出一个项目介绍。”
 → 已产出：`idea7 书客松/PROJECT-INTRO.md`（draft v1）——综合两条思想线：
-  · 鹊桥 Agent 线（Idea 6，继承）：两个独立 Personal Agent + 每晚 relationship heartbeat + Realtime/Event/Stack 三 scope + Night Entry settled（"晚安不是一句话，是关系状态"）+ 真人批准边界；
+  · 鹊桥 Agent 线（Idea 6，继承）：两个独立 Personal Agent + 每晚 relationship heartbeat + Realtime/Event/Stack 三 scope + Night Entry settled（“晚安不是一句话，是关系状态”）+ 真人批准边界；
   · 书线（Idea 7，主线）：三个洞察（媒介/对齐/解释）→ 每晚 Night Unit → 5 页书（封面/我们状态页/今晚/时间轴/话题）从 M1–M12 投影 → 侧写转译 → Eazo 成书 → 她 Remix → 书继续长；
-  · 综合一句话："两个隔着时差的人，各自有一个属于自己的 Personal Agent（鹊桥），每晚完成一次真正的晚安；一晚一晚沉淀下来，长成一本可以打开、进入、回应的书。《一千零一个晚安》——让时差变成一种呼吸。"
+  · 综合一句话：“两个隔着时差的人，各自有一个属于自己的 Personal Agent（鹊桥），每晚完成一次真正的晚安；一晚一晚沉淀下来，长成一本可以打开、进入、回应的书。《一千零一个晚安》——让时差变成一种呼吸。”
   · 侧写合规：罗马 / 东八区 vs 欧洲中部时间、化名夏纳/英扎、无真实姓名与日程细节。
   · 待审定：负责人过目后定稿 → 供 P1 封面 hook 与 PITCH 引用。
+
+【综合项目介绍 v2 · 2026-08-23 负责人批评后重写】v1 被否（"说不清楚最基本的东西"）。v2 以「鹊桥 agent 邮箱」为最基本的东西（Idea4 复赛版1 定义：基于异地严肃关系的 agent 邮箱；异步信件，agent 维护时间/地点/发展；选择不表达的信息不进公共信箱），书与 Python Agent 是它跳出的两个 idea。
+→ 已产出：`idea7 书客松/PROJECT-INTRO.md`（draft v2）。
 - 主视觉：（空）
-- 证据：idea7 书客松/evidence/chat-stats.md、idea7 书客松/COVER-DESIGN.md、idea7 书客松/evidence/book-model-pages.md、**idea7 书客松/PROJECT-INTRO.md（新增）**
+- 证据：idea7 书客松/evidence/chat-stats.md、idea7 书客松/COVER-DESIGN.md、idea7 书客松/evidence/book-model-pages.md
 - 讲稿要点：（无）
 
 ### 未决问题
 - 【方案裁决】A 副标题统一「让时差变成一种呼吸」？B 权威版本=PITCH+proposal？C 城市时差改侧写版？D 四区块确认？E 双形态？F 数据来源方案？G C1–C6+C7？——逐项或整体拍板
-- 【综合项目介绍】PROJECT-INTRO.md（draft v1）是否定稿？通过 → 供 P1 封面 hook 与 PITCH 引用
+- 【综合项目介绍】PROJECT-INTRO.md v2（以 agent 邮箱为基本盘）是否通过？通过 → 供 P1 封面 hook 与 PITCH 引用
 
 ### 下一问
-负责人指令 11:34:56 已响应：综合书籍+鹊桥 Agent 的项目介绍已产出（idea7 书客松/PROJECT-INTRO.md，draft v1）。请审定：①项目介绍整体通过/要改哪节？②A–H 方案裁决是否一并拍板（全过 → P1 standard 逐行 confirmed + 脚本 v2 副标题统一 + 进 HTML）？
+负责人批评已落卡（12:23:07）：v1 说不清楚最基本的东西。已重写 v2——以「鹊桥 agent 邮箱」为最基本（Idea4 复赛版1 定义），书与 Python Agent 为它跳出的两个 idea（idea1 鹊桥 Python Agent=每晚关系交接；idea2 书=邮箱沉淀）。请审定 v2 是否说清楚了，再继续 A–H 方案裁决。
 
 ---
 
