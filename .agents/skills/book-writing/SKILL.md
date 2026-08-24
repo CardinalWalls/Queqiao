@@ -65,6 +65,8 @@ Each page has ONE target. Current page targets are NOT final — the owner must 
 
 These targets must be confirmed/repaired by the owner before copy is written.
 
+> 2026-08-23 机制升级：每页交付 = **Page Brief**（Markdown，元素表带 层级/类型/文本/展示注释，页头含 页目标/读者意义/页面类型/主视觉/内容预算/状态）——标准见 `idea7 书客松/evidence/book-model-pages.md` §五，模板 `idea7-data/pages/00-页脚本模板.md`，校验 `idea7-data/pages/validate-page-brief.py`。任何页不得以裸文字交付。
+
 ## 6 · Workflow
 
 ```

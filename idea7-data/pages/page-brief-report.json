@@ -1,0 +1,18 @@
+{
+  "schema": "page-brief-report-v1",
+  "at": "2026-08-23",
+  "consistent": true,
+  "total": 2,
+  "violations": [],
+  "perItem": [
+    {
+      "id": "cover-v2.md",
+      "issues": []
+    },
+    {
+      "id": "flyleaf-v2.md",
+      "issues": []
+    }
+  ],
+  "note": "由 validate-page-brief.py 生成：页头六键/元素表(层级+类型+文本+展示注释)/状态合法/证据非空"
+}

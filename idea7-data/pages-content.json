@@ -44,10 +44,24 @@
         "一封情书一样的东西，写给远方的人；她回应，它继续长。"
       ],
       "source": "负责人 2026-08-23 定位校正原话（四步流程）+ PITCH P2 insight3（解释）+ INTERACTION-MODEL（她回应→继续长），2026-08-23 入口页 v1 注册"
+    }
+  },
+  "flyleaf": {
+    "byline": {
+      "value": "夏纳 ｜ 英扎",
+      "source": "we.people[].alias（identity-and-now 确认：化名 夏纳/英扎），2026-08-23 扉页 v2 注册"
+    },
+    "response": {
+      "value": "她的那一面，还空着。",
+      "source": "cover.gameplay[1]（她的那一面，还空着）+ db/units/entrust-unit.json（响应位 awaiting_response），2026-08-23 扉页 v2 注册"
     },
     "preview": {
-      "value": "你们的状态 · 正在处的事 · 一路走来的时间轴 · 正在讨论的话题——一晚一晚长出来。",
-      "source": "book-model-pages.md（5 页定案）+ RELATIONSHIP-MODEL.md §1.5（一晚单元），2026-08-23 入口页 v1 注册"
+      "value": "书里：你们的状态 · 正在处的事 · 一路走来的时间轴 · 正在讨论的话题——一晚一晚长出来。",
+      "source": "book-model-pages.md（5 页定案）+ RELATIONSHIP-MODEL.md §1.5（一晚单元），2026-08-23 扉页 v2 注册（自 cover.preview 移入）"
+    },
+    "meta": {
+      "value": "夏纳 · 上海 / 杭州 · 东八区 ｜ 英扎 · 罗马 · 欧洲中部时区",
+      "source": "we.people[].alias/city/timezone（identity-and-now 确认），2026-08-23 扉页 v2 注册"
     }
   },
   "we": {
