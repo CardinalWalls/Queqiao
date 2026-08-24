@@ -1,34 +1,17 @@
 {
   "schema": "page-brief-report-v1",
   "at": "2026-08-23",
-  "consistent": false,
+  "consistent": true,
   "total": 3,
-  "violations": [
-    {
-      "id": "cover-v2.md",
-      "issues": [
-        "状态非法: done（2026-08-23"
-      ]
-    },
-    {
-      "id": "flyleaf-v2.md",
-      "issues": [
-        "状态非法: done（2026-08-23"
-      ]
-    }
-  ],
+  "violations": [],
   "perItem": [
     {
       "id": "cover-v2.md",
-      "issues": [
-        "状态非法: done（2026-08-23"
-      ]
+      "issues": []
     },
     {
       "id": "flyleaf-v2.md",
-      "issues": [
-        "状态非法: done（2026-08-23"
-      ]
+      "issues": []
     },
     {
       "id": "help-page-v1.md",
