@@ -76,7 +76,10 @@ Owner sets/confirms a page target
   → draft copy from fields only (method)
   → run review criteria (review)
   → log accepted/rejected as a case (case)
-  → only then does it reach the preview
+  → ★ reader review (reader-sim, independent persona pass) — not shown to the owner until it passes
+  → only then does it reach the preview / the owner
 ```
+
+**呈交审核制度（2026-08-23 强制）**：任何页面/文案在呈交负责人前必须过独立读者审阅（reader-sim）；未审阅 = 不得呈交；不得在未审阅情况下向负责人呈交新增句子。详见 `idea7-data/cases/book-copy/review-gate-2026-08-23.md`。
 
 If the data for a page target is missing, that is a recorded gap for interview — not a license to write around it.

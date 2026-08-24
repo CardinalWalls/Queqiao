@@ -41,10 +41,13 @@ The owner rejected cover copy that was not plain human speech: 「翻开这本�
 ```
 页目标 → 四问（给谁/价值/因果/来源）
   → 因果链成稿（前因→做法→后果，人话）
-  → 过质量清单 Q1–Q6
+  → 过质量清单 Q1–Q7
   → 落案例 idea7-data/cases/book-copy/<id>.md（接受/拒绝句）
   → 进 Page Brief（cover-v2 等）元素表，标注"产出 skill: book-copy"
+  → ★ 读者审阅（reader-sim：指定 persona 通读，报告体感与问题）→ 通过才呈交负责人
 ```
+
+**呈交审核制度（2026-08-23 强制）**：任何文案在呈交负责人前**必须过独立读者审阅**；未审阅 = 不得呈交；不得在未审阅的情况下向负责人呈交任何新增句子（引导语/编号/页脚也算）；审阅发现问题 → 修改 → 再审一遍。审阅报告随 Brief 存档（案例 `idea7-data/cases/book-copy/review-gate-2026-08-23.md`）。
 
 ## 5 · 案例积累
 
