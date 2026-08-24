@@ -1,13 +1,13 @@
-# Page Brief · 扉页（第二页）· v2.1
+# Page Brief · 扉页（第二页）· v2.2
 
-> 状态：draft（待负责人审核）｜方法：book-writing skill + book-copy skill + 2026-08-23 反馈（"关于我们"信息 → 第二页；响应位句按因果链重写）
+> 状态：draft（待负责人审核）｜方法：book-writing skill + book-copy skill + 2026-08-23 反馈（"关于我们"信息 → 第二页；响应位句因果化；**进度感 → 扉页**）
 > 标准：`book-model-pages.md` §五 Page Brief v1
 
-- **页目标**：翻开后第一眼回答"这本书目前属于谁、还缺什么、里面有什么"
-- **读者意义**：归属页——这本书是我们俩的（byline），她的那一页还等她来写（响应位），并预告书里有什么
-- **页面类型**：收束 + 预告（收束封面，预告全书）
-- **主视觉**：两个化名对置（byline，主体）；其下"她的那一页，还等着她来写"（留白感最强的句子）；再下内容预览一行；页脚时区元信息
-- **内容预算**：归属 1 + 状态/响应位 1 + 内容预览 1 + 元信息 1
+- **页目标**：翻开后第一眼回答"这本书目前属于谁、还缺什么、里面有什么、长到哪了"
+- **读者意义**：归属页——这本书是我们俩的（byline），她的那一页还等她来写（响应位），预告书里有什么，并显示书的进度（第 N 封）
+- **页面类型**：收束 + 预告 + 状态（进度）
+- **主视觉**：两个化名对置（byline，主体）；其下"她的那一页，还等着她来写"（留白感最强的句子）；再下内容预览 + 进度；页脚时区元信息
+- **内容预算**：归属 1 + 状态/响应位 1 + 内容预览 1 + 进度 1 + 元信息 1
 - **状态**：draft
 
 ## 元素表（每行一个元素）
@@ -17,11 +17,12 @@
 | 1级 | 归属（byline） | 夏纳 ｜ 英扎 | 两个名字对置（居中或分栏），最大字号；这是"这本书目前属于谁"的回答——本页主体 |
 | 2级 | 状态 · 响应位 | 她的那一页，还等着她来写。 | 紧跟归属下，灰/斜体或留白极多；**因果链：书是我们的，她的那一页为什么空着 → 等她来写**（book-copy Q2/Q3；旧句"她的那一面，还空着"被否决） |
 | 3级 | 内容预览 | 书里：你们的状态 · 正在处的事 · 一路走来的时间轴 · 正在讨论的话题——一晚一晚长出来。 | 正文一行（限宽），顿号节奏；"一晚一晚长出来"收尾 |
+| 3级 | 进度（2026-08-23 从封面移入） | 第 1 封 · 还在长 | 小图标/循环 + 数字（第 N 封随书增长）；**进度感只在这页**（负责人定：封面不放，扉页放）；数据：pages-content flyleaf.progress |
 | 4级 | 元信息 | 夏纳 · 上海 / 杭州 · 东八区 ｜ 英扎 · 罗马 · 欧洲中部时区 | 页脚最小最淡；时区只作细节不作主体 |
 
-**扉页状态机制（给 Eazo）**：本页承载"这本书属于谁"；若封面已定制给单个人（如"这本书是给英扎的"），扉页归属以收信人视角呈现；空书（还没人用）时，扉页是模板态，不显示具体名字。
+**扉页状态机制（给 Eazo）**：本页承载"这本书属于谁"；若封面已定制给单个人（如"这本书是给英扎的"），扉页归属以收信人视角呈现；空书（还没人用）时，扉页是模板态，不显示具体名字；进度第 N 封随书增长动态显示。
 
 ## 证据与案例
 
-- 证据：`pages-content.json` flyleaf.byline/response/preview/meta + we.people + db/units/entrust-unit.json（响应位 awaiting_response）+ book-model-pages.md（5 页）+ RELATIONSHIP-MODEL.md §1.5
-- 案例：`idea7-data/cases/book-writing/entry-page-v1.md`（S13/S14/S15 移入本页）；`idea7-data/cases/book-copy/gameplay-2026-08-23.md`（响应位句因果链重写）
+- 证据：`pages-content.json` flyleaf.byline/response/preview/progress/meta + we.people + db/units/entrust-unit.json（响应位 awaiting_response）+ book-model-pages.md（5 页）+ RELATIONSHIP-MODEL.md §1.5
+- 案例：`idea7-data/cases/book-writing/entry-page-v1.md`（S13/S14/S15 移入本页）；`idea7-data/cases/book-copy/gameplay-2026-08-23.md`（响应位句因果链重写）；`idea7-data/cases/book-copy/cover-composition-2026-08-23.md`（进度感→扉页）

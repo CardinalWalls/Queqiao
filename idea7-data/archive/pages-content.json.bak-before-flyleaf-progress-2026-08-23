@@ -1,0 +1,218 @@
+{
+  "schema": "pages-content-v1",
+  "note": "页面内容的唯一数据源（带 source）。Plugin 从这里投影，不硬编码。每个字段必须有 source；无 source 的字段不允许渲染。",
+  "cover": {
+    "title": {
+      "value": "《一千零一个晚安》",
+      "source": "feedback#11: 书名号+汉字数字（2026-08-22）"
+    },
+    "subtitle": {
+      "value": "让说不出口的话，变成一封情书。",
+      "source": "负责人 2026-08-23 拍板选 C：标题已有'1001 个晚安'，副标题不重复'晚安'，引入'情书'（候选 A/B 见 cases/book-copy/subtitle-2026-08-23.md）；旧值'让时差变成一种呼吸'见 archive 备份",
+      "note": "定案 2026-08-23（book-copy Q1：给谁+价值——说不出口的人 / 变成情书）"
+    },
+    "situation": {
+      "value": "一对异国恋人，隔着时差。连一句晚安，都很难说出口。",
+      "source": "feedback#12（处境说晚安）+ core-understanding 原话「我们连晚安都不说」"
+    },
+    "gameplay": {
+      "value": [
+        {
+          "text": "隔着时差，很多话说不出口，也说不清——那就先写下来。",
+          "source": "PITCH P2 insight3（大部分话不能对对方讲）+ 负责人 2026-08-23 定位校正"
+        },
+        {
+          "text": "写下你的状态、你们正在处的事，它会整理成一封信，像情书一样，发给远方的人。",
+          "source": "负责人 2026-08-23 定位校正（解释状态/正在处的事→情书输出）"
+        },
+        {
+          "text": "她读到，写下她的回应——她的回应，也进这本书。",
+          "source": "INTERACTION-MODEL（她回应→Remix→回写）+ db/units/entrust-unit.json（响应位）"
+        },
+        {
+          "text": "一来一回，这本书一直在长。",
+          "source": "INTERACTION-MODEL + 负责人 2026-08-23 定位校正（一来一回继续长）"
+        }
+      ],
+      "source": "2026-08-23 负责人否决旧玩法三句（不像人话/无因果）后按 book-copy skill 因果链重写，案例 idea7-data/cases/book-copy/gameplay-2026-08-23.md",
+      "note": "因果版：前因（说不出口）→做法（写下来→整理成信）→后果（她回应进书→书一直长）。旧三句见 archive 备份。2026-08-23 二轮反馈：玩法光文字说不清，必须机制化图形化呈现（按钮/Help/图标三步），呈现规格见 cover-v2.md 玩法元素展示注释，案例 cases/book-copy/gameplay-presentation-2026-08-23.md"
+    },
+    "positioning": {
+      "value": "一个工具：任何人都能用它，跟自己远方的人道晚安。",
+      "source": "负责人 2026-08-23 定位校正原话（idea7-data/cases/book-writing/positioning-correction-2026-08-23.md），2026-08-23 入口页 v1 注册"
+    },
+    "howto": {
+      "value": [
+        "说出你此刻的状态——你在哪，正在做什么。",
+        "说出你们正在处的事——最近在讨论什么、要一起面对什么。",
+        "一次讨论与访谈，把说不出口的部分，变成解释。",
+        "一封情书一样的东西，写给远方的人；她回应，它继续长。"
+      ],
+      "source": "负责人 2026-08-23 定位校正原话（四步流程）+ PITCH P2 insight3（解释）+ INTERACTION-MODEL（她回应→继续长），2026-08-23 入口页 v1 注册"
+    }
+  },
+  "flyleaf": {
+    "byline": {
+      "value": "夏纳 ｜ 英扎",
+      "source": "we.people[].alias（identity-and-now 确认：化名 夏纳/英扎），2026-08-23 扉页 v2 注册"
+    },
+    "response": {
+      "value": "她的那一页，还等着她来写。",
+      "source": "db/units/entrust-unit.json（响应位 awaiting_response）+ INTERACTION-MODEL（她回应→回写）；2026-08-23 按 book-copy 因果链重写（旧句'她的那一面，还空着'被否决：有状态无因果，见 cases/book-copy/gameplay-2026-08-23.md）"
+    },
+    "preview": {
+      "value": "书里：你们的状态 · 正在处的事 · 一路走来的时间轴 · 正在讨论的话题——一晚一晚长出来。",
+      "source": "book-model-pages.md（5 页定案）+ RELATIONSHIP-MODEL.md §1.5（一晚单元），2026-08-23 扉页 v2 注册（自 cover.preview 移入）"
+    },
+    "meta": {
+      "value": "夏纳 · 上海 / 杭州 · 东八区 ｜ 英扎 · 罗马 · 欧洲中部时区",
+      "source": "we.people[].alias/city/timezone（identity-and-now 确认），2026-08-23 扉页 v2 注册"
+    }
+  },
+  "we": {
+    "people": [
+      {
+        "id": "me",
+        "alias": {
+          "value": "夏纳",
+          "source": "blob:identity-and-now"
+        },
+        "city": {
+          "value": "上海 / 杭州",
+          "source": "blob:identity-and-now"
+        },
+        "timezone": {
+          "value": "东八区",
+          "source": "blob:identity-and-now"
+        },
+        "profile": {
+          "value": {
+            "identityLine": "数字游民",
+            "weekRythm": "按项目灵活安排，常远程工作",
+            "hobbies": "做饭、看综艺"
+          },
+          "source": "反馈#13（数字游民）+ 合理推断（灵活工作节奏/爱好举例方向），2026-08-22"
+        }
+      },
+      {
+        "id": "her",
+        "alias": {
+          "value": "英扎",
+          "source": "blob:identity-and-now"
+        },
+        "city": {
+          "value": "罗马",
+          "source": "blob:identity-and-now"
+        },
+        "timezone": {
+          "value": "欧洲中部时间",
+          "source": "blob:identity-and-now"
+        },
+        "profile": {
+          "value": {
+            "identityLine": "留学生",
+            "weekRythm": "按学期上课",
+            "hobbies": "桌游"
+          },
+          "source": "反馈#13（留学生）+ 合理推断（学期制/爱好举例方向），2026-08-22"
+        }
+      }
+    ],
+    "timeOffset": {
+      "value": {
+        "offsetHours": 6,
+        "me": {
+          "timezone": "上海 UTC+8",
+          "wake": "8:00",
+          "sleep": "24:00",
+          "goodMorning": "8:30",
+          "goodNight": "24:00"
+        },
+        "her": {
+          "timezone": "罗马 UTC+2",
+          "wake": "8:00",
+          "sleep": "23:00",
+          "goodMorning": "8:30",
+          "goodNight": "23:00"
+        },
+        "overlap": {
+          "shanghai": "14:00–24:00",
+          "hours": 10,
+          "goodMorning": {
+            "me": "8:30",
+            "her": "8:30",
+            "meTz": "上海",
+            "herTz": "罗马"
+          },
+          "goodNight": {
+            "me": "24:00",
+            "her": "23:00",
+            "meTz": "上海",
+            "herTz": "罗马"
+          }
+        }
+      },
+      "source": "合理推算（数字游民/留学生正常作息，重叠10h），2026-08-22 优化"
+    },
+    "impressions": {
+      "value": [
+        {
+          "text": "我们是不是怪胎，这样也能谈下去",
+          "scene": "隔着 6 小时时差，在微信里"
+        },
+        {
+          "text": "不要输给自己。你可以输给命运、输给任务，但不要输给自己。",
+          "scene": "丽江和贵州玩完，要分别的时候"
+        }
+      ],
+      "source": "侧写 v3（2026-08-22）：原话完整保留（含\"你\"）；场景有画面（时差微信/旅行分别），非干标注"
+    },
+    "period": {
+      "value": "异地第二年",
+      "source": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）"
+    }
+  },
+  "tonight": {
+    "goal": {
+      "value": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",
+      "source": "creator-stated 2026-08-22（第三页定义）"
+    },
+    "timezone": {
+      "value": "时差 6 小时（夏令）/ 7 小时（冬令）：我在上海（东八区），她在罗马（欧洲中部）。",
+      "source": "creator-stated（identity-and-now：上海/杭州·东八区；罗马·欧洲中部，时差 6h 夏令/7h 冬令）"
+    },
+    "calendar": {
+      "value": "我：今晚在做鹊桥、一千零一晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站、三个月存三千元给英扎买礼物。她：留学生，按学期上课（罗马）。",
+      "source": "creator-stated（identity-and-now 行动清单；we.people[1].profile：留学生·按学期上课）"
+    },
+    "state": {
+      "value": null,
+      "source": null,
+      "note": "缺：两个人的状态（待访谈/待提供）"
+    },
+    "words": {
+      "value": null,
+      "source": null,
+      "note": "缺：想对对方说的话（边界，不追问）"
+    },
+    "interaction": {
+      "value": "你觉得，这是不是对那三个计划的回应？",
+      "source": "PITCH P3 Solution + INTERACTION-MODEL §5.3（2026-08-22 落实）",
+      "note": "交互入口：她打开看到现状后，从这个问题进入 Remix；回答 → 状态 her_remixed → 回写模型（PITCH P3 已确认）"
+    }
+  },
+  "timeline": {
+    "periods": {
+      "value": [
+        "重庆，我们相遇",
+        "一起准备她的留学申请",
+        "差点分开的那个冬天",
+        "她出发",
+        "异地第一年",
+        "丽江，一个月",
+        "异地第二年，现在"
+      ],
+      "source": "eazo-archived（blob §1，时期骨架已确认 2026-08-22）"
+    }
+  }
+}

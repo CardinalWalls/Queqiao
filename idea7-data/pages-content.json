@@ -67,6 +67,11 @@
     "meta": {
       "value": "夏纳 · 上海 / 杭州 · 东八区 ｜ 英扎 · 罗马 · 欧洲中部时区",
       "source": "we.people[].alias/city/timezone（identity-and-now 确认），2026-08-23 扉页 v2 注册"
+    },
+    "progress": {
+      "value": "第 1 封 · 还在长",
+      "source": "INTERACTION-MODEL（书继续长）+ 定位校正（一来一回继续长）；2026-08-23 负责人定：进度感放扉页（从封面移入），见 cases/book-copy/cover-composition-2026-08-23.md",
+      "note": "动态字段：第 N 封随书增长，Eazo 渲染时用真实计数"
     }
   },
   "we": {
