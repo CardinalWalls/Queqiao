@@ -18,9 +18,15 @@
   .steps { margin:1.4em 0 0; padding-left:0; list-style:none; font-size:16px; max-width:32em; }
   .steps li { margin-bottom:.7em; }
   .source-note { font-size:12px; color:var(--mut); margin-top:4em; text-align:center; }
-  .flyleaf-h1 { font-size:44px; font-weight:600; text-align:center; letter-spacing:.1em; margin-bottom:26px; }
-  .seat { font-size:17px; color:var(--ink); font-style:italic; text-align:center; margin-bottom:56px; }
-  .preview-line { font-size:16px; max-width:30em; margin:0 auto 60px; text-align:center; }
+  .flyleaf-h1 { font-size:44px; font-weight:600; text-align:center; letter-spacing:.1em; margin-bottom:18px; }
+  .status-line { font-size:15px; color:var(--mut); text-align:center; margin-bottom:44px; letter-spacing:.05em; }
+  .toc { max-width:34em; margin:0 auto 52px; }
+  .toc-title { font-size:13px; color:var(--mut); letter-spacing:.18em; margin-bottom:18px; }
+  .toc-entry { border-top:1px solid var(--line); padding:16px 0; }
+  .toc-round { font-size:14px; font-weight:600; }
+  .toc-who { font-size:13px; color:var(--mut); margin-left:10px; }
+  .toc-line { font-size:15px; margin-top:6px; max-width:30em; }
+  .toc-wait .toc-line { font-style:italic; color:var(--ink); }
   .meta { font-size:12px; color:var(--mut); text-align:center; letter-spacing:.06em; }
   /* 玩法区 · 机制化呈现 mock */
   .play { margin:2em 0; max-width:34em; }
@@ -65,11 +71,27 @@
     <div class="source-note">翻过这一页，看看这本书是谁的。</div>
   </div>
 
-  <!-- 第二页 · 扉页 -->
+  <!-- 第二页 · 扉页：状态页 + 往来目录 -->
   <div class="page">
     <div class="flyleaf-h1">夏纳 ｜ 英扎</div>
-    <div class="seat">她的那一页，还等着英扎来写。</div>
-    <div class="preview-line">书里会长出：你们的此刻 · 正在面对的事 · 一路走来的时间轴 · 正在讨论的话题。</div>
+    <div class="status-line">第 2 轮 · 2026-08-23 · 在等英扎的回应</div>
+    <div class="toc">
+      <div class="toc-title">往来</div>
+      <div class="toc-entry">
+        <span class="toc-round">第 1 轮 · 丽江分别</span>
+        <span class="toc-who">英扎 → 夏纳</span>
+        <p class="toc-line">隔了一年，才在一个地方住了一个月。分别的时候，她把一句话留给我：可以输给命运、输给任务，但不要输给自己。</p>
+      </div>
+      <div class="toc-entry">
+        <span class="toc-round">第 2 轮 · 今晚</span>
+        <span class="toc-who">夏纳 → 英扎</span>
+        <p class="toc-line">三个计划的事——你觉得，这是不是对那三个计划的回应？</p>
+      </div>
+      <div class="toc-entry toc-wait">
+        <span class="toc-round">等待</span>
+        <p class="toc-line">她的那一页，还等着英扎来写。</p>
+      </div>
+    </div>
     <div class="meta">第 1 封 · 还在长　｜　夏纳 · 上海 / 杭州 · 东八区　｜　英扎 · 罗马 · 欧洲中部时区</div>
   </div>
 
