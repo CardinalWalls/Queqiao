@@ -90,3 +90,19 @@ graph/
 | blob | ⏳ 待归档（interview-v1、data-cases 原样搬入） |
 | tabular | ⏳ 待生成（从 blob 提取字段 + 来源/去向） |
 | graph | ⏳ 待建（主体节点 + 关系边） |
+
+---
+
+## 6 · 与身份/出处模型对应 + 现有缺口（2026-08-24 增补）
+
+> 完整设计见 `DATA-IDENTITY-PROVENANCE.md`（身份与 provenance 模型）与 `DATA-SOP.md`（三层职责可执行流程）。
+> 本文件（DATA-STORE v1）是"存什么"的架构定义；上两文件是"怎么确定理解、怎么被维护"的设计。
+
+| 新设计 | 本文件对应 | 现有缺口（查证） |
+|---|---|---|
+| 证据层（Bronze） | §1 blob | 无 `source_record_id` 生成规则；"原话"可信度未标 |
+| 结构化层（Silver） | §2 tabular | 缺 `source_record_id`/`derived_by`/`derived_at` 字段；source 是自由文本非 `src:` 引用 |
+| 关系层（Graph 投影） | §3 graph | 节点 id 未与 `entity_id` 统一；边无 provenance 字段 |
+| 校验 | §4 规则 + models.py | models.py 与 tabular 脱节（dataKind extra_forbidden）；dsc-1 无源码从未运行 |
+
+**结论（2026-08-24）**：三库"存什么"方向与行业一致（证据/事实/关系），但**无共享身份链 + 校验从未运行**——这就是"对数据的理解悬空、数据一团浆糊"的根因。落地改造（生成规则、provenance 字段、校验器修复）需负责人拍板后执行。

@@ -1,0 +1,210 @@
+{
+  "session": "letter-1-interview",
+  "date": "2026-08-24",
+  "preset": "interview",
+  "status": "questioning",
+  "method_case": "method-case.md",
+  "stimulus": "丽江 + 贵州玩完、要分别的时刻；creator 2026-08-22 校正：『感动的真正来源是互相嘱托 + 关系还好的证据』。刺激物也包括 2026-08-22 的 three-plans / tonight-actions / tonight-as-response 三组已确认访谈素材（runs/idea7-interview-1787408204400），以及已归档的访谈 v1（interview-v1.md §5.1 丽江嘱托 §97-98）。",
+
+  "seed_perspective": "creator 在 core-understanding 给出（2026-08-22 负责人原话）：『这本书是我的一个努力。这个处境它没有结束，它本身就意味着什么。它本身就是一个工作，它本身就是个特殊的处境，它本身就值得去投入，因为他是特别的，也有跟我们一样处境的人，因为他这个爱情是真实的，他确实是一段关系。』——信 1 是这个努力的第一轮：他想让英扎看到的，是这段关系是『真实、特别、值得投入的处境』，他自己也在用今晚做的事（鹊桥/晚安黑客松/学 DSH/申请西班牙/找工作/做网站/存钱给英扎买礼物）回应她在丽江给的嘱托。",
+
+  "memory_hooks": [
+    "丽江分别时的嘱托原话『不要输给自己。你可以输给命运、输给任务，但不要输给自己。』（interview-v1 §97-98, runs/interview-v1/data.json material.direct_quote）",
+    "丽江分别时刻她帮 creator 定下的『三个计划』——按 1787408204400 校正：不是事实清单，是告别记忆的一部分 + 对这段关系的一种解释",
+    "creator 自己 2026-08-22 的解释：感动的真正来源是『互相嘱托 + 对未来的期待 + 关系仍然良好的证据』（interview-v1 §5.2 item 2）",
+    "creator 自己 2026-08-22 的『诉求』：『我只是想告诉她，这段记忆对我来说是积极的、值得记住的』（interview-v1 §5.2 item 6）",
+    "今晚在做的事 = 对那三个计划的回应（1787408204400 confirmed）",
+    "creator 自己的另一条金句（聊天印象句）：『我们是不是怪胎，这样也能谈下去』（chat-classify.md 高质量金句类 + sidewrite p2-impressions-v1.md v3 场景：隔着 6 小时时差，在微信里）——需 creator 本次访谈确认后才有权作为信 1 内容"
+  ],
+
+  "impression_candidates": [
+    {
+      "value": "不要输给自己。你可以输给命运、输给任务，但不要输给自己。",
+      "source": "runs/interview-v1/data.json material.direct_quote（§97-98）——creator 2026-08-22 原话：creator 在丽江分别时听到的嘱托，并『很感动、也觉得积极』。creator 在 interview-v1 §5.2 item 3 同时说『不够凝练、有点爹味/娘味、不是好的可公开内容』——本次访谈未由 creator 推翻；保留为 candidate，由 creator 拍板是否作为信 1 titleImpression。",
+      "state": "candidate",
+      "creator_self_note": "creator 在访谈 v1 已表达犹豫（爹味/娘味），但未撤回；本次访谈需 creator 明确拍板（用 / 不用 / 改用）。"
+    },
+    {
+      "value": "为什么痛苦就应该分开呢？",
+      "source": "runs/core-understanding/data-case.json why_not_separated（2026-08-22 负责人原话）",
+      "state": "candidate",
+      "creator_self_note": "creator 在核心理解 turn 已确认；信 1 用它做 titleImpression 可正面承接『让人们在变化的处境下仍能相爱』。"
+    },
+    {
+      "value": "我们连晚安都不说",
+      "source": "runs/core-understanding/data-case.json context_facts_this_turn[0]（2026-08-22 负责人原话）",
+      "state": "candidate",
+      "creator_self_note": "creator 把它作为处境陈述（事实），不作为情感主张；信 1 是否作为 titleImpression = 由 creator 拍板。"
+    },
+    {
+      "value": "我只是想告诉她，这段记忆对我来说是积极的、值得记住的。",
+      "source": "runs/interview-v1/data.json creator_confirmed[2]（interview-v1 §5.2 item 6）——creator 自己说出的『诉求』",
+      "state": "candidate",
+      "creator_self_note": "creator 在访谈 v1 已确认；是最朴素、单向告白的印象候选。"
+    }
+  ],
+
+  "corrections": [
+    {
+      "item": "三个计划的表示",
+      "old": "三个计划作为待枚举的事实清单（interview-v1/data.json details_present: false / privacy three_plans_fact tier=undecided）",
+      "new": "三个计划 = ① 丽江分别时刻记忆的一部分 ② 对这段关系的一种理解/解释（互相的嘱托与对未来的期待）；今晚做的事 = 对那三个计划的回应",
+      "source": "runs/idea7-interview-1787408204400/data-case.json corrections[0]（负责人 2026-08-22 校正）",
+      "state": "corrected_by_creator"
+    }
+  ],
+
+  "interaction_skeleton": {
+    "key_moments": [
+      "重庆相遇（period.chongqing，confirmed）",
+      "陪她做留学申请（period.study-application，confirmed）",
+      "差点分开的那个冬天（confirmed）",
+      "她出发去罗马（confirmed）",
+      "异地第一年——线上冷淡/她求学问题/我加班孤单（period.long-distance-1，confirmed）",
+      "丽江一个月——分别嘱托 + 三个计划（period.lijiang，reference，待 creator 在访谈中确认怎么呈现）",
+      "异地第二年·现在——互相定下鼓励 + 鹊桥产品（period.long-distance-2，confirmed）"
+    ],
+    "ambiguity": [
+      "三个计划的具体内容（不要求补成事实清单；creator 2026-08-22 已校正为记忆 + 解释节点）",
+      "每个今晚行动分别回应哪个计划（creator 未指明，留给她判断的问题空间）",
+      "『不要输给自己』是否作为信 1 titleImpression（creator v1 已说『爹味』但未撤回；本次访谈需拍板）",
+      "『我们是不是怪胎』是否作为信 1 内容（聊天印象句，需 creator 在访谈中确认）"
+    ],
+    "emotional_peaks": [
+      "丽江分别时的嘱托——感动来源 = 互相嘱托 + 对未来的期待 + 关系仍然良好的证据（interview-v1 §5.2 item 2, confirmed）",
+      "今晚在做的事 = 对那三个计划的回应（1787408204400 confirmed）"
+    ],
+    "wants_others_input": [
+      "creator 邀请英扎判断：『你觉得，这是不是对那三个计划的回应？』（1787408204400 downstream_mapping[0], PITCH P3, INTERACTION-MODEL §5.3）",
+      "creator 不需要她的回应来验证丽江嘱托本身（interview-v1 §5.2 item 5, §5.4）——这一单元是『单向告白』，回应位是可选的"
+    ]
+  },
+
+  "interaction": "信 1 的互动机制：creator 把『今晚在做的事（鹊桥/晚安黑客松/学 DSH/申请西班牙/找工作/做网站/三个月存 3000 给英扎买礼物）』作为回应呈现，问她：『你觉得，这是不是对那三个计划的回应？』她的回应作为活的延续（her_remixed → 再经侧写 → 合入模型 / 状态机 INTERACTION-MODEL §3）。丽江嘱托本身（『不要输给自己…』）不需要她回应；这一段是『单向告白』，响应位是设计选择，不是默认规则（interview-v1 §5.4）。",
+
+  "content_material": [
+    {
+      "value": "我是夏纳，在上海和杭州之间，做数字游民。她是英扎，在罗马，是留学生。我们隔 6 个小时的时差。",
+      "source": "runs/identity-and-now/data-case.json confirmed_identity + confirmed_situation（化名/城市/时区/身份，2026-08-22 confirmed）",
+      "state": "confirmed"
+    },
+    {
+      "value": "一对异国恋人，隔着时差。连一句晚安，都很难说出口。我入睡时，她的夜晚才开始。",
+      "source": "runs/core-understanding/data-case.json context_facts_this_turn[0]『我们连晚安都不说』+ 179 次晚安/149 天/101 天的错位说晚安事实（evidence/chat-stats.md）",
+      "state": "confirmed",
+      "note": "chat-stats.md 数字已在 evidence 跑出，可复现；用于处境陈述，不做煽情"
+    },
+    {
+      "value": "我们从重庆相遇，一起准备她的留学申请，熬过差点分开的那个冬天，她出发，异地第一年，在丽江一起住了一个月，现在是异地第二年。",
+      "source": "period.chongqing / period.study-application / period.long-distance-1 / period.lijiang / period.long-distance-2（idea7-data/db/tabular/fields.json + interview-v1 §1 时期划分 2026-08-22 confirmed）",
+      "state": "confirmed"
+    },
+    {
+      "value": "分别的时候，她把一句话留给我：可以输给命运、输给任务，但不要输给自己。",
+      "source": "runs/interview-v1/data.json material.direct_quote（§97-98 丽江分别嘱托原话）",
+      "state": "confirmed",
+      "creator_self_note": "creator v1 §5.2 item 3 已说『不够凝练、爹味/娘味』；本次访谈未由 creator 推翻。若 creator 决定不用作信 1 标题，则不写入信 1 文字，仅留 content_material 供她后续查看（隐私档由 creator 决定）。"
+    },
+    {
+      "value": "三个计划，是告别时留下的记忆，也是对这段关系的一种解释——互相的嘱托，和对未来的期待。",
+      "source": "runs/idea7-interview-1787408204400/data-case.js on corrections[0] + confirmed[1]（2026-08-22 负责人原话）",
+      "state": "confirmed"
+    },
+    {
+      "value": "今晚我在做：鹊桥、一千零一个晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站、三个月存三千元，给她买礼物。",
+      "source": "runs/identity-and-now/data-case.json confirmed_situation current-actions（2026-08-22 原述）",
+      "state": "confirmed",
+      "note": "creator 原述顺序保留；礼物项可见性/时机由 creator 决定（隐私档 undecided）"
+    },
+    {
+      "value": "你觉得，这是不是对那三个计划的回应？",
+      "source": "runs/idea7-interview-1787408204400/data-case.json downstream_mapping[0]（2026-08-22 负责人交互指令）",
+      "state": "confirmed",
+      "note": "PITCH P3 + INTERACTION-MODEL §5.3 已确认；状态机流转 draft→structured→sidewritten→pending_review→approved→published→sent_to_her→awaiting_response→her_remixed"
+    },
+    {
+      "value": "我只是想告诉她，这段记忆对我来说是积极的、值得记住的。",
+      "source": "runs/interview-v1/data.json creator_confirmed[2]（§5.2 item 6 creator 自己说出的『诉求』）",
+      "state": "confirmed",
+      "note": "这是信 1 的『单向告白』属性——creator 不需要她回应来验证。"
+    },
+    {
+      "value": "我们是不是怪胎，这样也能谈下去。",
+      "source": "evidence/chat-classify.md 高质量金句类（来自 chat-classify.md 2026-04-02 16:05 『亲爱的，我想要的是坚定的生活方向，所以不觉得异地苦』同源创作语境，怪胎句来自 chat-classify.md §3 / blob interview-v1 §58 浮现暗线）——**非访谈来源**，需 creator 本次访谈明确确认才能进信",
+      "state": "candidate",
+      "note": "sidewrite p2-impressions-v1.md v3 已做场景侧写（场景 = 『隔着 6 小时时差，在微信里』），但 creator 本次访谈未确认。若 creator 确认，进信 1；若 creator 不确认，不写。"
+    }
+  ],
+
+  "gaps": [
+    "creator 对 titleImpression 的拍板：四个 candidate 中选哪一个 / 都不选 / creator 自己再出一个？本 run questioning 待 creator 回答",
+    "creator 对『不要输给自己…』是否作为信 1 标题内容（v1 已说爹味但未撤回）的最终判断",
+    "creator 对『我们是不是怪胎』是否作为信 1 内容（聊天印象句，需访谈确认）",
+    "creator 对今晚行动清单的可见性 / 礼物项的呈现粒度（creator_owned，creator 决定）",
+    "creator 对互动方式『你觉得，这是不是对那三个计划的回应？』的最终措辞是否还要改",
+    "creator 对信 1 中丽江那一段的呈现方式：『图像 / 剪裁 / 布局 / 色彩即情感』（creator v1 §5.4）——design 层未定",
+    "creator 不愿说的事（core-understanding context_facts_this_turn 嘱托鼓励 / 信仰分享）——边界已设，本访谈不追问；记 undecided"
+  ],
+
+  "privacy": [
+    {
+      "item": "化名/城市/时区（夏纳·上海/杭州·东八区 ｜ 英扎·罗马·欧洲中部，时差 6h 夏令 / 7h 冬令）",
+      "tier": "alias",
+      "note": "identity-and-now 2026-08-22 confirmed；下游用化名，不写真名。"
+    },
+    {
+      "item": "今晚行动清单（鹊桥/晚安黑客松/学 DSH/申请西班牙/找工作/做网站/三个月存 3000 给英扎买礼物）",
+      "tier": "alias",
+      "note": "creator_owned；礼物项可见性与时机由 creator 决定（undecided）。"
+    },
+    {
+      "item": "三个计划具体内容",
+      "tier": "undecided",
+      "note": "creator 2026-08-22 校正为『告别记忆 + 对关系的解释』，不公开具体内容；不作为待填事实清单。"
+    },
+    {
+      "item": "嘱托原话『不要输给自己。你可以输给命运、输给任务，但不要输给自己。』",
+      "tier": "open",
+      "note": "creator v1 §5.1 已说『保留』（不是压到最轻），但同时说『不够凝练、爹味/娘味』；最终是否进信 1 = creator 本次访谈拍板。"
+    },
+    {
+      "item": "聊天印象句『我们是不是怪胎，这样也能谈下去』",
+      "tier": "alias",
+      "note": "creator 本次访谈未确认；sidewrite v3 已做场景侧写（『隔着 6 小时时差，在微信里』），但需访谈确认。"
+    },
+    {
+      "item": "creator 不愿说的嘱托鼓励的事（core-understanding context_facts_this_turn[2]）",
+      "tier": "redact",
+      "note": "creator 已设边界——不追问、不记录细节；隐私红线。"
+    },
+    {
+      "item": "creator 信仰分享（core-understanding what_flows_daily）",
+      "tier": "undecided",
+      "note": "creator 决定是否可公开。"
+    },
+    {
+      "item": "英扎的回应内容",
+      "tier": "redact",
+      "note": "属于她，未发生、未授权；不替她回答。"
+    }
+  ],
+
+  "sources": [
+    "runs/core-understanding/data-case.json（2026-08-22，confirmed-by-creator）",
+    "runs/identity-and-now/data-case.json（2026-08-22，confirmed-by-creator）",
+    "runs/idea7-interview-1787408204400/data-case.json（2026-08-22，负责人校正）",
+    "runs/interview-v1/data.json（interview-v1.md §5.1 §5.2 §5.4 丽江嘱托 §97-98，candidate-data-only）",
+    "idea7-data/db/blob/interview-v1.original.md（已归档 v1 访谈原档，本 run 不视作权威，仅做来源对照）",
+    "idea7-data/db/units/entrust-unit.json（comp-entrust 状态 awaiting_response）",
+    "idea7-data/db/tabular/fields.json（period.* / three-plans.representation / tonight.responds-to-plans / current-actions 字段）",
+    "idea7-data/db/schema/book-spec.json letters 契约（titleImpression 来自 impression_candidates, 禁 agent 瞎造）",
+    "idea7-data/db/schema/interview-spec.json（本次 data-case 契约来源）",
+    "idea7 书客松/RELATIONSHIP-MODEL.md §1.5 模型目录 + §2.7 Interpretation 字段 + §3 隐私（open/alias/mask/redact 四档）",
+    "idea7 书客松/INTERACTION-MODEL.md §3 状态机 + §5.3『三个计划』交互形态",
+    "idea7-data/sidewrite/p2-impressions-v1.md（v3 修正：场景 = 有画面/情境的表达；嘱托句场景 = 『丽江和贵州玩完，要分别的时候』）",
+    "idea7 书客松/evidence/chat-stats.md（149 天有消息 / 179 次晚安 / 101 天说晚安 —— 信 1 处境陈述可引用数字）",
+    "idea7 书客松/evidence/chat-classify.md（高质量金句类，creator 自己的金句来源标注）",
+    "idea7-data/runs/letter-1-interview/method-case.md（本 run 方法记录）",
+    "idea7-data/runs/letter-1-interview/turn-1.json（开场第一问）"
+  ]
+}

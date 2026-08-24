@@ -170,13 +170,14 @@ return {
         '工作区根：' + WS,
         '目标：' + (req.goal || ''),
         '方法：加载 interview-method skill（八原则 + 四步法 + Miller 信号字典）。一次只问一个具体问题，顺着对话推进，尊重边界，保留原话（never paraphrase）。',
-        '输入（先读，作为刺激物与上下文）：' + (req.inputs || []).map(function (p) { return '- ' + p }).join('\n'),
+        '⚠️ 这是访谈，不是问卷也不是拍板：不要列出已有候选让负责人选（"这三个里选哪个"= 拍板，不是访谈）。要从一个具体记忆/时刻切入（记忆切口），问负责人的真实经历、感受、意义——让他自己说出想表达的东西。',
+        '输入（先读，作为刺激物与上下文，理解背景；但问题必须从具体记忆切口出发，不是从候选清单出发）：' + (req.inputs || []).map(function (p) { return '- ' + p }).join('\n'),
         '输出目录（必须落盘到）：' + (req.outputDir || 'idea7-data/runs/' + sessionId),
         '每轮落盘 turn-N.json（session/turn/preset/question/data_case/method_case/status）。',
         '⚠️ 写 JSON 时：字符串里的引号必须转义（\\"），否则 JSON 解析失败，你的问题不会被看到。',
         '每次你问出问题后：把 status 置为 awaiting-user，并在 question 字段写下你问的问题（负责人会在主对话看到并回答）。',
         '负责人回答后你会收到 followup；继续访谈直到素材足够。',
-        '访谈完成时：按 idea7-data/db/schema/interview-spec.json 契约产出 data-case.json（seed_perspective / stimulus / memory_hooks / impression_candidates[] / corrections[] / interaction_skeleton / interaction / content_material[] / gaps[] / privacy[] / sources[]），每条带 source + state；印象候选必须是你问出来的原话，不是 agent 造的。status 置为 confirmed。',
+        '访谈完成时：按 idea7-data/db/schema/interview-spec.json 契约产出 data-case.json（seed_perspective / stimulus / memory_hooks / impression_candidates[] / corrections[] / interaction_skeleton / interaction / content_material[] / gaps[] / privacy[] / sources[]），每条带 source + state；印象候选必须是他访谈中自己说出的原话，不是 agent 造的，也不是从旧文档候选里挑的。status 置为 confirmed。',
         '完成后：把执行摘要（问了什么、得到什么、缺什么）写进报告返回。',
       ].join('\n')
 

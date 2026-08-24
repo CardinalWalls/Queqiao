@@ -88,3 +88,17 @@
 2. **机械层**：ivq 驱动插件重建（源码化 + BEHAVIOR 契约）；interview-spec.json 契约（字段从方法论推导）；validate-interview.py 程序检验；状态机（submitted→questioning→answered→confirming→confirmed/failed/unresolved）。
 3. **存量转换**：confirmed 素材按契约落盘 `runs/letter-1-interview/data-case.json`；悬空 run 记 unresolved，不删除、不假装。
 4. **信 1**：契约达标后向负责人拍板印象 → 接线 pages-content → run-book-pipeline → git + 预览。
+
+---
+
+## 7 · 根因升级（2026-08-24 负责人追问后）：设计存在，机制从未运行
+
+> 负责人追问"对数据的理解在哪里确定""为什么之前的机制失败""tabular 是否一直未维护"后查证：
+
+- **理解应在 tabular 确定**（source/destination/level/state/dataKind）——但 tabular 自 2026-08-22 23:59 后无任何提交，**从未被维护**
+- **校验引擎从未通过**：跑 `models.py` 现场报 15 个 validation errors——tabular 加了 `dataKind` 字段但 models.py 模型未同步（extra_forbidden），**加了字段的一方和校验方脱节，之后没人跑过所以没人发现**
+- **dsc-1（三库一致性时刻维持）无源码**：只有 BEHAVIOR 契约文档，`.cordis.js` 不存在——设计上"每次激活自动校验"的插件从未真正实现
+- **无共享身份链**：source 是自由文本（如 `creator-stated（runs/identity-and-now）`），非 `src:` 可解析引用；图节点 id 与实体 id 无互指——三层互不引用，理解悬空
+- **结论**：系统有设计图（OVERALL/CLOSED-LOOP/WORKFLOW/DATA-STORE），**没有 SOP**（无"谁在什么事件触发时跑哪步、产物必须叫什么、校验失败怎么办"的逐条步骤）——所以"整套系统怎么运转"解释不了，因为各环节衔接靠 agent 对话记忆，换 session 即断
+
+**修复方向（设计层，2026-08-24 交付）**：`DATA-IDENTITY-PROVENANCE.md`（身份与 provenance 模型：source_record_id→entity_id→图节点 id 链条 + 最小字段清单）+ `DATA-SOP.md`（三层职责 SOP：接入→落blob→抽取→消解→融合→tabular→graph→校验→消费，每步 触发/执行者/输入/输出/校验/失败处理）+ `DATA-STORE.md` §6 映射缺口。落地改造（生成规则、provenance 字段、校验器修复、dsc-1 实现）需负责人单独拍板。
