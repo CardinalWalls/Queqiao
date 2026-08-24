@@ -34,7 +34,7 @@ The owner rejected cover copy that was not plain human speech: 「翻开这本�
 | Q4 | **每句可溯源**（R1） | 凭空编造 | book-writing R1 |
 | Q5 | **克制/诚实/show-don't-tell** | 金句堆叠、下结论 | BOOK-DESIGN-PRINCIPLES |
 | Q6 | **不重复**：同一信息不跨页/跨段重复 | 定位句与玩法句重复讲"解释状态→情书" | R5 |
-| Q7 | **机制类文案必须附机制化呈现**：玩法/参与类"会发生什么"不能只给文字——要给出按钮（可点击=真的发生）、Help 页（解释机制）、图标（1-2-3 展示），否则读者以为"只是说一说" | 玩法只给因果文字没有可点击载体 | `idea7-data/cases/book-copy/gameplay-presentation-2026-08-23.md` |
+| Q7 | **机制类文案必须附机制化呈现**：玩法/参与类"会发生什么"不能只给文字——要给出按钮（可点击=真的发生）、Help 页（点开解释**整个背后的机制**：访谈→模型→侧写→书页→她回应→回写）、图标（1-2-3 展示），否则读者以为"只是说一说"；**区分"APP 内交互"与"平台功能"**（如 Remix 是 EAZO 平台的功能，不当作按钮名） | 玩法只给因果文字没有可点击载体；把按钮标成"Remix 入口" | `idea7-data/cases/book-copy/gameplay-presentation-2026-08-23.md` |
 
 ## 4 · 工作流
 
