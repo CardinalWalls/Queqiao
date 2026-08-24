@@ -7,6 +7,7 @@
   L2 必填字段存在且非空（required:true 的字段；空 = 违规，除非字段带 gap 豁免——本校验严格要求，缺口算 violation 并列出）
   L3 每个有值字段带 source（可追溯，P1）
   L4 类型匹配（string / array / object 浅检）
+  L5 往来目录机制：flyleaf.toc 非等待条目必须能在 units.items 找到对应信件（按印象句小标题匹配）；flyleaf.state.round 必须等于非等待条目数
 输出 idea7-data/db/schema/book-spec-report.json（consistent + violations + per-page）
 用法：python3 validate-book-spec.py [workspace根]
 """
@@ -33,6 +34,19 @@ def main():
     content = json.load(open(CONTENT, encoding="utf-8"))
     violations = []
     per = []
+
+    # L5 往来目录机制（跨页检查）
+    flyleaf_toc = content.get("flyleaf", {}).get("toc", {}).get("value") or []
+    units_items = content.get("units", {}).get("items", {}).get("value") or []
+    non_waiting = [e for e in flyleaf_toc if not e.get("waiting")]
+    unit_titles = {u.get("titleImpression") for u in units_items}
+    for e in non_waiting:
+        if e.get("titleImpression") not in unit_titles:
+            violations.append({"id": "flyleaf.toc", "issues": [f"第 {e.get('round')} 轮（{e.get('from')}→{e.get('to')}）无对应信件单元（units.items 按印象句匹配）——往来目录机制未闭环"]})
+    flyleaf_state_round = content.get("flyleaf", {}).get("state", {}).get("value", {}).get("round")
+    if flyleaf_state_round is not None and flyleaf_state_round != len(non_waiting):
+        violations.append({"id": "flyleaf.state", "issues": [f"state.round={flyleaf_state_round} ≠ 非等待目录条目数 {len(non_waiting)}（第几轮 = 已发生信件数）"]})
+
     for page_id in spec["book"]["sequence"]:
         if page_id not in content:
             violations.append({"id": page_id, "issues": ["页面块缺失"]})

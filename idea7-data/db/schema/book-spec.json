@@ -33,7 +33,7 @@
         "identity":    { "type": "string", "required": true, "meaning": "人物面板：化名/城市/身份（个性/爱好待输入）" },
         "relation":    { "type": "string", "required": true, "meaning": "关系描述状态（异地第二年）" },
         "state":       { "type": "object", "required": true, "fields": { "round": {"type":"number","meaning":"第几轮"}, "date": {"type":"string","meaning":"是哪一天"}, "waitingFor": {"type":"string","meaning":"正在等待谁来回应"} }, "meaning": "产品状态：谁写的/第几轮/等谁/哪天" },
-        "toc":         { "type": "array",  "required": true, "itemType": "tocEntry", "meaning": "往来目录：每轮一封（轮次/日期/谁→谁/印象句小标题/摘要）；之后是等待" },
+        "toc":         { "type": "array",  "required": true, "itemType": "tocEntry", "meaning": "往来目录：每轮一封（轮次/日期/谁→谁/印象句小标题/摘要）；之后是等待。**机制（2026-08-24 待完善）**：toc 非等待条目 = 投影自 units.items（信件库，按印象句小标题匹配）；state.round = 非等待条目数（第几轮）" },
         "progress":    { "type": "string", "required": true, "meaning": "第 N 封 · 还在长（动态）" },
         "meta":        { "type": "string", "required": true, "meaning": "时区元信息（第四级细节，温度点）" }
       }

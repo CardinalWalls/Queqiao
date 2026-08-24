@@ -44,6 +44,12 @@
   ],
   "violations": [
     {
+      "id": "flyleaf.toc",
+      "issues": [
+        "第 2 轮（夏纳→英扎）无对应信件单元（units.items 按印象句匹配）——往来目录机制未闭环"
+      ]
+    },
+    {
       "id": "topics",
       "issues": [
         "必填字段 topics 为空（缺口未豁免）",
