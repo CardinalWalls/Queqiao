@@ -1,0 +1,32 @@
+{
+  "schema": "data-to-book-map-v1",
+  "note": "数据 → 书内容全量映射（2026-08-24 负责人：把所有机制跟所有已有数据接起来，没有孤岛数据）。每块数据必须映射到书里的某处；未映射 = 孤岛（违规）。",
+  "book": {
+    "pageSequence": ["cover", "flyleaf", "tonight", "timeline", "topics", "letters", "help"],
+    "letterModel": "一封信 = 一个人写的所有内容的聚合（传达一个印象 titleImpression，背后数据不限量）"
+  },
+  "map": [
+    { "data": "runs/identity-and-now/data-case.json", "source": "访谈确认（2026-08-22）", "mapsTo": "letters.items[0].content 段1（身份现状）+ flyleaf.identity/byline/meta + tonight.time（时差）", "page": ["letters", "flyleaf", "tonight"] },
+    { "data": "idea7-data/pages-content.json we.timeOffset", "source": "合理推算（数字游民/留学生作息）", "mapsTo": "letters 段2（时差与晚安）+ tonight.time", "page": ["letters", "tonight"] },
+    { "data": "runs/interview-v1/data.json（丽江分别/嘱托 §97-98）", "source": "访谈落盘（eazo-archived）", "mapsTo": "letters 段4（她留给我的一句话）— 侧写 lijiang-memory-v1", "page": ["letters"] },
+    { "data": "runs/idea7-interview-1787408204400/data-case.json（三个计划校正+今晚行动）", "source": "负责人校正 2026-08-22", "mapsTo": "letters 段5（三个计划=告别记忆+解释）+ 段6（今晚在做什么）+ 段7（我的问题）", "page": ["letters", "tonight"] },
+    { "data": "idea7-data/pages-content.json timeline.periods（7 段）", "source": "时期骨架已确认", "mapsTo": "letters 段3（一路走来）+ timeline 页", "page": ["letters", "timeline"] },
+    { "data": "聊天数据（chat-stats：149 天/179 晚安/101 天）", "source": "evidence/chat-stats.md", "mapsTo": "（候选）letters 段2 补充（晚安统计）或今晚页细节——待接线", "page": ["letters", "tonight"] },
+    { "data": "聊天分类（chat-classify：三类+金句）", "source": "evidence/chat-classify.md", "mapsTo": "letters 印象句候选/金句段落——待接线", "page": ["letters"] },
+    { "data": "聊天印象句「我们是不是怪胎，这样也能谈下去」", "source": "侧写 v3（blob interview-v1 §58）", "mapsTo": "letters.items[0].titleImpression 候选 A（当前值）", "page": ["letters"] },
+    { "data": "嘱托句「不要输给自己……」", "source": "侧写 v3（blob §97-98）", "mapsTo": "letters 段4 + titleImpression 候选 B", "page": ["letters"] },
+    { "data": "sidewrite/lijiang-memory-v1.md", "source": "cexie-sidewrite 侧写", "mapsTo": "letters 段4（她留给我的一句话）", "page": ["letters"] },
+    { "data": "sidewrite/p2-impressions-v1.md", "source": "侧写五步", "mapsTo": "letters 印象句候选素材", "page": ["letters"] },
+    { "data": "db/units/entrust-unit.json（comp-entrust）", "source": "元件注册（awaiting_response）", "mapsTo": "flyleaf.toc 等待条目 + letters.items[0].state", "page": ["flyleaf", "letters"] },
+    { "data": "idea7-data/pages-content.json tonight.interaction", "source": "PITCH P3 + INTERACTION-MODEL §5.3", "mapsTo": "letters 段7（我的问题）+ tonight 交互位", "page": ["letters", "tonight"] },
+    { "data": "idea7-data/pages-content.json tonight.calendar", "source": "creator-stated", "mapsTo": "letters 段6（今晚在做什么）+ tonight", "page": ["letters", "tonight"] },
+    { "data": "help-page-v1.md（4 步写信+闭环+平台区分）", "source": "并行 session 产出（T-20260823-002）", "mapsTo": "help 页（书最后一页）", "page": ["help"] },
+    { "data": "core-understanding / 其它访谈 runs（4 轮 turn-1）", "source": "访谈运行", "mapsTo": "待接线（候选：letters 更多段落 / topics）——当前未映射", "page": ["letters", "topics"] }
+  ],
+  "orphanCheck": "map[].page 非空 = 已接线；待接线项标注'待接线'，不是孤岛但需收口",
+  "gaps": {
+    "topics": "整页待采集（负责人确认'正在讨论的话题'）",
+    "tonight.stateAlign/words": "待负责人输入（此刻状态/想说的话）",
+    "letters.items[0].titleImpression": "候选 A 待拍板（B 嘱托句 / C 新提炼）"
+  }
+}

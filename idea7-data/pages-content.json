@@ -64,34 +64,24 @@
     },
     "state": {
       "value": {
-        "round": 2,
+        "round": 1,
         "date": "2026-08-23",
         "waitingFor": "英扎"
       },
-      "source": "预演标注（2026-08-24）：轮次/日期为当前轮预演值，真实计数随往来增长；waitingFor = entrust-unit awaiting_response",
+      "source": "2026-08-24：round=1（只有一封信：夏纳→英扎）；等待英扎回应",
       "note": "产品状态：谁写的（byline）/第几轮/哪天/等谁"
     },
     "toc": {
       "value": [
         {
           "round": 1,
-          "date": "异地第一年后（具体日期待确认）",
-          "from": "英扎",
-          "to": "夏纳",
-          "titleImpression": "不要输给自己。你可以输给命运、输给任务，但不要输给自己。",
-          "summary": "丽江分别——隔了一年，才在一个地方住了一个月。分别的时候，她把这句话留给我。",
-          "waiting": false,
-          "source": "sidewrite/lijiang-memory-v1.md（侧写）+ identity-and-now"
-        },
-        {
-          "round": 2,
           "date": "2026-08-23",
           "from": "夏纳",
           "to": "英扎",
-          "titleImpression": "（这封信的印象句 待给/访谈）",
-          "summary": "三个计划的事——你觉得，这是不是对那三个计划的回应？",
+          "titleImpression": "我们是不是怪胎，这样也能谈下去",
+          "summary": "夏纳写给英扎的一封信——身份与现状、时差与晚安、一路走来、她留给他的一句话、三个计划、今晚在做什么、和我的问题。",
           "waiting": false,
-          "source": "pages-content.tonight.interaction（已确认）+ 预演"
+          "source": "2026-08-24 聚合信机制：一封信=一个人的全部内容聚合；印象候选 A 出自聊天记录印象句"
         },
         {
           "round": null,
@@ -104,7 +94,7 @@
           "source": "db/units/entrust-unit.json（awaiting_response）"
         }
       ],
-      "source": "往来目录 = 已发生往来的轮次列表（2026-08-24 负责人定：像书的目录，每轮带印象句小标题）"
+      "source": "往来目录 = 信列表投影（2026-08-24 聚合信机制：一封信一条，之后是等待）"
     },
     "progress": {
       "value": "第 1 封 · 还在长",
@@ -285,7 +275,7 @@
     "units": {
       "value": [],
       "source": null,
-      "note": "缺：单元引用待注册（丽江嘱咐单元侧写已有，待入时间轴）"
+      "note": "缺：过去单元/信件引用待注册（聚合信机制下，历史内容并入信内容段落，不强行独立单元页）"
     }
   },
   "topics": {
@@ -293,23 +283,6 @@
       "value": [],
       "source": null,
       "note": "缺：整页待采集——候选：三个计划/申请西班牙/找工作/做个人网站/存钱买礼物，需负责人确认"
-    }
-  },
-  "units": {
-    "items": {
-      "value": [
-        {
-          "id": "unit-lijiang-entrust",
-          "titleImpression": "不要输给自己。你可以输给命运、输给任务，但不要输给自己。",
-          "content": "隔了一年，才在一个地方住了一个月。分别的时候，她把这句话留给我。",
-          "date": "异地第一年后（具体日期待确认）",
-          "from": "英扎",
-          "to": "夏纳",
-          "state": "awaiting_response",
-          "source": "sidewrite/lijiang-memory-v1.md（侧写）+ db/units/entrust-unit.json（comp-entrust awaiting_response）"
-        }
-      ],
-      "source": "2026-08-24 第 1 封信样例（预演，待审定）"
     }
   },
   "help": {
@@ -348,6 +321,32 @@
         "这本书只用化名与转译后的表达；原始素材不进书，每一步都可追溯。"
       ],
       "source": "help-page-v1.md 元信息×3（PROJECT-INTRO §0 + SIDEWRITE-PLAN §1 + INTERACTION-MODEL §3）"
+    }
+  },
+  "letters": {
+    "items": {
+      "value": [
+        {
+          "id": "letter-1",
+          "from": "夏纳",
+          "to": "英扎",
+          "titleImpression": "我们是不是怪胎，这样也能谈下去",
+          "content": [
+            "我是夏纳，在上海和杭州之间，做数字游民。她是英扎，在罗马，是留学生。我们隔 6 个小时的时差。",
+            "一对异国恋人，隔着时差。连一句晚安，都很难说出口。我入睡时，她的夜晚才开始。",
+            "我们从重庆相遇，一起准备她的留学申请，熬过差点分开的那个冬天，她出发，异地第一年，在丽江一起住了一个月，现在是异地第二年。",
+            "分别的时候，她把一句话留给我：可以输给命运、输给任务，但不要输给自己。",
+            "三个计划，是告别时留下的记忆，也是对这段关系的一种解释——互相的嘱托，和对未来的期待。",
+            "今晚我在做：鹊桥、一千零一个晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站、三个月存三千元，给她买礼物。",
+            "我觉得，这是不是对那三个计划的回应？",
+            "我们是不是怪胎，这样也能谈下去。"
+          ],
+          "date": "2026-08-23",
+          "state": "awaiting_response",
+          "source": "聚合信（2026-08-24 预演）：identity-and-now + timeOffset + timeline 7 段 + sidewrite/lijiang-memory + 1787408204400（三个计划校正）+ calendar + interaction + 聊天印象句；印象候选 A 待拍板（候选 B 嘱托句 / C 新提炼）"
+        }
+      ],
+      "source": "2026-08-24 第 1 封信预演（聚合：一个人写的所有内容算一封信，传达一个印象，背后数据不限量）"
     }
   }
 }

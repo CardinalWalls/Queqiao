@@ -3,7 +3,7 @@
   "note": "书规格层（BOOK-SPEC）的机器可读形态：每页 = 字段定义（类型/必填/含义）。内容在 pages-content.json 按此 Schema 填充；validate-book-spec.py 用此 Schema 做程序检验。md 版（BOOK-SPEC.md）是人读镜像。",
   "book": {
     "name": "《一千零一个晚安》",
-    "sequence": ["cover", "flyleaf", "tonight", "timeline", "topics", "units", "help"],
+    "sequence": ["cover", "flyleaf", "tonight", "timeline", "topics", "letters", "help"],
     "principles": [
       "一页一主体，字号四级，留白呼吸",
       "情感由呈现承担，不写结论句",
@@ -33,7 +33,7 @@
         "identity":    { "type": "string", "required": true, "meaning": "人物面板：化名/城市/身份（个性/爱好待输入）" },
         "relation":    { "type": "string", "required": true, "meaning": "关系描述状态（异地第二年）" },
         "state":       { "type": "object", "required": true, "fields": { "round": {"type":"number","meaning":"第几轮"}, "date": {"type":"string","meaning":"是哪一天"}, "waitingFor": {"type":"string","meaning":"正在等待谁来回应"} }, "meaning": "产品状态：谁写的/第几轮/等谁/哪天" },
-        "toc":         { "type": "array",  "required": true, "itemType": "tocEntry", "meaning": "往来目录：每轮一封（轮次/日期/谁→谁/印象句小标题/摘要）；之后是等待。**机制（2026-08-24 待完善）**：toc 非等待条目 = 投影自 units.items（信件库，按印象句小标题匹配）；state.round = 非等待条目数（第几轮）" },
+        "toc":         { "type": "array",  "required": true, "itemType": "tocEntry", "meaning": "往来目录：每封信一条（信序号/日期/谁→谁/一个印象/摘要）；之后是等待。**机制（2026-08-24）**：toc 非等待条目 = 投影自 letters.items（按印象匹配）；一封信只传达一个印象；state.round = 非等待条目数" },
         "progress":    { "type": "string", "required": true, "meaning": "第 N 封 · 还在长（动态）" },
         "meta":        { "type": "string", "required": true, "meaning": "时区元信息（第四级细节，温度点）" }
       }
@@ -65,23 +65,23 @@
         "topics": { "type": "array", "required": true, "itemType": "string", "meaning": "正在讨论的话题（整页待采集）" }
       }
     },
-    "units": {
-      "label": "单元页（一晚一页）",
-      "purpose": "值得留下的一夜；每封信一个印象句作小标题",
+    "letters": {
+      "label": "信（一封信 = 一个人的聚合信）",
+      "purpose": "一封信 = 一个人写的所有内容的聚合（不管写几次/多少过往/多少记录，都算一封信）；一封信只传达一个印象（titleImpression），背后数据不限量",
       "fields": {
         "items": {
           "type": "array",
           "required": true,
-          "itemType": "unit",
-          "meaning": "信件/一晚列表",
+          "itemType": "letter",
+          "meaning": "信列表",
           "itemFields": {
-            "id":              { "type": "string", "required": true, "meaning": "单元 ID（可引用）" },
-            "titleImpression": { "type": "string", "required": true, "meaning": "印象句小标题（访谈原话，侧写合规）" },
-            "content":         { "type": "string", "required": true, "meaning": "信的内容（侧写后 truth）" },
-            "date":            { "type": "string", "required": true, "meaning": "哪一天" },
+            "id":              { "type": "string", "required": true, "meaning": "信 ID（可引用）" },
             "from":            { "type": "string", "required": true, "meaning": "谁写的" },
             "to":              { "type": "string", "required": true, "meaning": "写给谁" },
-            "state":           { "type": "string", "required": true, "meaning": "状态：awaiting_response / responded ..." }
+            "titleImpression": { "type": "string", "required": true, "meaning": "一个印象（小标题）：出自聊天记录/访谈原话，侧写合规——不是静态堆叠" },
+            "content":         { "type": "array", "required": true, "itemType": "string", "meaning": "聚合内容段落（背后数据不限量，每段可溯源）" },
+            "date":            { "type": "string", "required": true, "meaning": "写信日期" },
+            "state":           { "type": "string", "required": true, "meaning": "状态：awaiting_response / responded / her_remixed ..." }
           }
         }
       }
