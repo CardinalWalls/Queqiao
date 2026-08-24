@@ -8,7 +8,8 @@
     },
     "subtitle": {
       "value": "让时差变成一种呼吸",
-      "source": "feedback#11 方向 + 2026-08-22 负责人选：呼吸意象短句"
+      "source": "feedback#11 方向 + 2026-08-22 负责人选：呼吸意象短句",
+      "note": "2026-08-23 负责人否决：未说清'给谁用+价值'，此值仅作历史保留；候选 A 让异国恋也能好好说晚安 / B 给远方的人一句能说出口的晚安 / C 让说不出口的话变成一封情书（见 idea7-data/cases/book-copy/subtitle-2026-08-23.md），待拍板后替换"
     },
     "situation": {
       "value": "一对异国恋人，隔着时差。连一句晚安，都很难说出口。",
@@ -17,20 +18,24 @@
     "gameplay": {
       "value": [
         {
-          "text": "翻开这本书，你可以读，也可以写。",
-          "source": "proposal（读者通过写一封信进入）"
+          "text": "隔着时差，很多话说不出口，也说不清——那就先写下来。",
+          "source": "PITCH P2 insight3（大部分话不能对对方讲）+ 负责人 2026-08-23 定位校正"
         },
         {
-          "text": "她的那一面，还空着。",
-          "source": "04-book（留给她补上她那一面）"
+          "text": "写下你的状态、你们正在处的事，它会整理成一封信，像情书一样，发给远方的人。",
+          "source": "负责人 2026-08-23 定位校正（解释状态/正在处的事→情书输出）"
         },
         {
-          "text": "写下去，书就不会结束。",
-          "source": "INTERACTION-MODEL（一来一回，书继续长）"
+          "text": "她读到，写下她的回应——她的回应，也进这本书。",
+          "source": "INTERACTION-MODEL（她回应→Remix→回写）+ db/units/entrust-unit.json（响应位）"
+        },
+        {
+          "text": "一来一回，这本书一直在长。",
+          "source": "INTERACTION-MODEL + 负责人 2026-08-23 定位校正（一来一回继续长）"
         }
       ],
-      "source": "proposal（读者通过写一封信进入）等逐项 source，2026-08-23 入口页 v1 补充顶层 source（修 book-preview 违规）",
-      "note": "重写（反馈#16）：不说流程术语，像书对读者说话"
+      "source": "2026-08-23 负责人否决旧玩法三句（不像人话/无因果）后按 book-copy skill 因果链重写，案例 idea7-data/cases/book-copy/gameplay-2026-08-23.md",
+      "note": "因果版：前因（说不出口）→做法（写下来→整理成信）→后果（她回应进书→书一直长）。旧三句见 archive 备份。"
     },
     "positioning": {
       "value": "一个工具：任何人都能用它，跟自己远方的人道晚安。",
@@ -52,8 +57,8 @@
       "source": "we.people[].alias（identity-and-now 确认：化名 夏纳/英扎），2026-08-23 扉页 v2 注册"
     },
     "response": {
-      "value": "她的那一面，还空着。",
-      "source": "cover.gameplay[1]（她的那一面，还空着）+ db/units/entrust-unit.json（响应位 awaiting_response），2026-08-23 扉页 v2 注册"
+      "value": "她的那一页，还等着她来写。",
+      "source": "db/units/entrust-unit.json（响应位 awaiting_response）+ INTERACTION-MODEL（她回应→回写）；2026-08-23 按 book-copy 因果链重写（旧句'她的那一面，还空着'被否决：有状态无因果，见 cases/book-copy/gameplay-2026-08-23.md）"
     },
     "preview": {
       "value": "书里：你们的状态 · 正在处的事 · 一路走来的时间轴 · 正在讨论的话题——一晚一晚长出来。",

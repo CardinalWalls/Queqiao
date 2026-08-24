@@ -1,12 +1,12 @@
-# Page Brief · 扉页（第二页）· v2
+# Page Brief · 扉页（第二页）· v2.1
 
-> 状态：draft（待负责人审核）｜方法：book-writing skill + 2026-08-23 反馈（"关于我们"信息 → 第二页）
+> 状态：draft（待负责人审核）｜方法：book-writing skill + book-copy skill + 2026-08-23 反馈（"关于我们"信息 → 第二页；响应位句按因果链重写）
 > 标准：`book-model-pages.md` §五 Page Brief v1
 
 - **页目标**：翻开后第一眼回答"这本书目前属于谁、还缺什么、里面有什么"
-- **读者意义**：归属页——这本书是我们俩的（byline），她的那一面还空着（响应位），并预告书里有什么
+- **读者意义**：归属页——这本书是我们俩的（byline），她的那一页还等她来写（响应位），并预告书里有什么
 - **页面类型**：收束 + 预告（收束封面，预告全书）
-- **主视觉**：两个化名对置（byline，主体）；其下"她的那一面，还空着"（留白感最强的句子）；再下内容预览一行；页脚时区元信息
+- **主视觉**：两个化名对置（byline，主体）；其下"她的那一页，还等着她来写"（留白感最强的句子）；再下内容预览一行；页脚时区元信息
 - **内容预算**：归属 1 + 状态/响应位 1 + 内容预览 1 + 元信息 1
 - **状态**：draft
 
@@ -15,7 +15,7 @@
 | 层级 | 元素类型 | 文本 | 展示注释（给 Eazo） |
 |---|---|---|---|
 | 1级 | 归属（byline） | 夏纳 ｜ 英扎 | 两个名字对置（居中或分栏），最大字号；这是"这本书目前属于谁"的回答——本页主体 |
-| 2级 | 状态 · 响应位 | 她的那一面，还空着。 | 紧跟归属下，灰/斜体或留白极多；"空着"是这一页的情感落点（show-don't-tell） |
+| 2级 | 状态 · 响应位 | 她的那一页，还等着她来写。 | 紧跟归属下，灰/斜体或留白极多；**因果链：书是我们的，她的那一页为什么空着 → 等她来写**（book-copy Q2/Q3；旧句"她的那一面，还空着"被否决） |
 | 3级 | 内容预览 | 书里：你们的状态 · 正在处的事 · 一路走来的时间轴 · 正在讨论的话题——一晚一晚长出来。 | 正文一行（限宽），顿号节奏；"一晚一晚长出来"收尾 |
 | 4级 | 元信息 | 夏纳 · 上海 / 杭州 · 东八区 ｜ 英扎 · 罗马 · 欧洲中部时区 | 页脚最小最淡；时区只作细节不作主体 |
 
@@ -23,5 +23,5 @@
 
 ## 证据与案例
 
-- 证据：`pages-content.json` we.people（化名/时区）+ cover.gameplay[1]（她的那一面还空着）+ book-model-pages.md（5 页）+ RELATIONSHIP-MODEL.md §1.5（一晚单元）+ db/units/entrust-unit.json（响应位 awaiting_response）
-- 案例：`idea7-data/cases/book-writing/entry-page-v1.md`（S13/S14/S15 移至本页的拒绝记录）
+- 证据：`pages-content.json` flyleaf.byline/response/preview/meta + we.people + db/units/entrust-unit.json（响应位 awaiting_response）+ book-model-pages.md（5 页）+ RELATIONSHIP-MODEL.md §1.5
+- 案例：`idea7-data/cases/book-writing/entry-page-v1.md`（S13/S14/S15 移入本页）；`idea7-data/cases/book-copy/gameplay-2026-08-23.md`（响应位句因果链重写）
