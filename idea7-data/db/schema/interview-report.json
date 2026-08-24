@@ -1,0 +1,146 @@
+{
+  "schema": "interview-report-v1",
+  "at": "2026-08-24",
+  "consistent": false,
+  "runs": [
+    {
+      "id": "core-understanding",
+      "issues": [
+        "status 'confirmed-by-creator' 非合法枚举（I3）",
+        "契约必填字段 seed_perspective 缺失/为空（I2）",
+        "契约必填字段 stimulus 缺失/为空（I2）",
+        "契约必填字段 impression_candidates 缺失/为空（I2）",
+        "契约必填字段 content_material 缺失/为空（I2）",
+        "privacy[0] 非对象（I7）",
+        "privacy[1] 非对象（I7）"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787408204400",
+      "issues": [
+        "status 'candidate-data-only' 非合法枚举（I3）",
+        "契约必填字段 seed_perspective 缺失/为空（I2）",
+        "契约必填字段 stimulus 缺失/为空（I2）",
+        "契约必填字段 impression_candidates 缺失/为空（I2）",
+        "契约必填字段 content_material 缺失/为空（I2）",
+        "契约必填字段 privacy 缺失/为空（I2）",
+        "契约必填字段 privacy 缺失（I2/I7）"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787414131472",
+      "issues": [
+        "空目录（零产物）——I1"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787416067356",
+      "issues": [
+        "有 turn 无 data-case：访谈未闭环（awaiting-user/unresolved，不静默）——I4"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787416659418",
+      "issues": [
+        "有 turn 无 data-case：访谈未闭环（awaiting-user/unresolved，不静默）——I4"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787416988183",
+      "issues": [
+        "有 turn 无 data-case：访谈未闭环（awaiting-user/unresolved，不静默）——I4"
+      ]
+    },
+    {
+      "id": "identity-and-now",
+      "issues": [
+        "status 'confirmed-by-creator' 非合法枚举（I3）",
+        "契约必填字段 seed_perspective 缺失/为空（I2）",
+        "契约必填字段 stimulus 缺失/为空（I2）",
+        "契约必填字段 impression_candidates 缺失/为空（I2）",
+        "契约必填字段 content_material 缺失/为空（I2）",
+        "契约必填字段 privacy 缺失/为空（I2）",
+        "契约必填字段 privacy 缺失（I2/I7）"
+      ]
+    },
+    {
+      "id": "interview-v1",
+      "issues": [
+        "无 data-case 无 turn：非契约产物（I1/I2）"
+      ]
+    },
+    {
+      "id": "letter-1-interview",
+      "issues": []
+    }
+  ],
+  "violations": [
+    {
+      "id": "core-understanding",
+      "issues": [
+        "status 'confirmed-by-creator' 非合法枚举（I3）",
+        "契约必填字段 seed_perspective 缺失/为空（I2）",
+        "契约必填字段 stimulus 缺失/为空（I2）",
+        "契约必填字段 impression_candidates 缺失/为空（I2）",
+        "契约必填字段 content_material 缺失/为空（I2）",
+        "privacy[0] 非对象（I7）",
+        "privacy[1] 非对象（I7）"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787408204400",
+      "issues": [
+        "status 'candidate-data-only' 非合法枚举（I3）",
+        "契约必填字段 seed_perspective 缺失/为空（I2）",
+        "契约必填字段 stimulus 缺失/为空（I2）",
+        "契约必填字段 impression_candidates 缺失/为空（I2）",
+        "契约必填字段 content_material 缺失/为空（I2）",
+        "契约必填字段 privacy 缺失/为空（I2）",
+        "契约必填字段 privacy 缺失（I2/I7）"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787414131472",
+      "issues": [
+        "空目录（零产物）——I1"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787416067356",
+      "issues": [
+        "有 turn 无 data-case：访谈未闭环（awaiting-user/unresolved，不静默）——I4"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787416659418",
+      "issues": [
+        "有 turn 无 data-case：访谈未闭环（awaiting-user/unresolved，不静默）——I4"
+      ]
+    },
+    {
+      "id": "idea7-interview-1787416988183",
+      "issues": [
+        "有 turn 无 data-case：访谈未闭环（awaiting-user/unresolved，不静默）——I4"
+      ]
+    },
+    {
+      "id": "identity-and-now",
+      "issues": [
+        "status 'confirmed-by-creator' 非合法枚举（I3）",
+        "契约必填字段 seed_perspective 缺失/为空（I2）",
+        "契约必填字段 stimulus 缺失/为空（I2）",
+        "契约必填字段 impression_candidates 缺失/为空（I2）",
+        "契约必填字段 content_material 缺失/为空（I2）",
+        "契约必填字段 privacy 缺失/为空（I2）",
+        "契约必填字段 privacy 缺失（I2/I7）"
+      ]
+    },
+    {
+      "id": "interview-v1",
+      "issues": [
+        "无 data-case 无 turn：非契约产物（I1/I2）"
+      ]
+    }
+  ],
+  "note": "由 validate-interview.py 生成：契约（interview-spec.json）↔ 产出（runs/）程序检验——空目录/契约字段/status/闭环/privacy。缺口 = violation，不豁免、不删除。"
+}

@@ -78,10 +78,10 @@
           "date": "2026-08-23",
           "from": "夏纳",
           "to": "英扎",
-          "titleImpression": "我们是不是怪胎，这样也能谈下去",
+          "titleImpression": "这本书，是我的一个努力。",
           "summary": "夏纳写给英扎的一封信——身份与现状、时差与晚安、一路走来、她留给他的一句话、三个计划、今晚在做什么、和我的问题。",
           "waiting": false,
-          "source": "2026-08-24 聚合信机制：一封信=一个人的全部内容聚合；印象候选 A 出自聊天记录印象句"
+          "source": "访谈 core-understanding what_this_book_is（2026-08-22 原话），2026-08-24 印象改访谈来源"
         },
         {
           "round": null,
@@ -330,7 +330,7 @@
           "id": "letter-1",
           "from": "夏纳",
           "to": "英扎",
-          "titleImpression": "我们是不是怪胎，这样也能谈下去",
+          "titleImpression": "这本书，是我的一个努力。",
           "content": [
             "我是夏纳，在上海和杭州之间，做数字游民。她是英扎，在罗马，是留学生。我们隔 6 个小时的时差。",
             "一对异国恋人，隔着时差。连一句晚安，都很难说出口。我入睡时，她的夜晚才开始。",
@@ -343,7 +343,7 @@
           ],
           "date": "2026-08-23",
           "state": "awaiting_response",
-          "source": "聚合信（2026-08-24 预演）：identity-and-now + timeOffset + timeline 7 段 + sidewrite/lijiang-memory + 1787408204400（三个计划校正）+ calendar + interaction + 聊天印象句；印象候选 A 待拍板（候选 B 嘱托句 / C 新提炼）"
+          "source": "聚合信（2026-08-24 预演）：内容各段 source 见段落；印象 = 访谈 core-understanding what_this_book_is（creator 原话 2026-08-22：'这本书是我的一个努力……它本身就值得去投入'）；访谈候选并列：B'为什么痛苦就应该分开呢？'（why_not_separated）C'每天分享自己的生活……互相给予鼓励'（what_flows_daily）——印象必须来自访谈（最大动机），待负责人拍板"
         }
       ],
       "source": "2026-08-24 第 1 封信预演（聚合：一个人写的所有内容算一封信，传达一个印象，背后数据不限量）"

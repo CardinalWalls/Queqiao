@@ -944,3 +944,4 @@ Additional instructions from: idea4 person
 - 2026-08-23T12:25:19.507Z [turn 结束] P1-hook
 - 2026-08-23T12:26:40.848Z [pre-step]
 - 2026-08-23T12:26:40.887Z [消息进入] P1-hook | 不要提到“这本书” 现在是项目的介绍
+- 2026-08-24T14:48:28.275Z [activate] P1-hook

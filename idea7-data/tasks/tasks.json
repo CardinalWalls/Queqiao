@@ -80,22 +80,21 @@
       "title": "为信 1 跑访谈（最大印象 / 互动方式 / 素材）",
       "goal": "按\"访谈→信\"闭环第 1 步（WORKFLOW ①）：interview 问出信 1（夏纳→英扎）的 ① 最大印象（impression，一句原话）② 想怎么让英扎回应（interaction，互动方式/回应位）③ 要写进信的素材（material[]），落盘 runs/<session>/data-case.json；后续建模/侧写/填 book-spec 字段由本工单产物驱动。",
       "sourceCard": "信 1（letters.items[0]）——负责人 2026-08-24：访谈确定最大印象+互动方式；一封信=一个人全部内容聚合",
-      "state": "analyzing",
+      "state": "executing",
       "executor": "main",
       "analysis": {
         "inputs": [
-          "interview-method skill（八原则）",
-          "runs/ 已有素材（identity-and-now / core-understanding / 1787408204400）",
+          "interview-methodology skill（八原则 + 四步法 + Miller 信号字典）",
+          "runs/ 已有素材（identity-and-now / core-understanding / 1787408204400 / interview-v1）",
+          "idea7-data/db/schema/interview-spec.json（访谈产出契约）",
           "BOOK-SPEC §6 访谈→信机制"
         ],
-        "method": "main 对话直接问负责人 3 个问题（最大印象/互动方式/素材）→ 整理落盘 runs/<session>/data-case.json（impression+interaction+material[]+gaps）",
+        "method": "按 interview-spec 契约把 runs/ 已确认访谈素材转换为 runs/letter-1-interview/data-case.json（seed_perspective/stimulus/memory_hooks/impression_candidates/corrections/interaction_skeleton/interaction/content_material/gaps/privacy/sources，每条带 source+state）；跑 validate-interview.py 校验契约；拍板印象 → 接线 pages-content",
         "outputs": [
-          "runs/<session>/data-case.json"
+          "idea7-data/runs/letter-1-interview/data-case.json"
         ],
         "acceptance": [
-          "data-case.json 含 impression（原话）",
-          "含 interaction（互动方式）",
-          "含 material[]（素材，带 source）"
+          "idea7-data/runs/letter-1-interview/data-case.json"
         ]
       },
       "timestamps": {

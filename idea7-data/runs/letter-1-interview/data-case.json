@@ -1,0 +1,133 @@
+{
+  "session": "letter-1-interview",
+  "date": "2026-08-24",
+  "preset": "interview",
+  "status": "confirmed",
+  "method_case": "存量转换：把已有 confirmed 访谈素材按 interview-spec.json 契约整理落盘（2026-08-24）；每条 source 指向原 run 字段，可追溯。非新跑访谈——素材全部来自 2026-08-22/23 已确认访谈。",
+
+  "seed_perspective": "夏纳对这段关系最想表达的东西：这本书是我的一个努力（真实、特别、值得投入的处境）——完整原话见 runs/core-understanding/data-case.json what_this_book_is。",
+  "stimulus": "聊天记录 + 既有访谈记录（core-understanding / identity-and-now / 1787408204400 / interview-v1 丽江嘱托）作为刺激物。",
+  "memory_hooks": [
+    "丽江分别时的嘱托「不要输给自己」（interview-v1 §97-98）",
+    "三个计划（告别记忆 + 对这段关系的一种解释）",
+    "「我们是不是怪胎，这样也能谈下去」（聊天印象句，需访谈确认）"
+  ],
+
+  "impression_candidates": [
+    {
+      "value": "为什么痛苦就应该分开呢？",
+      "source": "runs/core-understanding/data-case.json → why_not_separated（2026-08-22 负责人原话：'因为没必要分开，就已经在一起了。为什么痛苦就应该分开呢？'）",
+      "state": "candidate"
+    },
+    {
+      "value": "我们连晚安都不说",
+      "source": "runs/core-understanding/data-case.json → context_facts_this_turn[0]（2026-08-22）",
+      "state": "candidate"
+    },
+    {
+      "value": "每天分享自己的生活，分享欲，讨论我们各自的人生话题，互相给予鼓励，还有分享我们的信仰。",
+      "source": "runs/core-understanding/data-case.json → what_flows_daily（2026-08-22 负责人原话）",
+      "state": "candidate"
+    }
+  ],
+
+  "corrections": [
+    {
+      "item": "三个计划的表示",
+      "old": "三个计划作为待枚举的事实清单（interview-v1/data.json details_present: false）",
+      "new": "三个计划 = ① 丽江分别时刻记忆的一部分 ② 对这段关系的一种理解/解释（互相的嘱托与对未来的期待）；今晚做的事 = 对那三个计划的回应",
+      "source": "runs/idea7-interview-1787408204400/data-case.json corrections[0]（负责人 2026-08-22 校正）",
+      "state": "corrected_by_creator"
+    }
+  ],
+
+  "interaction_skeleton": {
+    "key_moments": [
+      "重庆相遇",
+      "一起准备她的留学申请",
+      "差点分开的那个冬天",
+      "她出发",
+      "异地第一年",
+      "丽江，一个月",
+      "异地第二年，现在"
+    ],
+    "ambiguity": [
+      "三个计划的具体内容（不要求补成事实清单）",
+      "每个今晚行动分别回应哪个计划（未指明，留给她的问题空间）"
+    ],
+    "emotional_peaks": [
+      "丽江分别时的嘱托（感动的来源 = 互相嘱托、对未来的期待、关系仍然良好的证据）"
+    ],
+    "wants_others_input": [
+      "她看到我的现状后判断：'这是不是对那三个计划的回应？'（她的回应作为活的延续）"
+    ]
+  },
+
+  "interaction": "你觉得，这是不是对那三个计划的回应？——夏纳邀请英扎判断/回应（1787408204400 confirmed，PITCH P3 + INTERACTION-MODEL §5.3）",
+
+  "content_material": [
+    {
+      "value": "我是夏纳，在上海和杭州之间，做数字游民。她是英扎，在罗马，是留学生。我们隔 6 个小时的时差。",
+      "source": "runs/identity-and-now/data-case.json confirmed_identity + confirmed_situation（化名/城市/时区/身份）",
+      "state": "confirmed"
+    },
+    {
+      "value": "一对异国恋人，隔着时差。连一句晚安，都很难说出口。我入睡时，她的夜晚才开始。",
+      "source": "runs/core-understanding/data-case.json context_facts_this_turn[0]「我们连晚安都不说」+ timeOffset（重叠 14:00-24:00）",
+      "state": "confirmed"
+    },
+    {
+      "value": "我们从重庆相遇，一起准备她的留学申请，熬过差点分开的那个冬天，她出发，异地第一年，在丽江一起住了一个月，现在是异地第二年。",
+      "source": "timeline.periods 7 时期（eazo-archived，时期骨架已确认 2026-08-22）",
+      "state": "confirmed"
+    },
+    {
+      "value": "分别的时候，她把一句话留给我：可以输给命运、输给任务，但不要输给自己。",
+      "source": "runs/interview-v1/data.json material.direct_quote（丽江分别嘱托，§97-98）",
+      "state": "confirmed"
+    },
+    {
+      "value": "三个计划，是告别时留下的记忆，也是对这段关系的一种解释——互相的嘱托，和对未来的期待。",
+      "source": "runs/idea7-interview-1787408204400/data-case.json corrections[0] + confirmed[1]（负责人 2026-08-22）",
+      "state": "confirmed"
+    },
+    {
+      "value": "今晚我在做：鹊桥、一千零一个晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站、三个月存三千元，给她买礼物。",
+      "source": "runs/identity-and-now/data-case.json confirmed_situation current-actions（2026-08-22 原述）",
+      "state": "confirmed"
+    },
+    {
+      "value": "我觉得，这是不是对那三个计划的回应？",
+      "source": "runs/idea7-interview-1787408204400/data-case.json downstream_mapping[0]（负责人 2026-08-22 交互指令）",
+      "state": "confirmed"
+    },
+    {
+      "value": "我们是不是怪胎，这样也能谈下去。",
+      "source": "聊天印象句（侧写 v3，blob interview-v1 §58）——**非访谈来源，需访谈确认后才能进信**",
+      "state": "candidate"
+    }
+  ],
+
+  "gaps": [
+    "话题页 topics 整页待采集（正在讨论的、可分享的话题）",
+    "今晚页 stateAlign/words（此刻状态/想对 TA 说的话）",
+    "扉页人物面板个性/爱好待输入",
+    "content_material[7]「我们是不是怪胎」为聊天素材，需访谈确认（禁未确认进信）"
+  ],
+
+  "privacy": [
+    { "item": "化名/城市/时区（夏纳·上海/杭州·东八区 ｜ 英扎·罗马·欧洲中部）", "tier": "alias", "note": "identity-and-now confirmed" },
+    { "item": "今晚行动清单（求职/储蓄/礼物）", "tier": "alias", "note": "creator_owned；礼物项可见性/时机 creator 决定" },
+    { "item": "三个计划具体内容", "tier": "undecided", "note": "不公开；作为记忆/解释节点，不待填事实清单" },
+    { "item": "「我们是不是怪胎，这样也能谈下去」", "tier": "alias", "note": "聊天印象句，需访谈确认" },
+    { "item": "她的回应内容", "tier": "redact", "note": "属于她，未发生、未授权" }
+  ],
+
+  "sources": [
+    "runs/core-understanding/data-case.json（2026-08-22，confirmed-by-creator）",
+    "runs/identity-and-now/data-case.json（2026-08-22，confirmed-by-creator）",
+    "runs/idea7-interview-1787408204400/data-case.json（2026-08-22，负责人校正）",
+    "runs/interview-v1/data.json（丽江嘱托 §97-98，candidate-data-only）",
+    "idea7-data/pages-content.json timeline.periods / tonight.interaction（时期骨架已确认）"
+  ]
+}

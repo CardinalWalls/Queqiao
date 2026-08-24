@@ -1,0 +1,92 @@
+{
+  "schema": "interview-spec-v1",
+  "note": "访谈产出契约（2026-08-24）：字段从访谈方法论推导（四步法 + 八原则 + Miller 信号字典），不是拍脑袋。访谈 Agent 按此落盘 runs/<session>/data-case.json；validate-interview.py 做程序检验。BOOK-SPEC §6 字段以本文件为权威。",
+  "run": {
+    "session":    { "type": "string", "required": true, "meaning": "访谈 run 标识（runs/ 目录名）" },
+    "date":       { "type": "string", "required": true, "meaning": "访谈日期" },
+    "preset":     { "type": "string", "required": true, "meaning": "interview" },
+    "status":     { "type": "enum", "required": true, "values": ["submitted", "questioning", "answered", "confirming", "confirmed", "failed", "unresolved"], "meaning": "访谈 run 状态机" },
+    "method_case": { "type": "string", "required": false, "meaning": "方法记录（method-case，可指向单独文件）" }
+  },
+  "dataCase": {
+    "note": "data-case.json 的契约字段；每条带 source（可追溯）与 state（状态）",
+    "seed_perspective": {
+      "type": "string", "required": true,
+      "meaning": "种子视角：他最想表达的东西（四步法①：最关心的点/最想讨论的点/最模糊的地方）"
+    },
+    "stimulus": {
+      "type": "string", "required": true,
+      "meaning": "刺激物：用哪段日记/聊天记录开场（四步法①）"
+    },
+    "memory_hooks": {
+      "type": "array", "required": false, "itemType": "string",
+      "meaning": "记忆切口（八原则③）：深刻、不设防的共同记忆（食物/气味/时刻/一句话）"
+    },
+    "impression_candidates": {
+      "type": "array", "required": true, "itemType": "object",
+      "itemFields": {
+        "value":  { "type": "string", "required": true, "meaning": "印象候选 = 访谈原话（不是 agent 造的）" },
+        "source": { "type": "string", "required": true, "meaning": "来源（runs/ 引用或访谈原话标注）" },
+        "state":  { "type": "string", "required": true, "meaning": "candidate / confirmed / rejected" }
+      },
+      "meaning": "印象候选（BOOK-SPEC §6）：titleImpression 只能从这里拍板"
+    },
+    "corrections": {
+      "type": "array", "required": false, "itemType": "object",
+      "itemFields": {
+        "item":   { "type": "string", "required": true, "meaning": "被校正的内容" },
+        "old":    { "type": "string", "required": false, "meaning": "旧表示（保留对照）" },
+        "new":    { "type": "string", "required": true, "meaning": "校正后的表示" },
+        "source": { "type": "string", "required": true, "meaning": "谁校正的（负责人原话）" },
+        "state":  { "type": "string", "required": true, "meaning": "corrected_by_creator 等" }
+      },
+      "meaning": "校正记录（P5 循环：问→答→校正→落盘）"
+    },
+    "interaction_skeleton": {
+      "type": "object", "required": false,
+      "fields": {
+        "key_moments": { "type": "array", "itemType": "string", "meaning": "时间线节点（关键时刻）" },
+        "ambiguity":   { "type": "array", "itemType": "string", "meaning": "争议/模糊点（最适合别人补充）" },
+        "emotional_peaks": { "type": "array", "itemType": "string", "meaning": "情绪高点与转折" },
+        "wants_others_input": { "type": "array", "itemType": "string", "meaning": "他主动想听别人说什么" }
+      },
+      "meaning": "交互骨架（四步法②）：变成书里的交互触发点"
+    },
+    "interaction": {
+      "type": "string", "required": false,
+      "meaning": "互动方式/回应位（他主动想听别人说的内容 → 书的交互入口）"
+    },
+    "content_material": {
+      "type": "array", "required": true, "itemType": "object",
+      "itemFields": {
+        "value":  { "type": "string", "required": true, "meaning": "素材（原话/校正）" },
+        "source": { "type": "string", "required": true, "meaning": "来源（可追溯）" },
+        "state":  { "type": "string", "required": true, "meaning": "source_material / confirmed / candidate" }
+      },
+      "meaning": "内容素材（BOOK-SPEC §6）：信的内容从这里构建"
+    },
+    "gaps": {
+      "type": "array", "required": false, "itemType": "string",
+      "meaning": "没问到的（不编，如实记录）"
+    },
+    "privacy": {
+      "type": "array", "required": true, "itemType": "object",
+      "itemFields": {
+        "item": { "type": "string", "required": true, "meaning": "素材项" },
+        "tier": { "type": "enum", "required": true, "values": ["open", "alias", "mask", "redact", "undecided"], "meaning": "隐私四档 + 未定" },
+        "note": { "type": "string", "required": false, "meaning": "说明" }
+      },
+      "meaning": "逐项隐私状态（interview-v1 方法教训：隐私不是文风，是每条的授权状态）"
+    },
+    "sources": {
+      "type": "array", "required": true, "itemType": "string",
+      "meaning": "本次访谈引用的素材来源清单"
+    }
+  },
+  "letter": {
+    "note": "访谈 → 信 绑定（BOOK-SPEC §6）：interviewRef 指向 runs/<session>；titleImpression 从 impression_candidates 拍板",
+    "interviewRef":    { "type": "string", "required": true, "meaning": "绑定的 runs/ session（访谈是信的唯一输入入口）" },
+    "titleImpression": { "type": "string", "required": true, "meaning": "从 impression_candidates 拍板（禁 agent 瞎选）" },
+    "interaction":     { "type": "string", "required": true, "meaning": "互动方式（来自访谈 interaction/interaction_skeleton）" }
+  }
+}

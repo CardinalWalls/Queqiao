@@ -8,6 +8,8 @@
   L3 每个有值字段带 source（可追溯，P1）
   L4 类型匹配（string / array / object 浅检）
   L5 往来目录机制：flyleaf.toc 非等待条目必须能在 letters.items 找到对应信（按 titleImpression 匹配）；flyleaf.state.round 必须等于非等待条目数
+  L7 印象来源：letters.items 每条 titleImpression 必须出自其绑定访谈（见 L8）
+  L8 访谈绑定：letters.items 每条必须 interviewRef 指向存在的 runs/ session（访谈是信的唯一输入入口）；titleImpression 必须能回溯到该访谈（source 含 interviewRef 或 '访谈'）
 输出 idea7-data/db/schema/book-spec-report.json（consistent + violations + per-page）
 用法：python3 validate-book-spec.py [workspace根]
 """

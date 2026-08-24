@@ -76,10 +76,11 @@
           "meaning": "信列表",
           "itemFields": {
             "id":              { "type": "string", "required": true, "meaning": "信 ID（可引用）" },
+            "interviewRef":    { "type": "string", "required": true, "meaning": "绑定的访谈 session（runs/）——信的内容/印象唯一来源；访谈不在闭环则无信（L8）" },
             "from":            { "type": "string", "required": true, "meaning": "谁写的" },
             "to":              { "type": "string", "required": true, "meaning": "写给谁" },
-            "titleImpression": { "type": "string", "required": true, "meaning": "一个印象（小标题）：出自聊天记录/访谈原话，侧写合规——不是静态堆叠" },
-            "content":         { "type": "array", "required": true, "itemType": "string", "meaning": "聚合内容段落（背后数据不限量，每段可溯源）" },
+            "titleImpression": { "type": "string", "required": true, "meaning": "一个印象（小标题）：**从访谈 impression_candidates（原话）拍板**，必须出自绑定访谈——禁 agent 瞎选/瞎造" },
+            "content":         { "type": "array", "required": true, "itemType": "string", "meaning": "聚合内容段落（背后数据不限量，每段经访谈确认 + 侧写）" },
             "date":            { "type": "string", "required": true, "meaning": "写信日期" },
             "state":           { "type": "string", "required": true, "meaning": "状态：awaiting_response / responded / her_remixed ..." }
           }
