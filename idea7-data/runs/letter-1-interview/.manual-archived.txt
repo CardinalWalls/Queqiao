@@ -1,0 +1,2 @@
+手动转换版 data-case.json 已于 2026-08-24 归档到 idea7-data/archive/manual-letter1-datacase-2026-08-24/data-case.json
+——ivq 机制将让 interview child 基于已有素材真正跑访谈，产出契约版 data-case.json（本目录内容由 child 写入）。

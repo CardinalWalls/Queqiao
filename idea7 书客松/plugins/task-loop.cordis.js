@@ -71,7 +71,7 @@ return {
       catch (e) { console.error('[task-loop] 写失败:', rel, e && e.message); return false }
     }
     async function fileExists(rel) {
-      try { await fs.resolve(rel); return true } catch (e) { return false }
+      try { const t = await fs.resolve(rel); const info = await fs.stat(t); return !!info } catch (e) { return false }
     }
 
     // ---------- 播种：空账本 ----------

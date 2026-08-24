@@ -1,6 +1,6 @@
 {
   "schema": "task-loop-v1",
-  "updatedAt": "2026-08-24T08:00:00.000Z",
+  "updatedAt": "2026-08-24T16:09:31.313Z",
   "tasks": [
     {
       "id": "T-20260823-001",
@@ -80,7 +80,7 @@
       "title": "为信 1 跑访谈（最大印象 / 互动方式 / 素材）",
       "goal": "按\"访谈→信\"闭环第 1 步（WORKFLOW ①）：interview 问出信 1（夏纳→英扎）的 ① 最大印象（impression，一句原话）② 想怎么让英扎回应（interaction，互动方式/回应位）③ 要写进信的素材（material[]），落盘 runs/<session>/data-case.json；后续建模/侧写/填 book-spec 字段由本工单产物驱动。",
       "sourceCard": "信 1（letters.items[0]）——负责人 2026-08-24：访谈确定最大印象+互动方式；一封信=一个人全部内容聚合",
-      "state": "executing",
+      "state": "done",
       "executor": "main",
       "analysis": {
         "inputs": [
@@ -98,7 +98,16 @@
         ]
       },
       "timestamps": {
-        "submittedAt": "2026-08-24T08:00:00.000Z"
+        "submittedAt": "2026-08-24T08:00:00.000Z",
+        "doneAt": "2026-08-24T16:09:31.289Z"
+      },
+      "failure": null,
+      "report": {
+        "summary": "执行完成（未写 report.md，按 acceptance 通过回收）",
+        "outputs": [
+          "idea7-data/runs/letter-1-interview/data-case.json"
+        ],
+        "collectedAt": "2026-08-24T16:09:31.289Z"
       }
     }
   ]

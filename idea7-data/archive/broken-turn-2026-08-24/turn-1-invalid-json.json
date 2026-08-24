@@ -1,0 +1,40 @@
+{
+  "session": "letter-1-interview",
+  "turn": 1,
+  "preset": "interview",
+  "date": "2026-08-24",
+  "stimulus": "pages-content.json letters.items[0]（聚合信预演） + core-understanding what_this_book_is/why_not_separated/what_flows_daily + pages-content we.impressions（怪胎句 + 嘱托句）+ evidence/chat-classify.md 高质量金句「想象唯一的未来」",
+  "question": "夏纳，第 1 封信的预演里有一段是「这本书，是我的一个努力。」——我想先从这句话出发问：你写这句话时，心里具体指的是什么「努力」？换个说法——你做这本书（写这封信）这件事本身，你最想让英扎看到、读懂、或者记住的，是什么？请用你自己的话说，越具体越好。可以从一个具体场景开始讲，比如那时候你正在做什么。",
+  "method_case": {
+    "what_happened": "第 1 问。刺激物 = pages-content.json letters.items[0] 的 titleImpression 候选「这本书是我的一个努力」（来源：core-understanding what_this_book_is，creator 2026-08-22 原话）。目的：拍 letter-1 的 titleImpression（封面/小标题动机句），同时采集种子视角。",
+    "classification": {
+      "primary": "interview_method",
+      "secondary": "seed_perspective",
+      "not": ["data_representation", "privacy_authorization", "downstream_mapping"]
+    },
+    "why": "pages-content.json letters.items[0].source 已挂三个候选印象并列（A what_this_book_is / B why_not_separated / C what_flows_daily），需访谈确认/替换/否决其一作为 letter-1.titleImpression。用具体场景请求（八原则 3 记忆切口 + Miller Ch5 responsive listening）让对方从抽象回到 episodic memory，避免背诵答。",
+    "principles_applied": [
+      "原则 1 一次一问：只问「最大动机 / 最想让她懂的事」，不分裂子问题",
+      "原则 2 顺着推进：从预演标题字面切入，不另开话题",
+      "原则 3 记忆切口：请对方从一个具体场景讲",
+      "原则 5 客观倾听：不引导不预设不替对方总结",
+      "原则 7 核实留原话：本 turn 不做 paraphrase；答案原话待对方回应"
+    ],
+    "boundaries_respected": [
+      "未触碰信仰分享（core-understanding 已标注 undecided）",
+      "未触碰嘱托鼓励的事（负责人已说不想说）",
+      "未触碰家庭压力（属于英扎的隐私）",
+      "未把三个计划当事实清单（idea7-interview-1787408204400 turn-1 已校正）",
+      "未替对方拍板印象——只采集原话候选"
+    ],
+    "next_time": [
+      "对方回答后：保留原话 → 写入 impression_candidates（state=candidate）→ 不替对方选 A/B/C",
+      "若对方说"其实就是 A"或"不是 A 是 B"：进入 corrections 路径（layer=downstream_mapping 或 impression_choice）",
+      "下一问顺回答走向：若对方继续讲"为什么这么想"→ 顺着深化；若对方主动提到英扎/罗马/时差/晚安/三个计划 → 顺着跟进"
+    ]
+  },
+  "data_case": {
+    "note": "本 turn 数据状态：asked（已发出问题，等待用户回答）。落 data-case.json 时合并所有 turn 的 data_case。"
+  },
+  "status": "awaiting-user"
+}

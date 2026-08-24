@@ -1,0 +1,22 @@
+{
+  "session": "letter-1-interview",
+  "turn": 1,
+  "preset": "interview",
+  "question": "信 1 是夏纳写给英扎的第一封信——扉页往来目录里第一轮就它。扉页目前占着三个印象候选：A「这本书，是我的一个努力。」(来自 core-understanding what_this_book_is，你 2026-08-22 原话)；B「为什么痛苦就应该分开呢？」(来自 why_not_separated，同次原话)；C「我们是不是怪胎，这样也能谈下去」(聊天印象句，今天侧写 v3 已采纳进 we.impressions)。信 1 的 titleImpression 必须从这三个里拍一个——也可以另外说一句更准的。我想先问：这三个里，哪一句最接近你现在想对英扎说的、对这段关系的、最积极的那个解释？",
+  "data_case": {
+    "stimulus": "现有三个印象候选（扉页 toc 占位）+ 既有访谈素材 core-understanding what_this_book_is / why_not_separated / we.impressions（侧写 v3）。",
+    "method_principle_observed": [
+      "原则 1（一次一问）：这一轮只问最大印象这一件事——它直接决定 titleImpression，是 letter-1 的最高层级字段。",
+      "原则 2（顺着对话）：下一问必须从这一问的答案延伸，不预设清单。",
+      "原则 3（记忆切口）：用 creator 自己说过的原话作刺激物（不造新表达）。",
+      "原则 7（核实留原貌）：creator 原话直引，never paraphrase。"
+    ],
+    "method_notes": [
+      "信 1 的 titleImpression 必填字段（pages-content.json letters.items[0].titleImpression 当前 note 写「待负责人拍板」）；本 turn 是它的拍板入口。",
+      "三个候选来自不同方法层：A = creator 对书本身的定性（解释层）；B = creator 对痛苦/分离关系的校正（核心处态度）；C = 聊天印象句（共享记忆）。信 1 应承担的关系解释需要 creator 自己判断。",
+      "creator 已在 AGENTS.md v3 明确：'impression 必须是访谈问出来的原话，agent 不替拍板'。",
+      "若 creator 提出新印象（不在这三个里），按 interview-spec 字段要求 source/state 必填；优先 candidate state，待后续 confirmed。"
+    ]
+  },
+  "status": "awaiting-user"
+}

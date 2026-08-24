@@ -1320,6 +1320,96 @@ These instructions apply to work under `idea4 personal agent/复赛版本 1（�
 - [correction] 2026-08-23T12:24:21.964Z：什么都不要同步。就给我一个统一两个项目的新项目介绍
 - [correction] 2026-08-23T12:24:58.696Z：综合一起，不要分开。
 - [correction] 2026-08-23T12:26:40.859Z：不要提到“这本书” 现在是项目的介绍
+- [correction] 2026-08-24T14:51:32.839Z：我说的是，你应该按照机制来做，然后要基于我们已经有的这个资料，然后把这个机制现在运转起来，然后访谈可以开始了，不是让你去再按照我的话去扭曲我们机制。
+- [confirmation] 2026-08-24T14:54:28.291Z：你是 Idea 7 的 interview Agent。执行访谈请求：letter-1
+工作区根：/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent
+目标：为信 1（夏纳→英扎）跑一次真实访谈：基于已有素材，问出并确认 ① 最大印象（impression，必须是积极的对这段关系的解释，负责人原话）② 想怎么让英扎回应（interaction）③ 要写进信的素材（content_material）④ 对已有素材的评估（seed_perspective/stimulus/gaps），落盘 runs/letter-1-interview/data-case.json（interview-spec 契约）。
+方法：加载 interview-method skill（八原则 + 四步法 + Miller 信号字典）。一次只问一个具体问题，顺着对话推进，尊重边界，保留原话（never paraphrase）。
+输入（先读，作为刺激物与上下文）：- idea7-data/runs/core-understanding/data-case.json
+- idea7-data/runs/identity-and-now/data-case.json
+- idea7-data/runs/idea7-interview-1787408204400/data-case.json
+- idea7-data/runs/idea7-interview-1787408204400/turn-1.json
+- idea7-data/runs/interview-v1/data.json
+- idea7-data/db/blob/interview-v1.original.md
+- idea7-data/db/blob/core-unde…（截断）
+- [confirmation] 2026-08-24T14:56:08.651Z：你是 Idea 7 的 interview Agent。执行访谈请求：letter-1
+工作区根：/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent
+目标：为信 1（夏纳→英扎）跑一次真实访谈：基于已有素材，问出并确认 ① 最大印象（impression，必须是积极的对这段关系的解释，负责人原话）② 想怎么让英扎回应（interaction）③ 要写进信的素材（content_material）④ 对已有素材的评估（seed_perspective/stimulus/gaps），落盘 runs/letter-1-interview/data-case.json（interview-spec 契约）。
+方法：加载 interview-method skill（八原则 + 四步法 + Miller 信号字典）。一次只问一个具体问题，顺着对话推进，尊重边界，保留原话（never paraphrase）。
+输入（先读，作为刺激物与上下文）：- idea7-data/runs/core-understanding/data-case.json
+- idea7-data/runs/identity-and-now/data-case.json
+- idea7-data/runs/idea7-interview-1787408204400/data-case.json
+- idea7-data/runs/idea7-interview-1787408204400/turn-1.json
+- idea7-data/runs/interview-v1/data.json
+- idea7-data/db/blob/interview-v1.original.md
+- idea7-data/db/blob/core-unde…（截断）
+- [confirmation] 2026-08-24T14:58:50.171Z：你是 Idea 7 的 interview Agent。执行访谈请求：letter-1
+工作区根：/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent
+目标：为信 1（夏纳→英扎）跑一次真实访谈：基于已有素材，问出并确认 ① 最大印象（impression，必须是积极的对这段关系的解释，负责人原话）② 想怎么让英扎回应（interaction）③ 要写进信的素材（content_material）④ 对已有素材的评估（seed_perspective/stimulus/gaps），落盘 runs/letter-1-interview/data-case.json（interview-spec 契约）。
+方法：加载 interview-method skill（八原则 + 四步法 + Miller 信号字典）。一次只问一个具体问题，顺着对话推进，尊重边界，保留原话（never paraphrase）。
+输入（先读，作为刺激物与上下文）：- idea7-data/runs/core-understanding/data-case.json
+- idea7-data/runs/identity-and-now/data-case.json
+- idea7-data/runs/idea7-interview-1787408204400/data-case.json
+- idea7-data/runs/idea7-interview-1787408204400/turn-1.json
+- idea7-data/runs/interview-v1/data.json
+- idea7-data/db/blob/interview-v1.original.md
+- idea7-data/db/blob/core-unde…（截断）
+- [correction] 2026-08-24T14:59:08.083Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [confirmation] 2026-08-24T15:51:53.474Z：你是 Idea 7 的 interview Agent。执行访谈请求：letter-1
+工作区根：/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent
+目标：为信 1（夏纳→英扎）跑一次真实访谈：基于已有素材，问出并确认 ① 最大印象（impression，必须是积极的对这段关系的解释，负责人原话）② 想怎么让英扎回应（interaction）③ 要写进信的素材（content_material）④ 对已有素材的评估（seed_perspective/stimulus/gaps），落盘 runs/letter-1-interview/data-case.json（interview-spec 契约）。
+方法：加载 interview-method skill（八原则 + 四步法 + Miller 信号字典）。一次只问一个具体问题，顺着对话推进，尊重边界，保留原话（never paraphrase）。
+输入（先读，作为刺激物与上下文）：- idea7-data/runs/core-understanding/data-case.json
+- idea7-data/runs/identity-and-now/data-case.json
+- idea7-data/runs/idea7-interview-1787408204400/data-case.json
+- idea7-data/runs/idea7-interview-1787408204400/turn-1.json
+- idea7-data/runs/interview-v1/data.json
+- idea7-data/db/blob/interview-v1.original.md
+- idea7-data/db/blob/core-unde…（截断）
+- [correction] 2026-08-24T15:52:05.943Z：<system-reminder>
+Additional instructions from: idea7 书客松/AGENTS.md
+
+These instructions apply to work under `idea7 书客松`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# Idea 7 — 书客松准备
+
+当前活动线。**终交付**：在书客松（舒克松）提交一份「让人们能够在变化的条件下相爱」的可读形态作品——**由 Eazo 落地实现**。
+
+# 本地工作空间的角色
+
+本地（这个工作空间）的角色是**与 Eazo 合作时维护一份自己的、最新的理解文档**。
+
+- **不**替 Eazo 维护它的产品/架构/工单文档（00/01/04/05 等）。Eazo 漂移、复杂度失控是 Eazo 的事，不是本地的修复对象。
+- **不**把 Eazo 文档当作 contract 来修订或整合。本地不在 Eazo 的文档链里扮演编辑/校对角色。
+- **维护自己的理解文档**（`NOTES.md`）——记的是"我当前对项目怎么理解"，与 Eazo 文档脱钩。每次会话更新我对产品/架构/漂移/待决项的理解时，改这份文档。
+
+**为什么这样**：Eazo 在 chat 里讨论这类产品话题已经变得非常困难（噪音 / 上下文消耗 / 反复讨论成本高、文档漂移、复杂度失控）。把"我当前怎么理解这件事"留在本地一个稳定的文件里——不依赖 Eazo 的会话历史、不混在 Eazo 的文档里——是更可控的合作方式。
+
+# 文件结构
+
+- `…（截断）
+- [note] 2026-08-24T16:10:23.754Z：一个小时了，报告
 
 ### 设计内容（design）
 - 内容：【P1 封面 · 任务注册（负责人 2026-08-23 指令）】

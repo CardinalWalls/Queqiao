@@ -1,0 +1,28 @@
+{
+  "id": "letter-1",
+  "goal": "为信 1（夏纳→英扎）跑一次真实访谈：基于已有素材，问出并确认 ① 最大印象（impression，必须是积极的对这段关系的解释，负责人原话）② 想怎么让英扎回应（interaction）③ 要写进信的素材（content_material）④ 对已有素材的评估（seed_perspective/stimulus/gaps），落盘 runs/letter-1-interview/data-case.json（interview-spec 契约）。",
+  "inputs": [
+    "idea7-data/runs/core-understanding/data-case.json",
+    "idea7-data/runs/identity-and-now/data-case.json",
+    "idea7-data/runs/idea7-interview-1787408204400/data-case.json",
+    "idea7-data/runs/idea7-interview-1787408204400/turn-1.json",
+    "idea7-data/runs/interview-v1/data.json",
+    "idea7-data/db/blob/interview-v1.original.md",
+    "idea7-data/db/blob/core-understanding.json",
+    "idea7-data/db/blob/identity-and-now.json",
+    "idea7 书客松/_eazo-pastes/interview-v1.md",
+    "idea7 书客松/PITCH.md",
+    "idea7-data/sidewrite/p2-impressions-v1.md",
+    "idea7 书客松/evidence/chat-classify.md",
+    "idea7-data/pages-content.json"
+  ],
+  "outputDir": "idea7-data/runs/letter-1-interview",
+  "agentOptions": {
+    "provider": "minimax-cn",
+    "model": "MiniMax-M3"
+  },
+  "state": "questioning",
+  "sessionId": "ivq-letter-1-1787586713446",
+  "startedAt": "2026-08-24T15:51:53.446Z",
+  "lastQuestion": "信 1 是夏纳写给英扎的第一封信——扉页往来目录里第一轮就它。扉页目前占着三个印象候选：A「这本书，是我的一个努力。」(来自 core-understanding what_this_book_is，你 2026-08-22 原话)；B「为什么痛苦就应该分开呢？」(来自 why_not_separated，同次原话)；C「我们是不是怪胎，这样也能谈下去」(聊天印象句，今天侧写 v3 已采纳进 we.impressions)。信 1 的 titleImpression 必须从这三个里拍一个——也可以另外说一句更准的。我想先问：这三个里，哪一句最接近你现在想对英扎说的、对这段关系的、最积极的那个解释？"
+}
