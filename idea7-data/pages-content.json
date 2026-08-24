@@ -73,6 +73,15 @@
       "value": "第 1 封 · 还在长",
       "source": "INTERACTION-MODEL（书继续长）+ 定位校正（一来一回继续长）；2026-08-23 负责人定：进度感放扉页（从封面移入），见 cases/book-copy/cover-composition-2026-08-23.md",
       "note": "动态字段：第 N 封随书增长，Eazo 渲染时用真实计数"
+    },
+    "identity": {
+      "value": "夏纳 · 上海/杭州 · 数字游民 ｜ 英扎 · 罗马 · 留学生",
+      "source": "we.people（identity-and-now 确认：化名/城市/时区/身份）；2026-08-24 负责人定：人物面板在扉页（我们页=扉页），个性/爱好待输入",
+      "note": "个性/爱好 待负责人输入（灰注缺口）"
+    },
+    "relation": {
+      "value": "异地第二年",
+      "source": "we.period（blob identity-and-now / timeline 时期骨架已确认）；2026-08-24 负责人定：关系描述状态在扉页"
     }
   },
   "we": {
@@ -176,7 +185,8 @@
     "period": {
       "value": "异地第二年",
       "source": "blob:identity-and-now / timeline（时期骨架已确认 2026-08-22）"
-    }
+    },
+    "note": "2026-08-24 负责人裁定：我们页=扉页——本块数据并入 flyleaf（identity/relation），保留作素材源；impressions 改为信件/单元小标题素材（每封信一个印象句标题），不再静态堆叠"
   },
   "tonight": {
     "goal": {
@@ -205,7 +215,8 @@
       "value": "你觉得，这是不是对那三个计划的回应？",
       "source": "PITCH P3 Solution + INTERACTION-MODEL §5.3（2026-08-22 落实）",
       "note": "交互入口：她打开看到现状后，从这个问题进入 Remix；回答 → 状态 her_remixed → 回写模型（PITCH P3 已确认）"
-    }
+    },
+    "note": "2026-08-24 负责人定：本页=状态对齐（作息/今天状态/想说的话）+ 交互入口；作息时间轴 M1-M3 待注册"
   },
   "timeline": {
     "periods": {
