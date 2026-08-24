@@ -1,0 +1,111 @@
+{
+  "schema": "book-spec-v1",
+  "note": "书规格层（BOOK-SPEC）的机器可读形态：每页 = 字段定义（类型/必填/含义）。内容在 pages-content.json 按此 Schema 填充；validate-book-spec.py 用此 Schema 做程序检验。md 版（BOOK-SPEC.md）是人读镜像。",
+  "book": {
+    "name": "《一千零一个晚安》",
+    "sequence": ["cover", "flyleaf", "tonight", "timeline", "topics", "units", "help"],
+    "principles": [
+      "一页一主体，字号四级，留白呼吸",
+      "情感由呈现承担，不写结论句",
+      "书页只用 truth（侧写后数据），raw 不进书",
+      "指代统一：远方的TA/英扎",
+      "Remix 是 EAZO 平台功能，不混进书 APP 内交互"
+    ]
+  },
+  "pages": {
+    "cover": {
+      "label": "封面",
+      "purpose": "立住书：这是什么/给谁用/什么价值/会长成什么样",
+      "fields": {
+        "title":        { "type": "string", "required": true, "meaning": "书名——一页唯一主体" },
+        "subtitle":     { "type": "string", "required": true, "meaning": "副标题 = 给谁 + 价值（book-copy Q1）；定案 C" },
+        "situation":    { "type": "string", "required": true, "meaning": "处境 hook 句（第一句让读者停下来的话）" },
+        "positioning":  { "type": "string", "required": true, "meaning": "定位句：工具，人人可用，跟远方的TA道晚安" },
+        "steps":        { "type": "array",  "required": true, "itemType": "step", "meaning": "三个过程步骤：写下来/变成一封情书/TA回应+循环；每步机制化（按钮/Help/图标）" },
+        "footer":       { "type": "string", "required": true, "meaning": "翻页提示（引向扉页）" }
+      }
+    },
+    "flyleaf": {
+      "label": "扉页（=我们 · 产品仪表盘）",
+      "purpose": "产品状态页：人物面板/关系状态/产品状态（谁写的·第几轮·等谁·哪天）/往来目录/进度+时区",
+      "fields": {
+        "byline":      { "type": "string", "required": true, "meaning": "归属：这本书是谁写的（夏纳｜英扎）" },
+        "identity":    { "type": "string", "required": true, "meaning": "人物面板：化名/城市/身份（个性/爱好待输入）" },
+        "relation":    { "type": "string", "required": true, "meaning": "关系描述状态（异地第二年）" },
+        "state":       { "type": "object", "required": true, "fields": { "round": {"type":"number","meaning":"第几轮"}, "date": {"type":"string","meaning":"是哪一天"}, "waitingFor": {"type":"string","meaning":"正在等待谁来回应"} }, "meaning": "产品状态：谁写的/第几轮/等谁/哪天" },
+        "toc":         { "type": "array",  "required": true, "itemType": "tocEntry", "meaning": "往来目录：每轮一封（轮次/日期/谁→谁/印象句小标题/摘要）；之后是等待" },
+        "progress":    { "type": "string", "required": true, "meaning": "第 N 封 · 还在长（动态）" },
+        "meta":        { "type": "string", "required": true, "meaning": "时区元信息（第四级细节，温度点）" }
+      }
+    },
+    "tonight": {
+      "label": "今晚（状态对齐）",
+      "purpose": "状态对齐 + 她参与的地方（交互入口）",
+      "fields": {
+        "time":        { "type": "string", "required": true, "meaning": "此刻两地时刻（timeOffset 渲染，第四级细节）" },
+        "calendar":    { "type": "string", "required": true, "meaning": "夏纳此刻在做的事（已确认）" },
+        "stateAlign":  { "type": "string", "required": false, "meaning": "此刻的状态对齐（待输入）" },
+        "words":       { "type": "string", "required": false, "meaning": "想对 TA 说的话（边界，不追问）" },
+        "schedule":    { "type": "string", "required": false, "meaning": "作息时间轴（24h 双时区对齐小游戏，M1-M3 待注册）" },
+        "interaction": { "type": "string", "required": true, "meaning": "交互问题：她从这里进入（已确认）" }
+      }
+    },
+    "timeline": {
+      "label": "时间轴",
+      "purpose": "一路怎么走来（宏观时期 + 值得留下的一夜）",
+      "fields": {
+        "periods": { "type": "array", "required": true, "itemType": "string", "meaning": "7 个宏观时期（已确认）" },
+        "units":   { "type": "array", "required": false, "itemType": "unitRef", "meaning": "单元（一晚一页）引用，待注册" }
+      }
+    },
+    "topics": {
+      "label": "话题",
+      "purpose": "正在讨论的话题",
+      "fields": {
+        "topics": { "type": "array", "required": true, "itemType": "string", "meaning": "正在讨论的话题（整页待采集）" }
+      }
+    },
+    "units": {
+      "label": "单元页（一晚一页）",
+      "purpose": "值得留下的一夜；每封信一个印象句作小标题",
+      "fields": {
+        "items": {
+          "type": "array",
+          "required": true,
+          "itemType": "unit",
+          "meaning": "信件/一晚列表",
+          "itemFields": {
+            "id":              { "type": "string", "required": true, "meaning": "单元 ID（可引用）" },
+            "titleImpression": { "type": "string", "required": true, "meaning": "印象句小标题（访谈原话，侧写合规）" },
+            "content":         { "type": "string", "required": true, "meaning": "信的内容（侧写后 truth）" },
+            "date":            { "type": "string", "required": true, "meaning": "哪一天" },
+            "from":            { "type": "string", "required": true, "meaning": "谁写的" },
+            "to":              { "type": "string", "required": true, "meaning": "写给谁" },
+            "state":           { "type": "string", "required": true, "meaning": "状态：awaiting_response / responded ..." }
+          }
+        }
+      }
+    },
+    "help": {
+      "label": "Help 页（书最后一页）",
+      "purpose": "解释整个背后机制：写信 4 步 + 闭环（访谈→模型→侧写→书页→她回应→回写）；平台承担渲染/Remix",
+      "fields": {
+        "intro":        { "type": "string", "required": true, "meaning": "引导句（写下的不会直接变书，要走一段真实旅程）" },
+        "steps4":       { "type": "array", "required": true, "itemType": "string", "meaning": "写一封信的 4 步（状态→正在处的事→讨论访谈→写出来）" },
+        "closedLoop":   { "type": "array", "required": true, "itemType": "string", "meaning": "闭环各站（访谈→模型→侧写→书页→她回应→回写→书继续长）" },
+        "platformNote": { "type": "string", "required": true, "meaning": "平台与书 APP 交互的区分（Remix=平台功能）" },
+        "meta":         { "type": "array", "required": true, "itemType": "string", "meaning": "元信息（返回书页 / 1001=晚安非页数 / 隐私注脚）" }
+      }
+    }
+  },
+  "completion": {
+    "P0": "该页在本书 spec 中有字段定义（此文件）",
+    "P1": "必填字段在 pages-content 有带 source 的非空值",
+    "P2": "字段文本可溯源（访谈素材 book-writing R1-R6；项目层 book-copy Q1-Q7）",
+    "P3": "只用侧写后数据（truth），raw 不进书",
+    "P4": "字段类型匹配 spec；呈现元素有 层级/类型/展示注释",
+    "P5": "validate-book-spec.py + validate-page-brief.py consistent: True",
+    "P6": "产出侧新增内容时过读者审阅（负责人指定设计不审）",
+    "P7": "负责人审定 done"
+  }
+}

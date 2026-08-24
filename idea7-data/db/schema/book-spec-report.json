@@ -1,0 +1,55 @@
+{
+  "schema": "book-spec-report-v1",
+  "at": "2026-08-24",
+  "consistent": false,
+  "pages": [
+    {
+      "id": "cover",
+      "label": "封面",
+      "issues": []
+    },
+    {
+      "id": "flyleaf",
+      "label": "扉页（=我们 · 产品仪表盘）",
+      "issues": []
+    },
+    {
+      "id": "tonight",
+      "label": "今晚（状态对齐）",
+      "issues": []
+    },
+    {
+      "id": "timeline",
+      "label": "时间轴",
+      "issues": []
+    },
+    {
+      "id": "topics",
+      "label": "话题",
+      "issues": [
+        "必填字段 topics 为空（缺口未豁免）",
+        "字段 topics 无 source（P1）"
+      ]
+    },
+    {
+      "id": "units",
+      "label": "单元页（一晚一页）",
+      "issues": []
+    },
+    {
+      "id": "help",
+      "label": "Help 页（书最后一页）",
+      "issues": []
+    }
+  ],
+  "violations": [
+    {
+      "id": "topics",
+      "issues": [
+        "必填字段 topics 为空（缺口未豁免）",
+        "字段 topics 无 source（P1）"
+      ]
+    }
+  ],
+  "note": "由 validate-book-spec.py 生成：规格 Schema（book-spec.json）↔ 内容（pages-content.json）逐页程序检验——必填字段非空/有 source/类型匹配。缺口 = violation，不豁免。"
+}

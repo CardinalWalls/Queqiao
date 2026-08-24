@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""
+书规格程序检验（book-spec validator）
+读 idea7-data/db/schema/book-spec.json（规格 Schema）+ idea7-data/pages-content.json（内容），
+按规格逐页检查：
+  L1 序列页都存在（spec.sequence 的每页在 content 有对应块）
+  L2 必填字段存在且非空（required:true 的字段；空 = 违规，除非字段带 gap 豁免——本校验严格要求，缺口算 violation 并列出）
+  L3 每个有值字段带 source（可追溯，P1）
+  L4 类型匹配（string / array / object 浅检）
+输出 idea7-data/db/schema/book-spec-report.json（consistent + violations + per-page）
+用法：python3 validate-book-spec.py [workspace根]
+"""
+import json, os, sys
+
+WS = sys.argv[1] if len(sys.argv) > 1 else "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent"
+SPEC = os.path.join(WS, "idea7-data/db/schema/book-spec.json")
+CONTENT = os.path.join(WS, "idea7-data/pages-content.json")
+REPORT = os.path.join(WS, "idea7-data/db/schema/book-spec-report.json")
+
+
+def check_type(v, t):
+    if t == "string" and not isinstance(v, str):
+        return False
+    if t == "array" and not isinstance(v, list):
+        return False
+    if t == "object" and not isinstance(v, dict):
+        return False
+    return True
+
+
+def main():
+    spec = json.load(open(SPEC, encoding="utf-8"))
+    content = json.load(open(CONTENT, encoding="utf-8"))
+    violations = []
+    per = []
+    for page_id in spec["book"]["sequence"]:
+        if page_id not in content:
+            violations.append({"id": page_id, "issues": ["页面块缺失"]})
+            per.append({"id": page_id, "issues": ["页面块缺失"]})
+            continue
+        page_spec = spec["pages"][page_id]
+        issues = []
+        for fname, fdef in page_spec["fields"].items():
+            if fname not in content[page_id]:
+                issues.append(f"缺字段: {fname}")
+                continue
+            field = content[page_id][fname]
+            if fdef.get("required"):
+                if field.get("value") in (None, [], ""):
+                    issues.append(f"必填字段 {fname} 为空（缺口未豁免）")
+                if not field.get("source"):
+                    issues.append(f"字段 {fname} 无 source（P1）")
+            elif field.get("value") not in (None, [], ""):
+                if not field.get("source"):
+                    issues.append(f"字段 {fname} 有值但无 source（P1）")
+            if field.get("value") not in (None, [], ""):
+                if not check_type(field["value"], fdef.get("type", "string")):
+                    issues.append(f"字段 {fname} 类型不符（期望 {fdef.get('type')}）")
+        if issues:
+            violations.append({"id": page_id, "issues": issues})
+        per.append({"id": page_id, "label": page_spec.get("label"), "issues": issues})
+
+    report = {
+        "schema": "book-spec-report-v1",
+        "at": "2026-08-24",
+        "consistent": len(violations) == 0,
+        "pages": per,
+        "violations": violations,
+        "note": "由 validate-book-spec.py 生成：规格 Schema（book-spec.json）↔ 内容（pages-content.json）逐页程序检验——必填字段非空/有 source/类型匹配。缺口 = violation，不豁免。",
+    }
+    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+    json.dump(report, open(REPORT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("consistent:", report["consistent"], "| violations:", len(violations))
+    for v in violations:
+        print(" ", v["id"], v["issues"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

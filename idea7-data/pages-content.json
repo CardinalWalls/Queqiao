@@ -1,6 +1,6 @@
 {
-  "schema": "pages-content-v1",
-  "note": "页面内容的唯一数据源（带 source）。Plugin 从这里投影，不硬编码。每个字段必须有 source；无 source 的字段不允许渲染。",
+  "schema": "pages-content-v2",
+  "note": "页面内容的唯一数据源（全页 Schema 填充，2026-08-24）。每字段 value/source 必填；空值 = 缺口（带 note 灰注）。book-spec.json 定义字段含义，validate-book-spec.py 做程序检验。",
   "cover": {
     "title": {
       "value": "《一千零一个晚安》",
@@ -15,64 +15,43 @@
       "value": "一对异国恋人，隔着时差。连一句晚安，都很难说出口。",
       "source": "feedback#12（处境说晚安）+ core-understanding 原话「我们连晚安都不说」"
     },
-    "gameplay": {
-      "value": [
-        {
-          "text": "隔着时差，很多话说不出口，也说不清——那就先写下来。",
-          "source": "PITCH P2 insight3（大部分话不能对对方讲）+ 负责人 2026-08-23 定位校正"
-        },
-        {
-          "text": "写下你的状态、你们正在处的事，它会整理成一封情书，发给远方的TA。",
-          "source": "负责人 2026-08-23 定位校正（解释状态/正在处的事→情书输出）；2026-08-23 负责人裁决：与副标题'变成一封情书'统一（去'像情书一样'弱化），'远方的人'→'远方的TA'"
-        },
-        {
-          "text": "远方的TA读到，写下回应——回应，也进这本书。一来一回，这本书一直在长。",
-          "source": "INTERACTION-MODEL（她回应→Remix→回写）+ db/units/entrust-unit.json（响应位）；2026-08-23 读者审阅后中性化（'她'→'远方的人'：封面是全页第一个性别指代且与扉页'她'指代不同），见 cases/book-copy/gameplay-presentation-2026-08-23.md；2026-08-23 负责人定：'她'/'远方的人'→'远方的TA'（中性+亲密）"
-        },
-        {
-          "text": "一来一回，这本书一直在长。",
-          "source": "INTERACTION-MODEL + 负责人 2026-08-23 定位校正（一来一回继续长）"
-        }
-      ],
-      "source": "2026-08-23 负责人否决旧玩法三句（不像人话/无因果）后按 book-copy skill 因果链重写，案例 idea7-data/cases/book-copy/gameplay-2026-08-23.md",
-      "note": "因果版：前因（说不出口）→做法（写下来→整理成信）→后果（她回应进书→书一直长）。旧三句见 archive 备份。2026-08-23 二轮反馈：玩法光文字说不清，必须机制化图形化呈现（按钮/Help/图标三步），呈现规格见 cover-v2.md 玩法元素展示注释，案例 cases/book-copy/gameplay-presentation-2026-08-23.md"
-    },
     "positioning": {
       "value": "一个工具：任何人都能用它，跟远方的TA道晚安。",
       "source": "负责人 2026-08-23 定位校正原话（idea7-data/cases/book-writing/positioning-correction-2026-08-23.md），2026-08-23 入口页 v1 注册；'远方的人'→'远方的TA'（2026-08-23 负责人定，指代一致）"
     },
-    "howto": {
+    "steps": {
       "value": [
-        "说出你此刻的状态——你在哪，正在做什么。",
-        "说出你们正在处的事——最近在讨论什么、要一起面对什么。",
-        "一次讨论与访谈，把说不出口的部分，变成解释。",
-        "一封情书一样的东西，写给远方的人；她回应，它继续长。"
+        {
+          "icon": "①",
+          "text": "隔着时差，很多话说不出口，也说不清——那就先写下来。",
+          "mechanism": "按钮「写一封信」（书 APP 内交互，不标 Remix 入口）",
+          "source": "PITCH P2 insight3（大部分话不能对对方讲）+ 负责人 2026-08-23 定位校正"
+        },
+        {
+          "icon": "②",
+          "text": "写下你的状态、你们正在处的事，它会整理成一封情书，发给远方的TA。",
+          "mechanism": "Help 链接「看看这本书是怎么长大的 →」（点开解释整个机制）",
+          "source": "负责人 2026-08-23 定位校正（解释状态/正在处的事→情书输出）；2026-08-23 负责人裁决：与副标题'变成一封情书'统一（去'像情书一样'弱化），'远方的人'→'远方的TA'"
+        },
+        {
+          "icon": "③",
+          "text": "远方的TA读到，写下回应——回应，也进这本书。一来一回，这本书一直在长。一来一回，这本书一直在长。",
+          "mechanism": "小图标 + 循环；进度感（第 N 封）在扉页",
+          "source": "INTERACTION-MODEL（她回应→Remix→回写）+ db/units/entrust-unit.json（响应位）；2026-08-23 读者审阅后中性化（'她'→'远方的人'：封面是全页第一个性别指代且与扉页'她'指代不同），见 cases/book-copy/gameplay-presentation-2026-08-23.md；2026-08-23 负责人定：'她'/'远方的人'→'远方的TA'（中性+亲密） + INTERACTION-MODEL + 负责人 2026-08-23 定位校正（一来一回继续长）"
+        }
       ],
-      "source": "负责人 2026-08-23 定位校正原话（四步流程）+ PITCH P2 insight3（解释）+ INTERACTION-MODEL（她回应→继续长），2026-08-23 入口页 v1 注册",
-      "note": "2026-08-23 v2.5：写一封信的 4 步细节移入 Help 页作机制素材（cover 教程改用 gameplay 三行为，避免两套编号歧义）；本字段保留作 Help 页 source"
+      "source": "cover.gameplay（因果版，2026-08-23）+ book-copy Q7 机制载体；③=回应+循环合并",
+      "note": "三个过程步骤，机制化；howto 4 步为 Help 页素材"
+    },
+    "footer": {
+      "value": "翻过这一页，看看这本书是谁的。",
+      "source": "2026-08-23 读者审阅保留（有效，驱动翻页）"
     }
   },
   "flyleaf": {
     "byline": {
       "value": "夏纳 ｜ 英扎",
       "source": "we.people[].alias（identity-and-now 确认：化名 夏纳/英扎），2026-08-23 扉页 v2 注册"
-    },
-    "response": {
-      "value": "她的那一页，还等着英扎来写。",
-      "source": "db/units/entrust-unit.json（响应位 awaiting_response）+ INTERACTION-MODEL（她回应→回写）；2026-08-23 按 book-copy 因果链重写（旧句'她的那一面，还空着'被否决：有状态无因果，见 cases/book-copy/gameplay-2026-08-23.md）；2026-08-23 负责人裁决：点名'英扎'消除'她'悬空（二轮读者审阅最要紧一条），不再读者再审"
-    },
-    "preview": {
-      "value": "书里会长出：你们的此刻 · 正在面对的事 · 一路走来的时间轴 · 正在讨论的话题。",
-      "source": "book-model-pages.md（5 页定案）+ RELATIONSHIP-MODEL.md §1.5（一晚单元）+ 定位校正（书继续长）；2026-08-23 读者审阅后改（原'书里：你们的状态…一晚一晚长出来'被指'像功能列表'，加生长框架）；2026-08-23 负责人裁决：'状态'→'此刻'、'正在处的事'→'正在面对的事'（去 app 味/两页重复），不再读者再审"
-    },
-    "meta": {
-      "value": "夏纳 · 上海 / 杭州 · 东八区 ｜ 英扎 · 罗马 · 欧洲中部时区",
-      "source": "we.people[].alias/city/timezone（identity-and-now 确认），2026-08-23 扉页 v2 注册"
-    },
-    "progress": {
-      "value": "第 1 封 · 还在长",
-      "source": "INTERACTION-MODEL（书继续长）+ 定位校正（一来一回继续长）；2026-08-23 负责人定：进度感放扉页（从封面移入），见 cases/book-copy/cover-composition-2026-08-23.md",
-      "note": "动态字段：第 N 封随书增长，Eazo 渲染时用真实计数"
     },
     "identity": {
       "value": "夏纳 · 上海/杭州 · 数字游民 ｜ 英扎 · 罗马 · 留学生",
@@ -82,6 +61,69 @@
     "relation": {
       "value": "异地第二年",
       "source": "we.period（blob identity-and-now / timeline 时期骨架已确认）；2026-08-24 负责人定：关系描述状态在扉页"
+    },
+    "state": {
+      "value": {
+        "round": 2,
+        "date": "2026-08-23",
+        "waitingFor": "英扎"
+      },
+      "source": "预演标注（2026-08-24）：轮次/日期为当前轮预演值，真实计数随往来增长；waitingFor = entrust-unit awaiting_response",
+      "note": "产品状态：谁写的（byline）/第几轮/哪天/等谁"
+    },
+    "toc": {
+      "value": [
+        {
+          "round": 1,
+          "date": "异地第一年后（具体日期待确认）",
+          "from": "英扎",
+          "to": "夏纳",
+          "titleImpression": "不要输给自己。你可以输给命运、输给任务，但不要输给自己。",
+          "summary": "丽江分别——隔了一年，才在一个地方住了一个月。分别的时候，她把这句话留给我。",
+          "waiting": false,
+          "source": "sidewrite/lijiang-memory-v1.md（侧写）+ identity-and-now"
+        },
+        {
+          "round": 2,
+          "date": "2026-08-23",
+          "from": "夏纳",
+          "to": "英扎",
+          "titleImpression": "（这封信的印象句 待给/访谈）",
+          "summary": "三个计划的事——你觉得，这是不是对那三个计划的回应？",
+          "waiting": false,
+          "source": "pages-content.tonight.interaction（已确认）+ 预演"
+        },
+        {
+          "round": null,
+          "date": null,
+          "from": "英扎",
+          "to": "夏纳",
+          "titleImpression": "她的那一页，还等着英扎来写。",
+          "summary": "等待她的回应",
+          "waiting": true,
+          "source": "db/units/entrust-unit.json（awaiting_response）"
+        }
+      ],
+      "source": "往来目录 = 已发生往来的轮次列表（2026-08-24 负责人定：像书的目录，每轮带印象句小标题）"
+    },
+    "progress": {
+      "value": "第 1 封 · 还在长",
+      "source": "INTERACTION-MODEL（书继续长）+ 定位校正（一来一回继续长）；2026-08-23 负责人定：进度感放扉页（从封面移入），见 cases/book-copy/cover-composition-2026-08-23.md",
+      "note": "动态字段：第 N 封随书增长，Eazo 渲染时用真实计数"
+    },
+    "meta": {
+      "value": "夏纳 · 上海 / 杭州 · 东八区 ｜ 英扎 · 罗马 · 欧洲中部时区",
+      "source": "we.people[].alias/city/timezone（identity-and-now 确认），2026-08-23 扉页 v2 注册"
+    },
+    "response": {
+      "value": "她的那一页，还等着英扎来写。",
+      "source": "db/units/entrust-unit.json（响应位 awaiting_response）+ INTERACTION-MODEL（她回应→回写）；2026-08-23 按 book-copy 因果链重写（旧句'她的那一面，还空着'被否决：有状态无因果，见 cases/book-copy/gameplay-2026-08-23.md）；2026-08-23 负责人裁决：点名'英扎'消除'她'悬空（二轮读者审阅最要紧一条），不再读者再审",
+      "note": "素材：并入 toc 等待条目，不单独渲染（2026-08-24）"
+    },
+    "preview": {
+      "value": "书里会长出：你们的此刻 · 正在面对的事 · 一路走来的时间轴 · 正在讨论的话题。",
+      "source": "book-model-pages.md（5 页定案）+ RELATIONSHIP-MODEL.md §1.5（一晚单元）+ 定位校正（书继续长）；2026-08-23 读者审阅后改（原'书里：你们的状态…一晚一晚长出来'被指'像功能列表'，加生长框架）；2026-08-23 负责人裁决：'状态'→'此刻'、'正在处的事'→'正在面对的事'（去 app 味/两页重复），不再读者再审",
+      "note": "素材：内容预览职责由往来目录承接，不单独渲染（2026-08-24）"
     }
   },
   "we": {
@@ -189,6 +231,35 @@
     "note": "2026-08-24 负责人裁定：我们页=扉页——本块数据并入 flyleaf（identity/relation），保留作素材源；impressions 改为信件/单元小标题素材（每封信一个印象句标题），不再静态堆叠"
   },
   "tonight": {
+    "time": {
+      "value": "罗马的下午，上海的深夜。",
+      "source": "we.timeOffset（时差 6h 夏令/7h 冬令，重叠 14:00–24:00）预演渲染，2026-08-24",
+      "note": "第四级细节"
+    },
+    "calendar": {
+      "value": "我：今晚在做鹊桥、一千零一晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站、三个月存三千元给英扎买礼物。她：留学生，按学期上课（罗马）。",
+      "source": "creator-stated（identity-and-now 行动清单；we.people[1].profile：留学生·按学期上课）"
+    },
+    "stateAlign": {
+      "value": null,
+      "source": null,
+      "note": "缺：此刻的状态对齐（作息/今天各自状态）——待负责人输入 → 访谈 → 侧写（2026-08-24 定：状态对齐归本页）"
+    },
+    "words": {
+      "value": null,
+      "source": null,
+      "note": "缺：想对对方说的话（边界，不追问）"
+    },
+    "schedule": {
+      "value": null,
+      "source": null,
+      "note": "缺：作息时间轴（24h 双时区对齐小游戏）M1-M3 待注册"
+    },
+    "interaction": {
+      "value": "你觉得，这是不是对那三个计划的回应？",
+      "source": "PITCH P3 Solution + INTERACTION-MODEL §5.3（2026-08-22 落实）",
+      "note": "交互入口：她打开看到现状后，从这个问题进入 Remix；回答 → 状态 her_remixed → 回写模型（PITCH P3 已确认）"
+    },
     "goal": {
       "value": "一个具体案例的演练：此刻的时区、日历、两个人的状态、想对对方说的话",
       "source": "creator-stated 2026-08-22（第三页定义）"
@@ -196,27 +267,7 @@
     "timezone": {
       "value": "时差 6 小时（夏令）/ 7 小时（冬令）：我在上海（东八区），她在罗马（欧洲中部）。",
       "source": "creator-stated（identity-and-now：上海/杭州·东八区；罗马·欧洲中部，时差 6h 夏令/7h 冬令）"
-    },
-    "calendar": {
-      "value": "我：今晚在做鹊桥、一千零一晚安黑客松、学 DSH Harness、申请西班牙、找工作、做个人网站、三个月存三千元给英扎买礼物。她：留学生，按学期上课（罗马）。",
-      "source": "creator-stated（identity-and-now 行动清单；we.people[1].profile：留学生·按学期上课）"
-    },
-    "state": {
-      "value": null,
-      "source": null,
-      "note": "缺：两个人的状态（待访谈/待提供）"
-    },
-    "words": {
-      "value": null,
-      "source": null,
-      "note": "缺：想对对方说的话（边界，不追问）"
-    },
-    "interaction": {
-      "value": "你觉得，这是不是对那三个计划的回应？",
-      "source": "PITCH P3 Solution + INTERACTION-MODEL §5.3（2026-08-22 落实）",
-      "note": "交互入口：她打开看到现状后，从这个问题进入 Remix；回答 → 状态 her_remixed → 回写模型（PITCH P3 已确认）"
-    },
-    "note": "2026-08-24 负责人定：本页=状态对齐（作息/今天状态/想说的话）+ 交互入口；作息时间轴 M1-M3 待注册"
+    }
   },
   "timeline": {
     "periods": {
@@ -230,6 +281,73 @@
         "异地第二年，现在"
       ],
       "source": "eazo-archived（blob §1，时期骨架已确认 2026-08-22）"
+    },
+    "units": {
+      "value": [],
+      "source": null,
+      "note": "缺：单元引用待注册（丽江嘱咐单元侧写已有，待入时间轴）"
+    }
+  },
+  "topics": {
+    "topics": {
+      "value": [],
+      "source": null,
+      "note": "缺：整页待采集——候选：三个计划/申请西班牙/找工作/做个人网站/存钱买礼物，需负责人确认"
+    }
+  },
+  "units": {
+    "items": {
+      "value": [
+        {
+          "id": "unit-lijiang-entrust",
+          "titleImpression": "不要输给自己。你可以输给命运、输给任务，但不要输给自己。",
+          "content": "隔了一年，才在一个地方住了一个月。分别的时候，她把这句话留给我。",
+          "date": "异地第一年后（具体日期待确认）",
+          "from": "英扎",
+          "to": "夏纳",
+          "state": "awaiting_response",
+          "source": "sidewrite/lijiang-memory-v1.md（侧写）+ db/units/entrust-unit.json（comp-entrust awaiting_response）"
+        }
+      ],
+      "source": "2026-08-24 第 1 封信样例（预演，待审定）"
+    }
+  },
+  "help": {
+    "intro": {
+      "value": "你在这里写下的，不会直接变成书——它要走一段真实的旅程。这一页讲的，就是这段旅程。",
+      "source": "help-page-v1.md 引导句（cover.howto + INTERACTION-MODEL 闭环）"
+    },
+    "steps4": {
+      "value": [
+        "说出你此刻的状态——你在哪，正在做什么。",
+        "说出你们正在处的事——最近在讨论什么、要一起面对什么。",
+        "一次讨论与访谈，把说不出口的部分，变成解释。",
+        "一封情书一样的东西，写给远方的人；她回应，它继续长。"
+      ],
+      "source": "cover.howto 四步原文（2026-08-23 v2.5 移入 Help 页）"
+    },
+    "closedLoop": {
+      "value": [
+        "访谈——你说的每一句话，都先经过一次访谈，它是内容进入这本书的唯一入口。",
+        "关系模型——访谈结果被整理成有结构的模型：时差、作息、日历、正在处的事、每一晚……每一块有编号、有来源、有状态。",
+        "侧写——隐私不是删掉，是转译：真名变成化名（夏纳/英扎），说不出口的话变成有分寸的表达。书页只用转译后的数据。",
+        "书页——转译后的内容经审定，才渲染成书页；没审定的内容，不会出现在书里。",
+        "她回应——她打开书，看到的是转译后的表达；她写下她的回应。",
+        "回写——她的回应也走同样的路，再经转译、合进模型，书继续长。"
+      ],
+      "source": "help-page-v1.md 闭环 6 站（INTERACTION-MODEL §2/§3 + RELATIONSHIP-MODEL §1.5 + SIDEWRITE-PLAN §1）"
+    },
+    "platformNote": {
+      "value": "书里的交互：「写一封信」、她打开书回应——发生在书里面，是你真正能点的。平台在背后的能力：书能被打开、能回应、能一直长——包括她把她的理解合进来（平台的 Remix 能力）。Remix 不是书里的按钮名。",
+      "source": "book-copy Q7 二轮校正（gameplay-presentation 案例 §5）+ INTERACTION-MODEL §4"
+    },
+    "meta": {
+      "value": [
+        "← 返回书页",
+        "1001 是 1001 个晚安，不是 1001 页——一晚一晚沉淀下来，就是这本书。",
+        "这本书只用化名与转译后的表达；原始素材不进书，每一步都可追溯。"
+      ],
+      "source": "help-page-v1.md 元信息×3（PROJECT-INTRO §0 + SIDEWRITE-PLAN §1 + INTERACTION-MODEL §3）"
     }
   }
 }

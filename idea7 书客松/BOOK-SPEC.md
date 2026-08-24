@@ -1,6 +1,7 @@
 # 书规格（BOOK SPEC）· 书本身的规格层 · v1 draft
 
 > 定位：**书本身"是什么、有什么独特要求、怎样算完成"的权威文档**。页面完成判定以本规格为准（book-model-pages §五-5 P0 前置）——**数据层只是素材，字段全 ≠ 页写完**。
+> **机器可读形态（权威，2026-08-24 负责人定）**：规格 = `idea7-data/db/schema/book-spec.json`（每字段类型/必填/含义），内容 = `idea7-data/pages-content.json`（value/source），程序检验 = `validate-book-spec.py`（产出 book-spec-report.json），预览 = `render-book-overview.py` 从同一数据渲染。本 md 文件是人读镜像。
 > 上游：OVERALL-DESIGN + 负责人口头校正 + 已定案文档（PITCH / proposal / RELATIONSHIP-MODEL / INTERACTION-MODEL / SIDEWRITE-PLAN / BOOK-DESIGN-PRINCIPLES）+ 读者审阅积累（reader-sim 报告 / review-gate 案例）。
 > 下游：每页规格 → 页面设计（PAGES-DESIGN / Page Brief）→ 页面完成判定。
 > 状态：**draft，待负责人审定**（审定即基线）。
