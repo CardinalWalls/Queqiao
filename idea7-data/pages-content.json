@@ -29,7 +29,25 @@
           "source": "INTERACTION-MODEL（一来一回，书继续长）"
         }
       ],
+      "source": "proposal（读者通过写一封信进入）等逐项 source，2026-08-23 入口页 v1 补充顶层 source（修 book-preview 违规）",
       "note": "重写（反馈#16）：不说流程术语，像书对读者说话"
+    },
+    "positioning": {
+      "value": "一个工具：任何人都能用它，跟自己远方的人道晚安。",
+      "source": "负责人 2026-08-23 定位校正原话（idea7-data/cases/book-writing/positioning-correction-2026-08-23.md），2026-08-23 入口页 v1 注册"
+    },
+    "howto": {
+      "value": [
+        "说出你此刻的状态——你在哪，正在做什么。",
+        "说出你们正在处的事——最近在讨论什么、要一起面对什么。",
+        "一次讨论与访谈，把说不出口的部分，变成解释。",
+        "一封情书一样的东西，写给远方的人；她回应，它继续长。"
+      ],
+      "source": "负责人 2026-08-23 定位校正原话（四步流程）+ PITCH P2 insight3（解释）+ INTERACTION-MODEL（她回应→继续长），2026-08-23 入口页 v1 注册"
+    },
+    "preview": {
+      "value": "你们的状态 · 正在处的事 · 一路走来的时间轴 · 正在讨论的话题——一晚一晚长出来。",
+      "source": "book-model-pages.md（5 页定案）+ RELATIONSHIP-MODEL.md §1.5（一晚单元），2026-08-23 入口页 v1 注册"
     }
   },
   "we": {
