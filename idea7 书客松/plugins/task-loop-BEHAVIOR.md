@@ -107,3 +107,13 @@ pitch-comm = 讨论中枢（卡/标准/原话），task-loop = 执行中枢（�
 两者共享 `communication.md` + `progress.json`；task-loop 只追加、不删 pitch-comm 内容。
 典型流转：P1 卡讨论定稿 → 注册任务「渲染 HTML + QA」→ 执行 → 报告回收 →
 报告作为 P1 卡 design/content 证据 → 卡 standard 可确认 → 卡 done → 下一张卡。
+
+## 11 · 书规格校验/渲染 = 工单典型产物（2026-08-24）
+
+- `idea7-data/db/schema/validate-book-spec.py`（书规格程序检验 → book-spec-report.json）与
+  `render-book-overview.py`（从数据渲染预览）是 **task-loop 工单的典型执行产物**（acceptance 校验用），
+  不另建 harness；跑法：`python3 idea7-data/db/schema/run-book-pipeline.py`（校验+渲染+报告）。
+- **"访谈→信"典型工单**（示例：T-20260824-003）：注册「为信 N 跑访谈」→ 执行（main 问负责人或
+  subagent 访谈）→ 产出 runs/<session>/data-case.json（impression+interaction+material[]）→
+  建模/侧写 → 填 pages-content.letters（interviewRef/titleImpression/interaction/content 绑定该 runs）→
+  validate-book-spec（L5/L8/L10）→ 预览 → 审定 → done。中断续跑：账本状态 + runs/ 落盘，重注册插件后继续。
