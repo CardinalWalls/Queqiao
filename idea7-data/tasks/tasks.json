@@ -1,6 +1,6 @@
 {
   "schema": "task-loop-v1",
-  "updatedAt": "2026-08-23T12:00:00.000Z",
+  "updatedAt": "2026-08-23T12:10:00.000Z",
   "tasks": [
     {
       "id": "T-20260823-001",
@@ -44,7 +44,7 @@
       "title": "起草 Help 页内容（看看这本书背后的机制）",
       "goal": "封面玩法②的 Help 页：点开解释整个背后的机制——写一封信的 4 步（状态→正在处的事→讨论访谈→写出来）+ 全链路闭环（访谈→模型→侧写→书页→她回应→回写→书继续长；平台承担渲染/Remix）。产出 idea7-data/pages/help-page-v1.md（Page Brief 格式），遵守 book-copy/book-writing skill，案例落盘。",
       "sourceCard": "cover-v2 玩法②（负责人 2026-08-23：Help 页=解释整个背后机制，加入闭环自动跑，并行 session）",
-      "state": "doing",
+      "state": "pending_review",
       "executor": "subagent-parallel-session",
       "analysis": {
         "inputs": [
@@ -65,7 +65,14 @@
         ]
       },
       "timestamps": {
-        "submittedAt": "2026-08-23T12:00:00.000Z"
+        "submittedAt": "2026-08-23T12:00:00.000Z",
+        "doneAt": "2026-08-23T12:10:00.000Z"
+      },
+      "report": {
+        "summary": "并行 session 已完成 Help 页 Page Brief 草稿（idea7-data/pages/help-page-v1.md）+ 案例（cases/book-copy/help-page-v1.md）；validate-page-brief consistent: True。待负责人审定（含 5 项审定留位）。",
+        "outputs": [
+          "idea7-data/pages/help-page-v1.md"
+        ]
       }
     }
   ]

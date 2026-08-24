@@ -2,7 +2,7 @@
   "schema": "page-brief-report-v1",
   "at": "2026-08-23",
   "consistent": true,
-  "total": 2,
+  "total": 3,
   "violations": [],
   "perItem": [
     {
@@ -11,6 +11,10 @@
     },
     {
       "id": "flyleaf-v2.md",
+      "issues": []
+    },
+    {
+      "id": "help-page-v1.md",
       "issues": []
     }
   ],
