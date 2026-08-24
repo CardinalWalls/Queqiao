@@ -22,12 +22,12 @@
           "source": "PITCH P2 insight3（大部分话不能对对方讲）+ 负责人 2026-08-23 定位校正"
         },
         {
-          "text": "写下你的状态、你们正在处的事，它会整理成一封信，像情书一样，发给远方的人。",
-          "source": "负责人 2026-08-23 定位校正（解释状态/正在处的事→情书输出）"
+          "text": "写下你的状态、你们正在处的事，它会整理成一封情书，发给远方的TA。",
+          "source": "负责人 2026-08-23 定位校正（解释状态/正在处的事→情书输出）；2026-08-23 负责人裁决：与副标题'变成一封情书'统一（去'像情书一样'弱化），'远方的人'→'远方的TA'"
         },
         {
-          "text": "远方的人读到，写下回应——回应，也进这本书。一来一回，这本书一直在长。",
-          "source": "INTERACTION-MODEL（她回应→Remix→回写）+ db/units/entrust-unit.json（响应位）；2026-08-23 读者审阅后中性化（'她'→'远方的人'：封面是全页第一个性别指代且与扉页'她'指代不同），见 cases/book-copy/gameplay-presentation-2026-08-23.md"
+          "text": "远方的TA读到，写下回应——回应，也进这本书。一来一回，这本书一直在长。",
+          "source": "INTERACTION-MODEL（她回应→Remix→回写）+ db/units/entrust-unit.json（响应位）；2026-08-23 读者审阅后中性化（'她'→'远方的人'：封面是全页第一个性别指代且与扉页'她'指代不同），见 cases/book-copy/gameplay-presentation-2026-08-23.md；2026-08-23 负责人定：'她'/'远方的人'→'远方的TA'（中性+亲密）"
         },
         {
           "text": "一来一回，这本书一直在长。",
@@ -38,8 +38,8 @@
       "note": "因果版：前因（说不出口）→做法（写下来→整理成信）→后果（她回应进书→书一直长）。旧三句见 archive 备份。2026-08-23 二轮反馈：玩法光文字说不清，必须机制化图形化呈现（按钮/Help/图标三步），呈现规格见 cover-v2.md 玩法元素展示注释，案例 cases/book-copy/gameplay-presentation-2026-08-23.md"
     },
     "positioning": {
-      "value": "一个工具：任何人都能用它，跟自己远方的人道晚安。",
-      "source": "负责人 2026-08-23 定位校正原话（idea7-data/cases/book-writing/positioning-correction-2026-08-23.md），2026-08-23 入口页 v1 注册"
+      "value": "一个工具：任何人都能用它，跟远方的TA道晚安。",
+      "source": "负责人 2026-08-23 定位校正原话（idea7-data/cases/book-writing/positioning-correction-2026-08-23.md），2026-08-23 入口页 v1 注册；'远方的人'→'远方的TA'（2026-08-23 负责人定，指代一致）"
     },
     "howto": {
       "value": [
@@ -58,12 +58,12 @@
       "source": "we.people[].alias（identity-and-now 确认：化名 夏纳/英扎），2026-08-23 扉页 v2 注册"
     },
     "response": {
-      "value": "她的那一页，还等着她来写。",
-      "source": "db/units/entrust-unit.json（响应位 awaiting_response）+ INTERACTION-MODEL（她回应→回写）；2026-08-23 按 book-copy 因果链重写（旧句'她的那一面，还空着'被否决：有状态无因果，见 cases/book-copy/gameplay-2026-08-23.md）"
+      "value": "她的那一页，还等着英扎来写。",
+      "source": "db/units/entrust-unit.json（响应位 awaiting_response）+ INTERACTION-MODEL（她回应→回写）；2026-08-23 按 book-copy 因果链重写（旧句'她的那一面，还空着'被否决：有状态无因果，见 cases/book-copy/gameplay-2026-08-23.md）；2026-08-23 负责人裁决：点名'英扎'消除'她'悬空（二轮读者审阅最要紧一条），不再读者再审"
     },
     "preview": {
-      "value": "书里会长出：你们的状态 · 正在处的事 · 一路走来的时间轴 · 正在讨论的话题。",
-      "source": "book-model-pages.md（5 页定案）+ RELATIONSHIP-MODEL.md §1.5（一晚单元）+ 定位校正（书继续长）；2026-08-23 读者审阅后改（原'书里：你们的状态…一晚一晚长出来'被指'像功能列表'，加生长框架）"
+      "value": "书里会长出：你们的此刻 · 正在面对的事 · 一路走来的时间轴 · 正在讨论的话题。",
+      "source": "book-model-pages.md（5 页定案）+ RELATIONSHIP-MODEL.md §1.5（一晚单元）+ 定位校正（书继续长）；2026-08-23 读者审阅后改（原'书里：你们的状态…一晚一晚长出来'被指'像功能列表'，加生长框架）；2026-08-23 负责人裁决：'状态'→'此刻'、'正在处的事'→'正在面对的事'（去 app 味/两页重复），不再读者再审"
     },
     "meta": {
       "value": "夏纳 · 上海 / 杭州 · 东八区 ｜ 英扎 · 罗马 · 欧洲中部时区",
