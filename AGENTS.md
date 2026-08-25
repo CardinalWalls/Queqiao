@@ -5,6 +5,7 @@
 # 找东西
 
 - 做 Idea 7 时先读 `idea7 书客松/AGENTS.md`，再读 `idea7 书客松/PITCH.md`（PPT 讲稿）与 `idea7 书客松/proposal.md`。
+- **Cursor 上跑 Idea 7 工作（访谈 / 三库 / 书页 / 路演卡 / 工单）**：加载 skill `idea7-work-loop`，开工先跑 `python3 idea7-data/db/schema/work-loop-status.py`。不要 `cordis_define`。
 - **交付定义**：见 `idea7 书客松/PITCH.md`（路演讲稿）、`RELATIONSHIP-MODEL.md`（关系模型）、`INTERACTION-MODEL.md`（交互模型+状态机）、`SIDEWRITE-PLAN.md`（侧写评估闭环）。本地交付 = 一份完整文档交给 Eazo 一次成书。
 - Idea 7 当前可执行形态：`idea7 书客松/one-thousand-goodnights.zip` 解压后的 Eazo starter 骨架（`idea7 书客松/_extracted/`）。`README.md` 和 `AGENTS.md` 是 Eazo 平台自身的代码生成规范，与 idea7 的产品设计无关——只作平台能力参考。`src/**` 的 demo 代码信息层级没理清，不当最终形态。
 - Idea 7 的设计输入目前只有 `idea7 书客松/proposal.md`（18 行草稿）+ 项目负责人口头校正（2026-08-22，权威）。正式 plan 已整理为 PITCH / RELATIONSHIP-MODEL / INTERACTION-MODEL / SIDEWRITE-PLAN。
@@ -23,7 +24,8 @@
 
 - **大纲与进度由沟通插件 pitch-comm v10（焦点讨论卡）维护**，不是分散文档：源码 `idea7 书客松/plugins/pitch-comm.cordis.js`（当前运行版 v10），行为契约 `plugins/pitch-comm-BEHAVIOR.md`，状态存储 `idea7-data/pitch/cards.json`（机器）+ `discussion.md`（人读状态文档）+ `progress.json`（大纲证据轴）`communication.md`（沟通日志）。
 - **v10 机制 = 每页一张讨论卡**：PPT 每一页（PITCH.md P1–P9）一张卡，插件强制单点聚焦、负责人原话落卡（statements 只增不减）、标准逐行讨论、内容+证据齐了才流转（discussing→draft→pending_review→done），done 后写进 PITCH.md 对应节并切下一张卡。
-- **每个 session 启动时必须重注册 pitch-comm**（动态插件随 session 消失；源码与契约持久）：按 `pitch-comm-BEHAVIOR.md` 把 `pitch-comm.cordis.js` 的函数体通过 cordis_define 注册并 cordis_run 激活。
+- **Cursor session**：不注册 Cordis 插件（本环境没有 `cordis_define` / `cordis_run`）。工作环由 skill `idea7-work-loop` 接管：账本文件仍是 `cards.json` / `tasks.json` / `interview/requests/`；机械层用 python 脚本。
+- **DSH session**（仅当工具列表里真有 cordis_* 时）：按 `pitch-comm-BEHAVIOR.md` 把 `pitch-comm.cordis.js` 函数体 `cordis_define` + `cordis_run`。动态插件随 DSH session 消失，与 Cursor 无关。
 - **原始数据与侧写数据分开存**；书页/PPT 只允许侧写后数据（"罗马"是侧写化名，"西班牙 7h"作废不认，P1 卡 openQuestions 待负责人拍板）；Eazo 只是 View，只渲染。
 - **PPT 制作系统（位置与纪律，2026-08-23 确立）**：
   - **文档系统（唯一内容源）**：`idea7-data/ppt/ppt-pages.json`（10 页六问字段：title/core/content/evidence/state）。**改内容 = 改这份文档，不手改 HTML。**

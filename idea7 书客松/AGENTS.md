@@ -26,7 +26,8 @@
 - `SIDEWRITE-PLAN.md` —— **侧写 skill 与评估闭环计划**（五步 + 评估检查 + 正反例积累；负责人正在调查侧写方法，调查结论出来后回填）。
 - `SAMPLE-DATA.md` —— **样例数据（MD 版，供审定）**：用真实信息（上海/杭州 vs 罗马、东八区 vs 欧洲中部时间、化名体系）填出的关系模型实例 + 缺什么清单 + 「三个计划」完整单元样例。提交 Eazo 前先审这个。
 - `.agents/skills/book-preview-consistency/SKILL.md` —— **书预览一致性 skill**：保证"前端展示的每一块背后都有数据"。数据是唯一真源（`idea7-data/book-preview.json`），渲染只是视图；改数据 → 校验 → 重渲染。避免"展示有、数据没有"的漂移。修改书预览/数据前先加载它。
-- `.agents/skills/book2skills/SKILL.md` —— **book2skills 入口**：要把某本书的判断框架用上、或要把一本新书蒸馏成 skill 时读它。37 本上游书的快照在 `.agents/vendor/book2skills/`，按需读一本，不要一次灌进对话。不是 idea7 的第 6 道工序。
+- `.agents/skills/idea7-work-loop/SKILL.md` —— **Cursor 工作环**（接管 DSH 插件）。做访谈/三库/书页/路演/工单时先读；开工跑 `python3 idea7-data/db/schema/work-loop-status.py`。
+- `.agents/skills/book2skills/SKILL.md` —— **book2skills 入口**：要把某本书的判断框架用上、或要把一本新书蒸馏成 skill 时读它。37 本上游书的快照在 `.agents/vendor/book2skills/`，按需读一本，不要一次灌进对话。不是 idea7 的第 6 个工序。
 - `NOTES.md` —— **本地自己的、由本地 agent 维护的最新理解文档**。活的文件，每次有新理解都更新。
 - `CREATOR-BRIEF.md` —— **DSH Standard Mode 起草、给 Creator mode 启动用的 brief**。包含工序图（动态、不定稿）、DSH 工具用法、当前 working assumption、Dynamic feedback loop 规则。Creator mode 第一轮对话以这份为起点。
 - `proposal.md` —— 设计起源（18 行草稿）。是 idea7 的起点文本，不属于 Eazo 文档链。
@@ -53,6 +54,7 @@
 - **NOTES.md 漂移检测**：每次更新 `NOTES.md` 时，简短对比上次版本，标注哪些条目新增 / 修改 / 废弃，避免 `NOTES.md` 自己漂移。
 - 平台规范参考：若需要参照平台能力（data-el / providers / i18n / MCP / 文件大小信号等），看 `_extracted/AGENTS.md`。
 - 舒克松提交形态优先：终交付要可被读懂、可被分享，可跑是手段不是目的。
+- **Cursor vs DSH（2026-08-24）**：在 Cursor 里禁止 `cordis_define` / 假装插件在跑。工作环走 `idea7-work-loop`。下面 DSH 纪律只在工具列表里真有 cordis_* 时有效。
 - **DSH 工具使用纪律（防死循环，2026-08-22 血泪教训）**：
   1. **动态注册的工具（`harness.registerTool`）不会进入我（模型）的函数列表**。即使 `Tool.listTools` 显示"对当前 Agent 可见"，我可能依然无法在对话里真正调用它。**绝不假装调用**——绝不用 bash echo 或任何中间动作冒充一次工具调用。
   2. **正确做法是"Plugin 在 apply 里直接执行"**：需要驱动子 Agent 时，在 Plugin 的 `apply(ctx)` 里直接 `agents.create` + `setup → mount('interview')` + `followup` + `whenIdle`，让子 Agent 自己落盘到 `idea7-data/runs/<session>/`。**不需要也不依赖"模型调用某个工具"这层。**

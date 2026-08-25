@@ -52,7 +52,8 @@
 
 | skill | 干嘛 | 何时用 |
 |---|---|---|
-| **data-store** | 维护三库：blob→tabular→graph，书 View 是投影 | 存/读/投影数据时 |
+| **idea7-work-loop** | **运行层（Cursor）**：接管 DSH 插件，定义每步是什么活 | 任何 Idea 7 访谈/数据/书页/路演/工单；解释不了系统怎么转时 |
+| **data-store** | 三库是什么：blob→tabular→graph，书 View 是投影 | 只问存储角色时 |
 | **interview-method** | 访谈八原则（提问具体、顺着推进、记忆切口、留原话） | 访谈时（interview preset 内） |
 | **reader-guide** | 每页产出"读者会想什么"，引导信息层级 | 设计/渲染每页前 |
 | **book-writing** | 写文案：数据→方法→审查→案例，禁止凭空写 | 写任何书文字前 |
@@ -64,14 +65,13 @@
 |---|---|---|---|
 | **book2skills** | 上游把经典书蒸馏成可执行 skill 的快照 + 入口 | 要用 StoryBrand / Kleon / Pressfield / 投资框架等现成判断，或要把一本新书蒸馏成 skill | 不要当 idea7 的第 6 个工序；不要把 37 个 skill 一次灌进对话。投资类默认不加载 |
 
-### 运行层（Plugin）
+### 运行层
 
-| Plugin | 干嘛 | 状态 |
+| 部件 | 干嘛 | 状态 |
 |---|---|---|
-| **interview 驱动** | apply 直接创建 interview child，child 落盘 | 需重建（重启丢） |
-| **dsc-1** | 三库一致性 + 投影（apply 合并 JS+Pydantic 引擎）→ book-preview.json | ✅ 运行中（pkg-21） |
-| **bkl-7 book-layout** | 第一层：整本书布局持续审视 → pages/layout-report.json | ✅ 运行中（pkg-22） |
-| **bkl-7 page-process** | 第二层：每页数据完备性 → pages/page-process-report.json | ✅ 运行中（pkg-23） |
+| **idea7-work-loop**（Cursor 工作环） | skill + `work-loop-status.py` + `run-book-pipeline.py`：每步有触发/命令/做完谓词 | ✅ 2026-08-24 接管；Cursor 默认走这里 |
+| **pitch-comm / task-loop / ivq**（DSH 插件） | Cordis `apply()` 在模型外改账本 | 源码在 `plugins/`；仅 DSH session 重注册。Cursor 不跑 |
+| **dsc-1 / bkl-7** | 设计上的校验/布局插件 | ❌ 无 `.cordis.js`；书页校验已由 `validate-book-spec.py` 承担 |
 
 ### 页面层（定义集 → 两层闭环）
 
@@ -105,13 +105,11 @@
 
 | 项 | 状态 |
 |---|---|
-| 数据三库 | ✅ 已建（blob/tabular/graph）+ Pydantic 校验引擎 + canonical schema |
-| 5 个 skill | ✅ 已建（都在用户级+项目级） |
-| 访谈 | ⚠️ 方法已重写（八原则），驱动 Plugin 需重建 |
-| 书预览 | ⚠️ 独立网页存在，P3 内容/层级待定 |
-| dsc-1 | ✅ 运行中（pkg-21，JS+Pydantic 引擎合并） |
-| 页面两层闭环 | ✅ bkl-7 运行中（book-layout pkg-22 + page-process pkg-23） |
-| **整体文档** | ✅ 本文件（此前缺失——根因） |
+| 数据三库 | 目录已建；tabular 无共享 provenance；旧 runs 已归档 |
+| skill | idea7-work-loop = Cursor 运行层；其余为方法 |
+| 访谈 | 方法在；活的 `runs/` 为空；须重新访谈 |
+| 书预览 | `run-book-pipeline.py` 可跑；topics 缺口如实 |
+| DSH 插件 | pitch-comm / task-loop / ivq 有源码（仅 DSH）；dsc-1 / bkl-7 无源码 |
 
 ---
 
@@ -127,7 +125,7 @@
 
 ## 七、下一步（按整体图，不新增部件）
 
-1. 访谈驱动 Plugin **重建**（在整体图里已有位置：interview 驱动）；
-2. datastore-check **去掉硬编码**，从 blob 推导 ID；
-3. 书预览 P3 **按案例演练定义**补内容（数据已有：时区/时差/我做的事——投影过去）；
-4. 不新增任何 **工序** skill / Plugin，除非本文件里有它。方法库（book2skills）只按需加载，不另开工序。
+1. Cursor 走 `idea7-work-loop`（开工跑 `work-loop-status.py`）；不要 cordis。
+2. 重新访谈（归档 runs 不当依据），原话带 `source_record_id` 再写 tabular。
+3. 书页继续 Schema 管线；缺口如实留。
+4. 不新增任何 **工序** skill / Plugin，除非本文件里有它。运行层（idea7-work-loop）不是新工序。方法库（book2skills）只按需加载。
