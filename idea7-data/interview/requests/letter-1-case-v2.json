@@ -1,0 +1,39 @@
+{
+  "id": "letter-1-case-v2",
+  "goal": "从既有混乱案例材料中完成一次完整关系访谈：先盘点已知事实、解释、候选、改写、负责人纠正与书籍字段缺口；再按四步法推进种子视角、交互骨架、互动方式、内容素材、隐私和书籍映射。不得重复询问材料已经明确回答的内容，不得让负责人从已有候选中拍板。最终形成可追溯 data-case，之后由 ChatDB 生成 Tabular/关系候选，Graph 只从确认后的结构化候选投影。",
+  "inputs": [
+    "idea7-data/db/blob/core-understanding.json",
+    "idea7-data/db/blob/identity-and-now.json",
+    "idea7-data/db/blob/interview-turn1.json",
+    "idea7-data/db/blob/interview-v1.original.md",
+    "idea7-data/db/tabular/fields.json",
+    "idea7-data/db/tabular/interpretations.json",
+    "idea7-data/db/tabular/relations.json",
+    "idea7-data/db/tabular/component-entity.json",
+    "idea7-data/db/graph/nodes.json",
+    "idea7-data/db/graph/projection.json",
+    "idea7 书客松/RELATIONSHIP-MODEL.md",
+    "idea7 书客松/INTERACTION-MODEL.md",
+    "idea7 书客松/PITCH.md",
+    "idea7-data/cases/db-current-state.md",
+    "idea7-data/archive/interviews-legacy-2026-08-24/core-understanding/data-case.json",
+    "idea7-data/archive/interviews-legacy-2026-08-24/identity-and-now/data-case.json",
+    "idea7-data/archive/interviews-legacy-2026-08-24/idea7-interview-1787408204400/data-case.json",
+    "idea7-data/archive/interviews-legacy-2026-08-24/letter-1-interview/turn-1.json",
+    "idea7-data/archive/interviews-legacy-2026-08-24/letter-1-interview/turn-2.json"
+  ],
+  "outputDir": "idea7-data/runs/letter-1-case-v2",
+  "agentOptions": {
+    "provider": "minimax-cn",
+    "model": "MiniMax-M3"
+  },
+  "state": "unresolved",
+  "sessionId": "ivq-letter-1-case-v2-1787634945046",
+  "startedAt": "2026-08-25T05:15:45.046Z",
+  "lastQuestion": "你当时在 interview-v1 §2 反驳了 agent 给的三条候选，最后自己浮上来一句暗线——『我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。』你自己当时说『可能，仅记录，不作定论』。那我现在想顺着这句话往下问一步：你最早第一次**感受到**「得不到外部见证」这种处境，是哪一次？那次具体发生了什么，让你之后每次想到这件事都会回到那个时刻？",
+  "lastTarget": "seed_perspective",
+  "lastWhy": "信 1 的 titleImpression 已被 answers/letter-1.json 拍板为『积极关系解释』；但 seed_perspective 层的『creator 最深处境 + 第一次感受到那处境的具体时刻』仍缺。这是 interview-v1 §2 浮现暗线未拍板的那层——creator 在访谈中口头说出具体时刻 + 当时感受到的处境，才能把『积极关系解释』从句子落到可被印证的素材。同时八原则①一次一问、②从已知素材顺下去、③记忆切口（具体时刻）、⑦核实留原貌。**不让 creator 从已有候选里拍板**（这条不进 answer 的「拍板」语义，是补一个具体时刻 + 感受），所以这是推进 seed_perspective 的真正缺口。",
+  "failure": "负责人拒绝了当前问题；等待负责人定义访谈范围。拒绝已持久化，不自动重问。",
+  "unresolvedReason": "creator-defined-scope-required",
+  "updatedAt": "2026-08-25T05:33:51.252Z"
+}

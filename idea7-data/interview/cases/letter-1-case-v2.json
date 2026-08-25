@@ -1,0 +1,50 @@
+{
+  "schema": "interview-case-state-v1",
+  "case_id": "letter-1-case-v2",
+  "stage": "seed_perspective",
+  "status": "prepared",
+  "resolved_targets": [],
+  "open_targets": [
+    "seed_perspective",
+    "interaction_skeleton",
+    "interaction",
+    "content_material",
+    "privacy",
+    "book_mapping"
+  ],
+  "rejections": [
+    {
+      "question": "你最早第一次感受到得不到外部见证这种处境，是哪一次？",
+      "reason": "负责人不接受 agent 通过盘点和缺口判断替本次访谈框定方向；访谈 scope 必须由负责人自己定义，不能隐含裁决。",
+      "target": "seed_perspective",
+      "at": "2026-08-25T05:28:41.002772+00:00"
+    }
+  ],
+  "corrections": [],
+  "events": [
+    {
+      "type": "question",
+      "target": "seed_perspective",
+      "question": "你当时在 interview-v1 §2 反驳了 agent 给的三条候选，最后自己浮上来一句暗线——『我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。』你自己当时说『可能，仅记录，不作定论』。那我现在想顺着这句话往下问一步：你最早第一次**感受到**「得不到外部见证」这种处境，是哪一次？那次具体发生了什么，让你之后每次想到这件事都会回到那个时刻？",
+      "reason": "信 1 的 titleImpression 已被 answers/letter-1.json 拍板为『积极关系解释』；但 seed_perspective 层的『creator 最深处境 + 第一次感受到那处境的具体时刻』仍缺。这是 interview-v1 §2 浮现暗线未拍板的那层——creator 在访谈中口头说出具体时刻 + 当时感受到的处境，才能把『积极关系解释』从句子落到可被印证的素材。同时八原则①一次一问、②从已知素材顺下去、③记忆切口（具体时刻）、⑦核实留原貌。**不让 creator 从已有候选里拍板**（这条不进 answer 的「拍板」语义，是补一个具体时刻 + 感受），所以这是推进 seed_perspective 的真正缺口。",
+      "source": "ivq-letter-1-case-v2-1787634945046",
+      "at": "2026-08-25T05:27:13.008Z"
+    },
+    {
+      "type": "rejection",
+      "target": "seed_perspective",
+      "question": "你最早第一次感受到得不到外部见证这种处境，是哪一次？",
+      "answer": "",
+      "reason": "负责人不接受 agent 通过盘点和缺口判断替本次访谈框定方向；访谈 scope 必须由负责人自己定义，不能隐含裁决。",
+      "source": "idea7-data/runs/letter-1-case-v2/turn-1.json",
+      "at": "2026-08-25T05:28:41.002772+00:00"
+    }
+  ],
+  "next_question": {
+    "target": "seed_perspective",
+    "text": "你当时在 interview-v1 §2 反驳了 agent 给的三条候选，最后自己浮上来一句暗线——『我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。』你自己当时说『可能，仅记录，不作定论』。那我现在想顺着这句话往下问一步：你最早第一次**感受到**「得不到外部见证」这种处境，是哪一次？那次具体发生了什么，让你之后每次想到这件事都会回到那个时刻？",
+    "why": "信 1 的 titleImpression 已被 answers/letter-1.json 拍板为『积极关系解释』；但 seed_perspective 层的『creator 最深处境 + 第一次感受到那处境的具体时刻』仍缺。这是 interview-v1 §2 浮现暗线未拍板的那层——creator 在访谈中口头说出具体时刻 + 当时感受到的处境，才能把『积极关系解释』从句子落到可被印证的素材。同时八原则①一次一问、②从已知素材顺下去、③记忆切口（具体时刻）、⑦核实留原貌。**不让 creator 从已有候选里拍板**（这条不进 answer 的「拍板」语义，是补一个具体时刻 + 感受），所以这是推进 seed_perspective 的真正缺口。",
+    "not_already_known": true
+  },
+  "updated_at": "2026-08-25T05:28:41.002772+00:00"
+}

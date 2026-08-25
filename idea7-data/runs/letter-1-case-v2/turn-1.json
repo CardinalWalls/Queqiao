@@ -1,0 +1,42 @@
+{
+  "schema": "interview-turn-v1",
+  "session": "ivq-letter-1-case-v2-1787634945046",
+  "case_id": "letter-1-case-v2",
+  "turn": 1,
+  "preset": "interview",
+  "date": "2026-08-25",
+  "status": "rejected_by_creator",
+  "rejected_at": "2026-08-25T05:28:00.000Z",
+  "creator_words_verbatim": "我不知道你盘点这些东西是什么，我不希望我的这次访谈会隐含着某种我控制不了的裁决。",
+  "rejection_reason": "creator 不接受 agent 通过『盘点 → 跳过已知 → 直接进缺口』的方式替这一轮访谈框定方向；agent 隐含的『我替你圈出真正缺口』对 creator 而言是一种不可控的裁决（=信 1 的解释权被 agent 拿走）。",
+  "violated_principle": "interview-methodology §3 八原则④『尊重边界：允许拒绝，懂得停顿、留出等待的空间』+ 八原则②『顺着对话推进』+ interview-v1 §3 item 3 creator 自己设的『A 设置话题与场景』边界。",
+  "preserved_for_traceability": "本 turn 保留作 history；它对案例的贡献是『agent 不再替 creator 圈缺口，本访谈的 scope 必须由 creator 自己定义』。下一次提问必须先等 creator_defined_scope，再围绕它推第一条具体问。",
+
+  "stimulus": "creator 2026-08-22 在 interview-v1 §2 反驳了 agent 给的三条候选处境，浮现了一句暗线：『我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。』creator 当时未拍板这条，只标注『可能，仅记录，不作定论』。今天（2026-08-24）的 answers/letter-1.json 已把信 1 的 titleImpression 拍为『积极关系解释』，但 seed_perspective 层的『最深处境/最想表达的东西』未由 creator 在本次访谈中口头亲述。",
+
+  "question": "你当时在 interview-v1 §2 反驳了 agent 给的三条候选，最后自己浮上来一句暗线——『我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。』你自己当时说『可能，仅记录，不作定论』。那我现在想顺着这句话往下问一步：你最早第一次**感受到**「得不到外部见证」这种处境，是哪一次？那次具体发生了什么，让你之后每次想到这件事都会回到那个时刻？",
+
+  "target": "seed_perspective",
+  "why": "信 1 的 titleImpression 已被 answers/letter-1.json 拍板为『积极关系解释』；但 seed_perspective 层的『creator 最深处境 + 第一次感受到那处境的具体时刻』仍缺。这是 interview-v1 §2 浮现暗线未拍板的那层——creator 在访谈中口头说出具体时刻 + 当时感受到的处境，才能把『积极关系解释』从句子落到可被印证的素材。同时八原则①一次一问、②从已知素材顺下去、③记忆切口（具体时刻）、⑦核实留原貌。**不让 creator 从已有候选里拍板**（这条不进 answer 的「拍板」语义，是补一个具体时刻 + 感受），所以这是推进 seed_perspective 的真正缺口。",
+
+  "method_case": {
+    "four_step": "四步法① 种子视角深度访谈——用 creator 自己写下的暗线作刺激物，让他对一个具体时刻开口。",
+    "miller_signal": "Ch10 perceived relationship value（creator 在描述那次『得不到见证』的具体时刻时，会自然带出他对『这段关系对我意味着什么』的描述——这是信 1 的种子视角所在）。",
+    "boundary": "creator 2026-08-22 已设『嘱托鼓励的事不想说』的边界——本问不追问嘱托内容本身，只问『得不到见证』第一次被感受到的具体时刻（时间/场景/触发），不涉及她家里。",
+    "why_not_repeat": "已知：creator 在 core-understanding 给出 what_flows_daily/why_not_separated/what_this_book_is（解释层）；identity-and-now 给出化名/城市/现状（事实层）；idea7-interview-1787408204400 给出三个计划的表示+今晚=回应（解释层+交互）。本问是 seed_perspective 层——creator 最深处境 + 第一次感受到那处境的具体时刻——这一层未被本次访谈覆盖。"
+  },
+
+  "open_targets_before": ["seed_perspective", "interaction_skeleton", "interaction", "content_material", "privacy", "book_mapping"],
+  "open_targets_after": ["seed_perspective", "interaction_skeleton", "interaction", "content_material", "privacy", "book_mapping"],
+
+  "sources": [
+    "idea7-data/db/blob/interview-v1.original.md §2（creator 反驳三条候选 + 浮现暗线）",
+    "idea7-data/interview/answers/letter-1.json（titleImpression 已拍板为积极关系解释）",
+    "idea7-data/db/blob/core-understanding.json（creator-stated 2026-08-22：what_flows_daily/why_not_separated/what_this_book_is）",
+    "idea7-data/db/blob/identity-and-now.json（confirmed 化名/城市/时区/现状）",
+    "idea7-data/db/blob/interview-turn1.json（三个计划=告别记忆+关系解释；今晚=回应）",
+    "idea7-data/interview/cases/letter-1-case-v2.json（本次 case 状态）"
+  ],
+
+  "notes": "八原则②：本问从 creator 自己写下的暗线顺下去，不是 agent 造的新问题；八原则③：用 creator 已经主动浮出的一个处境（『得不到见证』）作记忆切口，让他回到具体时刻；八原则④：不问嘱托内容/家庭隐私，问『第一次感受到那处境的具体时刻』——这是边界内的开口。"
+}

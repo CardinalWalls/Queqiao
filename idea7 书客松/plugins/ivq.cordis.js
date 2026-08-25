@@ -47,6 +47,7 @@ return {
       answers: WS + '/idea7-data/interview/answers',
       communication: WS + '/idea7-data/pitch/communication.md',
       progress: WS + '/idea7-data/pitch/progress.json',
+      cases: WS + '/idea7-data/interview/cases',
     }
     let policy
     if (sandboxPolicy !== undefined) {
@@ -88,6 +89,44 @@ return {
     async function writeText(rel, content) {
       try { const t = await fs.resolve(rel); await fs.writeText(t, content, undefined, undefined, policy); return true }
       catch (e) { console.error('[ivq] 写失败:', rel, e && e.message); return false }
+    }
+    async function caseState(req) {
+      const rel = REL.cases + '/' + req.id + '.json'
+      const existing = await readJSON(rel)
+      if (existing) return { rel: rel, state: existing }
+      const items = []
+      for (const p of (req.inputs || [])) {
+        const absolute = String(p).startsWith('/') ? String(p) : WS + '/' + p
+        let exists = false
+        try { const t = await fs.resolve(absolute); exists = !!(await fs.stat(t)) } catch (e) { exists = false }
+        items.push({ path: p, exists: exists })
+      }
+      const state = {
+        schema: 'interview-case-state-v1', case_id: req.id,
+        session_id: null, stage: 'inventory', status: 'prepared', updated_at: now(),
+        inventory: { total: items.length, existing: items.filter(function (x) { return x.exists }).length, items: items },
+        resolved_targets: [], open_targets: ['seed_perspective', 'interaction_skeleton', 'interaction', 'content_material', 'privacy', 'book_mapping'],
+        rejections: [], corrections: [], events: [], next_question: null,
+      }
+      await writeJSON(rel, state)
+      return { rel: rel, state: state }
+    }
+    async function caseEvent(req, event) {
+      const current = await caseState(req)
+      const state = current.state
+      event.at = event.at || now()
+      state.events = state.events || []
+      state.events.push(event)
+      if (event.type === 'rejection') state.rejections = (state.rejections || []).concat([{ target: event.target, question: event.question || '', reason: event.reason || '', at: event.at }])
+      if (event.type === 'correction') state.corrections = (state.corrections || []).concat([{ old: event.old || '', new: event.new || '', source: event.source || '', at: event.at }])
+      if (event.type === 'resolved') {
+        state.resolved_targets = Array.from(new Set((state.resolved_targets || []).concat([event.target])))
+        state.open_targets = (state.open_targets || []).filter(function (x) { return x !== event.target })
+      }
+      if (event.type === 'question') state.next_question = { target: event.target, text: event.question || '', why: event.reason || '', not_already_known: true }
+      state.stage = state.open_targets && state.open_targets.length ? state.open_targets[0] : 'confirmed'
+      state.updated_at = event.at
+      await writeJSON(current.rel, state)
     }
     async function listDir(rel) {
       try { const t = await fs.resolve(rel); return await fs.listDir(t) } catch (e) { return [] }
@@ -143,6 +182,7 @@ return {
       req.startedAt = now()
       req.lastQuestion = ''
       await writeJSON(REL.requests + '/' + fname, req)
+      await caseEvent(req, { type: 'session_started', target: 'inventory', source: 'ivq' })
 
       // 防止"预存 data-case 被误判为本次 child 产出"：spawn 前把 outputDir 里已有的
       // data-case.json / turn-*.json 归档到 <outputDir>/pre-interview-backup-<ts>/（禁 rm）。
@@ -236,7 +276,8 @@ return {
         req.state = 'questioning'
         req.lastQuestion = lastQ
         await writeJSON(REL.requests + '/' + fname, req)
-        await writeJSON(REL.questions + '/' + req.id + '.json', { id: req.id, at: now(), question: lastQ, sessionId: req.sessionId })
+        await writeJSON(REL.questions + '/' + req.id + '.json', { id: req.id, at: now(), question: lastQ, sessionId: req.sessionId, target: req.lastTarget || 'unknown', why: req.lastWhy || 'child 未声明推进目标' })
+        await caseEvent(req, { type: 'question', target: req.lastTarget || 'unknown', question: lastQ, reason: req.lastWhy || 'child 未声明推进目标', source: req.sessionId })
         await logComm('ivq', req.id + ' ❓ 问题待答：' + String(lastQ).slice(0, 120))
         await refreshBoard()
         return
