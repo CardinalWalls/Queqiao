@@ -20,3 +20,7 @@ build/
 # 比赛期归档仓只在仓库根；Idea 6 的 OpenSpec 要入库。
 idea4 personal agent/
 /openspec/
+
+# 教材全文不进远端（Anna’s Archive PDF + 抽文本）
+Intimate Relationships Eighth Edition -- Rowland S_ Miller -- Paperback, 2017 -- McGraw-Hill Education -- isbn13 9781259870514 -- 30d5907b5c126626cc944fdf99273b61 -- Anna’s Archive.pdf
+idea7-data/raw/miller-intimate-relationships.txt
