@@ -1,6 +1,7 @@
 {
   "schema": "pipeline-summary-v1",
   "at": "2026-08-24",
+  "interviewConsistent": false,
   "validateConsistent": false,
   "violations": [
     {
