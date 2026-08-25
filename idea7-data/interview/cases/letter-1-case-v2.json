@@ -2,7 +2,7 @@
   "schema": "interview-case-state-v1",
   "case_id": "letter-1-case-v2",
   "stage": "seed_perspective",
-  "status": "prepared",
+  "status": "scoped",
   "resolved_targets": [],
   "open_targets": [
     "seed_perspective",
@@ -38,13 +38,42 @@
       "reason": "负责人不接受 agent 通过盘点和缺口判断替本次访谈框定方向；访谈 scope 必须由负责人自己定义，不能隐含裁决。",
       "source": "idea7-data/runs/letter-1-case-v2/turn-1.json",
       "at": "2026-08-25T05:28:41.002772+00:00"
+    },
+    {
+      "type": "scope",
+      "target": "inventory",
+      "question": "",
+      "answer": "负责人定义本次访谈范围：利用 DSH 的机制，把全部历史材料经过案例盘点、访谈状态机、方法驱动问题、负责人回答/拒绝/纠正累积、原始回合记录、ChatDB 提炼 Tabular、Graph/Graphiti 关系投影、书籍字段映射、侧写与书页预览，完成一个可交付案例。",
+      "reason": "",
+      "source": "goal-objective-round-2",
+      "at": "2026-08-25T05:37:51.743062+00:00"
+    },
+    {
+      "type": "session_started",
+      "target": "inventory",
+      "source": "ivq",
+      "at": "2026-08-25T05:38:01.560Z"
+    },
+    {
+      "type": "scope_followup",
+      "target": "seed_perspective",
+      "question": "你已经把这次访谈的方法 scope 定好了——案例盘点 → 状态机 → 方法驱动 → 你答/拒/纠 → 落盘 → ChatDB → Graph → 书字段 → 侧写 → 书页预览 → 可交付案例。但『访谈要采集什么关系内容』这一层还需要你自己圈：今天这次访谈，你最想从你自己这里采到哪几条**关系内容**？可以是一条、可以是几条——比如你想把哪个具体时刻/哪种处境/哪段互动真正在访谈里说出来？也可以说『本次不采新关系内容，只验证已有材料』。",
+      "reason": "本 turn 不再由 agent 替 creator 圈缺口（turn-1 教训）。creator-defined-scope 是方法 scope（怎么跑），但访谈还需要内容 scope（采什么）。八原则①一次一问；八原则②顺着 creator 自己给的 scope 推；八原则④尊重边界（turn-1 拒绝后留出等待的空间，本问不预先圈任何具体方向）；八原则⑦核实留原貌（creator 自己说『一条、几条、还是本次不采』——把三种可能都摆出来，让 creator 自己选）。letter-1 pre-render 的 titleImpression 『这本书，是我的一个努力。』与访谈契约的『积极关系解释』存在差异，待 creator 在访谈里澄清（pre-render 不是 contract，不替代访谈 impression_candidates 拍板）。",
+      "source": "idea7-data/runs/letter-1-case-v2/turn-2.json",
+      "at": "2026-08-25T05:38:30.000Z"
     }
   ],
   "next_question": {
     "target": "seed_perspective",
-    "text": "你当时在 interview-v1 §2 反驳了 agent 给的三条候选，最后自己浮上来一句暗线——『我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。』你自己当时说『可能，仅记录，不作定论』。那我现在想顺着这句话往下问一步：你最早第一次**感受到**「得不到外部见证」这种处境，是哪一次？那次具体发生了什么，让你之后每次想到这件事都会回到那个时刻？",
-    "why": "信 1 的 titleImpression 已被 answers/letter-1.json 拍板为『积极关系解释』；但 seed_perspective 层的『creator 最深处境 + 第一次感受到那处境的具体时刻』仍缺。这是 interview-v1 §2 浮现暗线未拍板的那层——creator 在访谈中口头说出具体时刻 + 当时感受到的处境，才能把『积极关系解释』从句子落到可被印证的素材。同时八原则①一次一问、②从已知素材顺下去、③记忆切口（具体时刻）、⑦核实留原貌。**不让 creator 从已有候选里拍板**（这条不进 answer 的「拍板」语义，是补一个具体时刻 + 感受），所以这是推进 seed_perspective 的真正缺口。",
-    "not_already_known": true
+    "text": "你已经把这次访谈的方法 scope 定好了——案例盘点 → 状态机 → 方法驱动 → 你答/拒/纠 → 落盘 → ChatDB → Graph → 书字段 → 侧写 → 书页预览 → 可交付案例。但『访谈要采集什么关系内容』这一层还需要你自己圈：今天这次访谈，你最想从你自己这里采到哪几条**关系内容**？可以是一条、可以是几条——比如你想把哪个具体时刻/哪种处境/哪段互动真正在访谈里说出来？也可以说『本次不采新关系内容，只验证已有材料』。",
+    "why": "creator-defined-scope 是方法 scope（怎么跑），访谈还需要内容 scope（采什么）。本 turn 把内容 scope 交给 creator 自己定义——不替 creator 圈方向、不让 creator 从已有候选拍板。等 creator 给出『本次采什么』的回答后，下一 turn 才推第一条关于关系的具体问（按 creator 自己的内容 scope + 八原则③记忆切口）。",
+    "not_already_known": true,
+    "scoping_question": true
   },
-  "updated_at": "2026-08-25T05:28:41.002772+00:00"
+  "updated_at": "2026-08-25T05:38:30.000Z",
+  "scope": {
+    "statement": "负责人定义本次访谈范围：利用 DSH 的机制，把全部历史材料经过案例盘点、访谈状态机、方法驱动问题、负责人回答/拒绝/纠正累积、原始回合记录、ChatDB 提炼 Tabular、Graph/Graphiti 关系投影、书籍字段映射、侧写与书页预览，完成一个可交付案例。",
+    "source": "goal-objective-round-2",
+    "at": "2026-08-25T05:37:51.743062+00:00"
+  }
 }

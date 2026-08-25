@@ -1,0 +1,81 @@
+{
+  "schema": "interview-turn-v1",
+  "session": "ivq-letter-1-case-v2-1787636281553",
+  "case_id": "letter-1-case-v2",
+  "turn": 2,
+  "preset": "interview",
+  "date": "2026-08-25",
+  "status": "questioning",
+  "asked_at": "2026-08-25T05:38:30.000Z",
+
+  "stimulus": "creator 2026-08-25 在 turn-1 拒绝了 agent 通过『盘点 → 跳过已知 → 直接进缺口』替本次访谈框定方向的方式（creator 原话：『我不知道你盘点这些东西是什么，我不希望我的这次访谈会隐含着某种我控制不了的裁决。』），并在 cases/letter-1-case-v2.json §scope 自己定义了本次访谈的方法 scope：『利用 DSH 的机制，把全部历史材料经过案例盘点、访谈状态机、方法驱动问题、负责人回答/拒绝/纠正累积、原始回合记录、ChatDB 提炼 Tabular、Graph/Graphiti 关系投影、书籍字段映射、侧写与书页预览，完成一个可交付案例。』——这是关于『访谈怎么跑出可交付案例』的方法 scope。本次访谈还需要在方法 scope 内由 creator 自己定义『本次访谈要采集哪些关系内容』的内容 scope——访谈才会推第一条关于关系的具体问。",
+
+  "question": "你已经把这次访谈的方法 scope 定好了——案例盘点 → 状态机 → 方法驱动 → 你答/拒/纠 → 落盘 → ChatDB → Graph → 书字段 → 侧写 → 书页预览 → 可交付案例。但『访谈要采集什么关系内容』这一层还需要你自己圈：今天这次访谈，你最想从你自己这里采到哪几条**关系内容**？可以是一条、可以是几条——比如你想把哪个具体时刻/哪种处境/哪段互动真正在访谈里说出来？也可以说『本次不采新关系内容，只验证已有材料』。",
+
+
+  "target": "seed_perspective",
+  "why": "本 turn 不再由 agent 替 creator 圈缺口（turn-1 教训，creator 已拒）。creator-defined-scope 是方法 scope（怎么跑），但访谈还需要内容 scope（采什么）。信 1 titleImpression 已被 answers/letter-1.json 拍板为『积极关系解释』——『积极关系解释』是『creator 对这段关系的解释』，要把它从句子落到可被印证的素材（creator 在访谈里口头说出具体时刻/处境/感受/互动），必须由 creator 自己指定本次要采集哪几条关系内容。本 turn 推进的不是 seed_perspective 的关系内容本身，而是**本次访谈的关系内容 scope**——先有 scope，才有第一条具体问。同时八原则①一次一问；八原则②顺着 creator 自己给的 scope 推（creator 提到『原始回合记录』『回答/拒绝/纠正累积』——顺这条线，先让 creator 自己定义采集范围）；八原则④尊重边界（turn-1 拒绝后留出等待的空间，本问不预先圈任何具体方向）；八原则⑦核实留原貌（creator 自己说『一条、几条、还是本次不采』——把三种可能都摆出来，让 creator 自己选）。",
+
+  "method_case": {
+    "four_step": "四步法① 种子视角深度访谈——但本 turn 不进入刺激物，因为 creator 还没定义本次要采集什么。先让 creator 定义 scope，再进刺激物。",
+    "miller_signal": "本 turn 不入 Miller 字典——本 turn 是 scope 定义 turn，不是信号采集 turn。",
+    "boundary": "creator 2026-08-25 已设『访谈 scope 由 creator 自己定义』——本问严格遵守，不替 creator 圈任何具体内容方向；creator 设过的边界（嘱托鼓励/家里/信仰 undecided）也保留。",
+    "why_not_repeat": "turn-1 已被 creator 拒（拒绝原话：『访谈 scope 必须由负责人自己定义，不能隐含裁决』）。本 turn 不重复 turn-1 的『得不到见证具体时刻』问法，而是把 scope 推到内容层——creator 自己定义本次要采哪几条关系内容。"
+  },
+
+  "open_targets_before": ["seed_perspective", "interaction_skeleton", "interaction", "content_material", "privacy", "book_mapping"],
+  "open_targets_after": ["seed_perspective", "interaction_skeleton", "interaction", "content_material", "privacy", "book_mapping"],
+
+  "known_not_to_reask": [
+    "信 1 titleImpression 已拍板为『积极关系解释』（answers/letter-1.json 2026-08-24）——不重问『哪一句/拍板』",
+    "化名/城市/时区/现状（identity-and-now）——不重问",
+    "what_flows_daily / why_not_separated / what_this_book_is（core-understanding）——不重问",
+    "三个计划的校正（interview-turn1）——不重问『是不是事实清单』",
+    "今晚=对计划的回应（interview-turn1）——不重问",
+    "creator 不愿说的边界（嘱托鼓励/家里/信仰 undecided）——不追问",
+    "怪胎句『我们是不是怪胎，这样也能谈下去』作为 candidate 已列——等 creator 拍板，本 turn 不重问"
+  ],
+
+  "scoping_question_options_offered": [
+    "creator 自己指定：一条具体的关系内容（最想从自己这里采到的）",
+    "creator 自己指定：几条具体的关系内容",
+    "creator 自己说：本次不采新关系内容，只验证/整理已有材料"
+  ],
+
+  "compliance_check": {
+    "principle_1_one_question_at_a_time": true,
+    "principle_2_follow_conversation": true,
+    "principle_3_memory_hook_when_ready": "本 turn 不需要——本 turn 是 scope 定义 turn，不是素材采集 turn",
+    "principle_4_respect_boundary": true,
+    "principle_5_objective_listening": true,
+    "principle_6_repetition_is_signal": true,
+    "principle_7_verify_keep_original": true,
+    "principle_8_speak_from_heart": true,
+    "no_old_candidate_asking_to_choose": "✅ 不让 creator 从已有候选拍板——本问给 creator 自由定义出口（一条/几条/不采）"
+  },
+
+  "sources": [
+    "idea7-data/interview/cases/letter-1-case-v2.json（turn-1 rejection + creator-defined-scope）",
+    "idea7-data/interview/answers/letter-1-case-v2.json（turn-1 rejection reason verbatim）",
+    "idea7-data/interview/answers/letter-1.json（信 1 titleImpression = 积极关系解释，已拍板）",
+    "idea7-data/runs/letter-1-case-v2/turn-1.json（rejected_by_creator + violated_principle + preserved_for_traceability）",
+    "idea7-data/interview/cases/letter-1.json（inventory 23 项盘点，含 eazo-archived/creator-stated 状态）",
+    "idea7-data/cases/db-current-state.md（三库当前状态·事实抄录，2026-08-24）",
+    "idea7-data/db/blob/core-understanding.json（what_flows_daily / why_not_separated / what_this_book_is confirmed）",
+    "idea7-data/db/blob/identity-and-now.json（化名/城市/时区/现状 confirmed）",
+    "idea7-data/db/blob/interview-turn1.json（三个计划校正 + 今晚=回应）",
+    "idea7-data/db/blob/interview-v1.original.md §1 时期划分 / §2 浮现暗线 / §5.1-§5.4 丽江嘱托 / §97-98 嘱托原话 / §58 怪胎句",
+    "idea7-data/db/tabular/fields.json + interpretations.json + relations.json（15 字段 / 3 解释 / 8 边）",
+    "idea7-data/db/graph/nodes.json + projection.json（25 节点 + 19 边 / 22 槽位 + 25 投影边）",
+    "idea7-data/db/units/entrust-unit.json（comp-entrust awaiting_response）",
+    "idea7-data/db/schema/interview-spec.json（data-case.json 契约 + impression_candidates 拍板规则）",
+    "idea7-data/db/schema/book-spec.json（letters 契约：titleImpression 必须从访谈 impression_candidates 拍板）",
+    "idea7-data/pages-content.json letter-1 pre-render（titleImpression = 『这本书，是我的一个努力。』——**与访谈契约的『积极关系解释』存在差异，待 creator 在访谈里澄清**）",
+    "idea7-data/archive/interviews-legacy-2026-08-24/letter-1-interview/{turn-1,turn-2,data-case}.json（被拒的上一轮访谈累积 4 个 candidate + 9 条 content_material + interaction_skeleton——已归档，不视作权威）",
+    "idea7 书客松/INTERACTION-MODEL.md §3 状态机 + §5.3 三个计划交互形态",
+    "idea7 书客松/RELATIONSHIP-MODEL.md §0 建模原则 + §1.5 M1-M12 模型目录 + 模型层约束①/③/⑦",
+    "idea7 书客松/PITCH.md P1-P9 路演结构"
+  ],
+
+  "notes": "本 turn 是一次『访谈的访谈』——在采关系内容之前，先让 creator 自己定义本次要采什么。turn-1 的教训是 agent 不可控裁决；本 turn 把控制权交还 creator。等 creator 给出『本次采什么』的回答后，下一 turn（turn-3）才推第一条关于关系的具体问（按 creator 自己的内容 scope + 八原则③记忆切口）。letter-1 pre-render 的 titleImpression 与访谈契约的『积极关系解释』差异，将在后续访谈 turn 里由 creator 澄清（pre-render 不是 contract，不替代访谈 impression_candidates 拍板）。"
+}

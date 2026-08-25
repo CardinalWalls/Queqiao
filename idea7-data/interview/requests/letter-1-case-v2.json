@@ -27,13 +27,28 @@
     "provider": "minimax-cn",
     "model": "MiniMax-M3"
   },
-  "state": "unresolved",
-  "sessionId": "ivq-letter-1-case-v2-1787634945046",
-  "startedAt": "2026-08-25T05:15:45.046Z",
-  "lastQuestion": "你当时在 interview-v1 §2 反驳了 agent 给的三条候选，最后自己浮上来一句暗线——『我们各自都觉得自己是个怪胎，在一个得不到外部见证、又无法真正共处、未来不确定的处境里，却依然把这段真实的关系认真地谈了下去。』你自己当时说『可能，仅记录，不作定论』。那我现在想顺着这句话往下问一步：你最早第一次**感受到**「得不到外部见证」这种处境，是哪一次？那次具体发生了什么，让你之后每次想到这件事都会回到那个时刻？",
+  "state": "questioning",
+  "sessionId": "ivq-letter-1-case-v2-1787636281553",
+  "startedAt": "2026-08-25T05:38:01.553Z",
+  "lastQuestion": "你已经把这次访谈的方法 scope 定好了——案例盘点 → 状态机 → 方法驱动 → 你答/拒/纠 → 落盘 → ChatDB → Graph → 书字段 → 侧写 → 书页预览 → 可交付案例。但『访谈要采集什么关系内容』这一层还需要你自己圈：今天这次访谈，你最想从你自己这里采到哪几条**关系内容**？可以是一条、可以是几条——比如你想把哪个具体时刻/哪种处境/哪段互动真正在访谈里说出来？也可以说『本次不采新关系内容，只验证已有材料』。",
   "lastTarget": "seed_perspective",
-  "lastWhy": "信 1 的 titleImpression 已被 answers/letter-1.json 拍板为『积极关系解释』；但 seed_perspective 层的『creator 最深处境 + 第一次感受到那处境的具体时刻』仍缺。这是 interview-v1 §2 浮现暗线未拍板的那层——creator 在访谈中口头说出具体时刻 + 当时感受到的处境，才能把『积极关系解释』从句子落到可被印证的素材。同时八原则①一次一问、②从已知素材顺下去、③记忆切口（具体时刻）、⑦核实留原貌。**不让 creator 从已有候选里拍板**（这条不进 answer 的「拍板」语义，是补一个具体时刻 + 感受），所以这是推进 seed_perspective 的真正缺口。",
-  "failure": "负责人拒绝了当前问题；等待负责人定义访谈范围。拒绝已持久化，不自动重问。",
-  "unresolvedReason": "creator-defined-scope-required",
-  "updatedAt": "2026-08-25T05:33:51.252Z"
+  "lastWhy": "creator-defined-scope 是方法 scope（怎么跑），访谈还需要内容 scope（采什么）。本 turn 把内容 scope 交给 creator 自己定义——不替 creator 圈方向、不让 creator 从已有候选拍板。等 creator 给出『本次采什么』的回答后，下一 turn 才推第一条关于关系的具体问（按 creator 自己的内容 scope + 八原则③记忆切口）。",
+  "lastTurn": 2,
+  "unresolvedReason": "waiting_for_creator_content_scope",
+  "updatedAt": "2026-08-25T05:38:30.000Z",
+  "scopeRef": "idea7-data/interview/cases/letter-1-case-v2.json",
+  "scope_history": [
+    {
+      "at": "2026-08-25T05:37:51.743Z",
+      "type": "scope_method",
+      "source": "goal-objective-round-2",
+      "statement": "利用 DSH 的机制，把全部历史材料经过案例盘点、访谈状态机、方法驱动问题、负责人回答/拒绝/纠正累积、原始回合记录、ChatDB 提炼 Tabular、Graph/Graphiti 关系投影、书籍字段映射、侧写与书页预览，完成一个可交付案例。"
+    },
+    {
+      "at": "2026-08-25T05:38:30.000Z",
+      "type": "scope_followup_turn2",
+      "source": "ivq-letter-1-case-v2-1787636281553",
+      "statement": "方法 scope 已由 creator 自定；本 turn 推第一条问——请 creator 自己定义本次访谈要采集哪几条关系内容（不替 creator 圈方向）。"
+    }
+  ]
 }

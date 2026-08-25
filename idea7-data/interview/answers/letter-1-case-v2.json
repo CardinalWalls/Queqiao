@@ -1,7 +1,11 @@
 {
   "id": "letter-1-case-v2",
-  "kind": "rejection",
-  "answer": "我不知道你盘点这些东西是什么，我不希望我的这次访谈会隐含着某种我控制不了的裁决。",
-  "reason": "访谈不能由 Agent 先替负责人定义真正缺口，再要求负责人沿着这个缺口回答。负责人需要自己定义本次访谈要整理的范围；Agent 只能依据已确定的方法推进，不能把自己的数据盘点当成访谈裁决。",
-  "source": "creator-current-turn-2026-08-25"
+  "kind": "pending_question",
+  "turn": 2,
+  "question_ref": "idea7-data/interview/questions/letter-1-case-v2.json",
+  "at": "2026-08-25T05:38:30.000Z",
+  "answer": null,
+  "reason": "等待 creator 定义本次访谈的关系内容 scope——一条/几条/还是不采。",
+  "source": "ivq-letter-1-case-v2-1787636281553",
+  "status": "waiting_for_creator"
 }
