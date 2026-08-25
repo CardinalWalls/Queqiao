@@ -2,16 +2,8 @@
   "schema": "pipeline-summary-v1",
   "at": "2026-08-24",
   "interviewConsistent": false,
-  "validateConsistent": false,
-  "violations": [
-    {
-      "id": "topics",
-      "issues": [
-        "必填字段 topics 为空（缺口未豁免）",
-        "字段 topics 无 source（P1）"
-      ]
-    }
-  ],
+  "validateConsistent": true,
+  "violations": [],
   "rendered": "/Users/yetian/Desktop/demo and hackthon/异国恋 鹊桥 personal agent/idea7-data/pages/book-pages-overview.html",
   "note": "每次数据变化后跑 run-book-pipeline.py；报告只报 violations/diff。consistent=False = 有缺口（如实报，不假装完成）。"
 }
